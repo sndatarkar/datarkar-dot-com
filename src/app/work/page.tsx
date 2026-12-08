@@ -72,7 +72,7 @@ export default function WorkPage() {
                 idx >= 2 ? "sm:border-t sm:border-[var(--border)]" : ""
               } ${idx % 2 === 1 ? "sm:border-l sm:border-[var(--border)]" : ""}`}
             >
-              <div className="mt-0.5 shrink-0 transition-transform duration-150 group-hover:-rotate-3 group-hover:scale-105">
+              <div className="mt-0.5 shrink-0 transition-transform duration-150 group-hover:scale-110">
                 <CaseStudySticker kind={study.sticker} className="size-9" />
               </div>
 

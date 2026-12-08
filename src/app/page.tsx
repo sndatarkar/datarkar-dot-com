@@ -90,7 +90,7 @@ export default function HomePage() {
                 idx >= 2 ? "sm:border-t sm:border-[var(--border)]" : ""
               } ${idx % 2 === 1 ? "sm:border-l sm:border-[var(--border)]" : ""}`}
             >
-              <div className="mt-0.5 shrink-0 transition-transform duration-150 group-hover:-rotate-3 group-hover:scale-105">
+              <div className="mt-0.5 shrink-0 transition-transform duration-150 group-hover:scale-110">
                 <CaseStudySticker kind={study.sticker} className="size-9" />
               </div>
 
@@ -125,7 +125,7 @@ export default function HomePage() {
         >
           <span>See all {caseStudies.length} case studies</span>
           <span
-            className="font-mono text-xs transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            className="font-mono text-xs transition-transform duration-150 inline-block group-hover:scale-125"
             aria-hidden
           >
             ↗
@@ -155,11 +155,8 @@ export default function HomePage() {
             <div className="mt-4 flex flex-wrap items-center gap-2.5">
               {ventureTiles.map((tile) => {
                 const tileEl = (
-                  <span
-                    style={{ backgroundColor: tile.bg, color: tile.fg }}
-                    className="flex size-12 items-center justify-center rounded-[10px] border-[1.5px] border-[var(--ink)] font-mono text-sm font-bold tracking-tight transition-transform duration-[120ms] ease-out hover:-translate-x-px hover:-translate-y-px"
-                  >
-                    {tile.short}
+                  <span className="pn-btn-secondary size-12 rounded-[10px]">
+                    <StickerIcon name={tile.icon} className="size-8" />
                   </span>
                 );
 

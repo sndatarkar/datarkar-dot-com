@@ -3,7 +3,7 @@
  *
  * Every icon follows the Work / Case Studies sticker language:
  * flat brand-palette fills, a chunky ink outline (#0F1111), rounded joins,
- * and small accent details. Drawn on a 24×24 grid, stroke 1.4.
+ * and small accent details. Drawn on a 24×24 grid, stroke 0.7.
  */
 
 const INK = "#0F1111";
@@ -16,7 +16,7 @@ const PAPER = "#F2F2F2";
 /** Free-standing lines (handles, rings): ink in light mode, light grey in dark/Diya (set in globals.css). */
 const LINE = "var(--sticker-line, #0F1111)";
 
-const S = { stroke: INK, strokeWidth: 1.4, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
+const S = { stroke: INK, strokeWidth: 0.7, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 
 export type StickerIconName =
   | "home"
@@ -53,7 +53,11 @@ export type StickerIconName =
   | "copy"
   | "verified"
   | "arrow-up"
-  | "gamepad";
+  | "gamepad"
+  | "timewheel"
+  | "sloth"
+  | "bogus"
+  | "hawk";
 
 export function StickerIcon({
   name,
@@ -90,7 +94,7 @@ const GLYPHS: Record<StickerIconName, React.ReactNode> = {
     <>
       <path d="M3 7a2 2 0 0 1 2-2h4.2l1.8 1.8H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" fill={ORANGE} {...S} />
       <rect x="6.5" y="4.2" width="10" height="7.5" rx="1.2" fill={PAPER} {...S} transform="rotate(-4 6.5 4.2)" />
-      <path d="M8.6 7.3h5.4" stroke="#1A1D24" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M8.6 7.3h5.4" stroke="#1A1D24" strokeWidth="0.59" strokeLinecap="round" />
       <path d="M3 10h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8Z" fill={YELLOW} {...S} />
     </>
   ),
@@ -123,7 +127,7 @@ const GLYPHS: Record<StickerIconName, React.ReactNode> = {
     <>
       <path d="M3 5.5c3-1 6-1 9 1v14c-3-2-6-2-9-1v-14Z" fill={BLUE} {...S} />
       <path d="M21 5.5c-3-1-6-1-9 1v14c3-2 6-2 9-1v-14Z" fill={YELLOW} {...S} />
-      <path d="M15 10.2c1.3-.5 2.6-.6 3.8-.3M15 13.2c1.3-.5 2.6-.6 3.8-.3" stroke={INK} strokeWidth="1.1" strokeLinecap="round" />
+      <path d="M15 10.2c1.3-.5 2.6-.6 3.8-.3M15 13.2c1.3-.5 2.6-.6 3.8-.3" stroke={INK} strokeWidth="0.54" strokeLinecap="round" />
     </>
   ),
   grid: (
@@ -136,7 +140,7 @@ const GLYPHS: Record<StickerIconName, React.ReactNode> = {
   ),
   search: (
     <>
-      <path d="m15.5 15.5 5 5" stroke={LINE} strokeWidth="3" strokeLinecap="round" />
+      <path d="m15.5 15.5 5 5" stroke={LINE} strokeWidth="1.47" strokeLinecap="round" />
       <circle cx="10.5" cy="10.5" r="6.8" fill={YELLOW} {...S} />
       <path d="M7.6 9a3.3 3.3 0 0 1 2.6-2.4" stroke={PAPER} strokeWidth="1.6" strokeLinecap="round" />
     </>
@@ -186,7 +190,7 @@ const GLYPHS: Record<StickerIconName, React.ReactNode> = {
   youtube: (
     <>
       <rect x="2" y="5" width="20" height="14" rx="4.5" fill={ORANGE} {...S} />
-      <path d="M10 9v6l5-3-5-3Z" fill="#FFFFFF" stroke={INK} strokeWidth="1.1" strokeLinejoin="round" />
+      <path d="M10 9v6l5-3-5-3Z" fill="#FFFFFF" stroke={INK} strokeWidth="0.54" strokeLinejoin="round" />
     </>
   ),
   mail: (
@@ -200,8 +204,8 @@ const GLYPHS: Record<StickerIconName, React.ReactNode> = {
   essay: (
     <>
       <rect x="4" y="3" width="13" height="18" rx="2" fill={PAPER} {...S} />
-      <path d="M7 8h7M7 11.5h7M7 15h4" stroke={INK} strokeWidth="1.3" strokeLinecap="round" />
-      <path d="m15 19 5.5-8 1.8 1.2-5.5 8-2.3.6.5-1.8Z" fill={PINK} stroke={INK} strokeWidth="1.1" strokeLinejoin="round" />
+      <path d="M7 8h7M7 11.5h7M7 15h4" stroke={INK} strokeWidth="0.64" strokeLinecap="round" />
+      <path d="m15 19 5.5-8 1.8 1.2-5.5 8-2.3.6.5-1.8Z" fill={PINK} stroke={INK} strokeWidth="0.54" strokeLinejoin="round" />
     </>
   ),
   award: (
@@ -211,10 +215,54 @@ const GLYPHS: Record<StickerIconName, React.ReactNode> = {
       <path d="m12 6.2.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3.9-1.9Z" fill={ORANGE} />
     </>
   ),
+  /* ---- Venture logos ---- */
+  timewheel: (
+    <>
+      <circle cx="12" cy="12" r="9" fill={ORANGE} {...S} />
+      <path d="M12 3.6v1.8M20.4 12h-1.8M12 20.4v-1.8M3.6 12h1.8" stroke={INK} strokeWidth="0.69" strokeLinecap="round" />
+      <circle cx="12" cy="12" r="5.6" fill={PAPER} {...S} />
+      <path d="M12 8.6V12l2.5 1.5" stroke={INK} strokeWidth="0.78" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="12" cy="12" r=".9" fill={BLUE} />
+    </>
+  ),
+  sloth: (
+    <>
+      <path d="M9.5 4.2c.6-1 1.6-1.3 2.5-.6.9-.7 1.9-.4 2.5.6" stroke={LINE} strokeWidth="0.64" strokeLinecap="round" />
+      <circle cx="12" cy="12.6" r="8.6" fill={GREEN} {...S} />
+      <ellipse cx="12" cy="13.6" rx="6.2" ry="4.7" fill={PAPER} {...S} />
+      <ellipse cx="9.2" cy="12.9" rx="1.9" ry="1.25" transform="rotate(-18 9.2 12.9)" fill={INK} />
+      <ellipse cx="14.8" cy="12.9" rx="1.9" ry="1.25" transform="rotate(18 14.8 12.9)" fill={INK} />
+      <circle cx="9.5" cy="12.8" r=".45" fill={PAPER} />
+      <circle cx="14.5" cy="12.8" r=".45" fill={PAPER} />
+      <ellipse cx="12" cy="14.7" rx=".95" ry=".65" fill={INK} />
+      <path d="M10.7 16.3c.8.6 1.8.6 2.6 0" stroke={INK} strokeWidth="0.59" strokeLinecap="round" />
+    </>
+  ),
+  bogus: (
+    <>
+      <path d="M12 10.5c-2 0-3 3-2.7 5 .2 1.4 1.3 2.1 2.7 2.1s2.5-.7 2.7-2.1c.3-2-.7-5-2.7-5Z" fill={PINK} {...S} />
+      <path d="M5.5 18c2 .2 3.8-1.5 6.5-1.5s4.5 1.7 6.5 1.5c-1 2.2-3.6 3-6.5 2-2.9 1-5.5.2-6.5-2Z" fill={LINE} {...S} />
+      <circle cx="8" cy="9.6" r="3.3" fill={BLUE} {...S} />
+      <circle cx="16" cy="9.6" r="3.3" fill={BLUE} {...S} />
+      <path d="M11.3 9.4c.5-.4 1-.4 1.4 0" stroke={INK} strokeWidth="0.69" strokeLinecap="round" />
+      <path d="M4.8 4.6c1.6-1 3.6-1 5 .2M19.2 4.6c-1.6-1-3.6-1-5 .2" stroke={LINE} strokeWidth="0.78" strokeLinecap="round" />
+      <path d="M6.6 8.4c.4-.6 1-.9 1.6-.9" stroke={PAPER} strokeWidth="1" strokeLinecap="round" />
+    </>
+  ),
+  hawk: (
+    <>
+      <path d="M4.5 20.5c-.7-5 .3-9.8 3.6-12.9 2.3-2.2 5.3-3.1 8.2-2.5 2.5.5 4.3 2.3 4.7 4.6l-3.5 1.6c-.6 3.1-2.6 5.8-5.5 7.4l-1.1 1.8H4.5Z" fill={PINK} {...S} />
+      <path d="M17.3 9.5 21 9.3c.6 1.5.2 3.1-1 4-.4-1.1-1.3-1.7-2.7-1.7Z" fill={YELLOW} {...S} />
+      <circle cx="14.6" cy="9.1" r="1.6" fill={PAPER} {...S} />
+      <circle cx="14.9" cy="9.1" r=".6" fill={INK} />
+      <path d="M12.4 7.3l4 .5" stroke={INK} strokeWidth="0.69" strokeLinecap="round" />
+      <path d="M7.6 13.6c1.3.8 2.7 1 4.1.6M6.9 16.8c1.5.7 3.1.8 4.7.3" stroke={INK} strokeWidth="0.54" strokeLinecap="round" />
+    </>
+  ),
   gamepad: (
     <>
       <path d="M6.5 7.5h11a4 4 0 0 1 3.9 4.8l-.9 4.4a2.6 2.6 0 0 1-4.5 1.2L14 15.5h-4l-2 2.4a2.6 2.6 0 0 1-4.5-1.2l-.9-4.4a4 4 0 0 1 3.9-4.8Z" fill={BLUE} {...S} />
-      <path d="M8 10.3v3.4M6.3 12h3.4" stroke={INK} strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M8 10.3v3.4M6.3 12h3.4" stroke={INK} strokeWidth="0.73" strokeLinecap="round" />
       <circle cx="15.3" cy="11" r="1.15" fill={YELLOW} {...S} />
       <circle cx="17.6" cy="13.2" r="1.15" fill={PINK} {...S} />
     </>
@@ -224,14 +272,14 @@ const GLYPHS: Record<StickerIconName, React.ReactNode> = {
       <circle cx="12" cy="12" r="9" fill={ORANGE} {...S} />
       <circle cx="12" cy="12" r="5.6" fill={PAPER} {...S} />
       <circle cx="12" cy="12" r="2.4" fill={ORANGE} {...S} />
-      <path d="M12 12 20 4" stroke={LINE} strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M12 12 20 4" stroke={LINE} strokeWidth="0.78" strokeLinecap="round" />
       <path d="m17.5 3.5 3 .1.1 3" stroke={BLUE} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </>
   ),
   pen: (
     <>
       <path d="m15.5 3.5 5 5L9 20l-5.5 1 1-5.5L15.5 3.5Z" fill={PINK} {...S} />
-      <path d="m13.5 5.5 5 5" stroke={INK} strokeWidth="1.4" />
+      <path d="m13.5 5.5 5 5" stroke={INK} strokeWidth="0.69" />
       <path d="M3.5 21 4.4 16l4.6 4-5.5 1Z" fill={YELLOW} {...S} />
     </>
   ),
@@ -287,9 +335,9 @@ const GLYPHS: Record<StickerIconName, React.ReactNode> = {
   /* ---------- Profile & UI ---------- */
   briefcase: (
     <>
-      <path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7" stroke={LINE} strokeWidth="1.6" />
+      <path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7" stroke={LINE} strokeWidth="0.78" />
       <rect x="3" y="7" width="18" height="13" rx="2.5" fill={ORANGE} {...S} />
-      <path d="M3 12.5h18" stroke={INK} strokeWidth="1.3" />
+      <path d="M3 12.5h18" stroke={INK} strokeWidth="0.64" />
       <rect x="10" y="11" width="4" height="3" rx="0.8" fill={YELLOW} {...S} />
     </>
   ),
@@ -297,14 +345,14 @@ const GLYPHS: Record<StickerIconName, React.ReactNode> = {
     <>
       <rect x="2.2" y="9" width="11" height="6" rx="3" transform="rotate(-45 7.7 12)" fill={BLUE} {...S} />
       <rect x="10.8" y="9" width="11" height="6" rx="3" transform="rotate(-45 16.3 12)" fill={YELLOW} {...S} />
-      <path d="m9.5 14.5 5-5" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
+      <path d="m9.5 14.5 5-5" stroke={INK} strokeWidth="0.88" strokeLinecap="round" />
     </>
   ),
   calendar: (
     <>
       <rect x="3" y="4.5" width="18" height="16.5" rx="2.5" fill={PAPER} {...S} />
       <path d="M3 9.5V7a2.5 2.5 0 0 1 2.5-2.5h13A2.5 2.5 0 0 1 21 7v2.5H3Z" fill={ORANGE} {...S} />
-      <path d="M8 3v3.5M16 3v3.5" stroke={LINE} strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M8 3v3.5M16 3v3.5" stroke={LINE} strokeWidth="0.88" strokeLinecap="round" />
       <rect x="7" y="13" width="3" height="3" rx="0.6" fill={BLUE} />
       <rect x="14" y="13" width="3" height="3" rx="0.6" fill={YELLOW} />
     </>
@@ -313,13 +361,13 @@ const GLYPHS: Record<StickerIconName, React.ReactNode> = {
     <>
       <rect x="3" y="4.5" width="18" height="16.5" rx="2.5" fill={PAPER} {...S} />
       <path d="M3 9.5V7a2.5 2.5 0 0 1 2.5-2.5h13A2.5 2.5 0 0 1 21 7v2.5H3Z" fill={ORANGE} {...S} />
-      <path d="M8 3v3.5M16 3v3.5" stroke={LINE} strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M8 3v3.5M16 3v3.5" stroke={LINE} strokeWidth="0.88" strokeLinecap="round" />
       <path d="m8.5 15 2.3 2.3 4.7-4.7" stroke={GREEN} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
     </>
   ),
   coffee: (
     <>
-      <path d="M16.5 10h1.8a2.7 2.7 0 0 1 0 5.4h-1.8" stroke={LINE} strokeWidth="1.6" />
+      <path d="M16.5 10h1.8a2.7 2.7 0 0 1 0 5.4h-1.8" stroke={LINE} strokeWidth="0.78" />
       <path d="M4 9h13v6a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 15V9Z" fill={PAPER} {...S} />
       <path d="M4.3 11.5h12.4" stroke={ORANGE} strokeWidth="2" />
       <path d="M8 6c0-1.2 1-1.6 1-2.8M12.5 6c0-1.2 1-1.6 1-2.8" stroke={ORANGE} strokeWidth="1.6" strokeLinecap="round" />
@@ -337,7 +385,7 @@ const GLYPHS: Record<StickerIconName, React.ReactNode> = {
     <>
       <rect x="3.5" y="3.5" width="12" height="12" rx="2.2" fill={YELLOW} {...S} />
       <rect x="8.5" y="8.5" width="12" height="12" rx="2.2" fill={PAPER} {...S} />
-      <path d="M11.5 12.5h6M11.5 15.5h4" stroke={INK} strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M11.5 12.5h6M11.5 15.5h4" stroke={INK} strokeWidth="0.59" strokeLinecap="round" />
     </>
   ),
   verified: (
@@ -378,6 +426,25 @@ export function DiyaSticker({
       {active ? <path d="M12 7.2c.9 1.5 1.2 2.6 0 4-1.2-1.4-.9-2.5 0-4Z" fill={YELLOW} /> : null}
       <path d="M3 14.5Q12 11 21 14.5Q12 22 3 14.5Z" fill={ORANGE} {...S} />
       <path d="M8 16.6c2.6.8 5.4.8 8 0" stroke={YELLOW} strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/**
+ * Main logo as a sticker: "Sd" in brand orange inside a paper tile with an
+ * ink outline and a yellow baseline. Letters are stroked paths, so the mark
+ * never depends on a font.
+ */
+export function SdMark({ className = "size-8", title = "Sd — Shubham Datarkar" }: { className?: string; title?: string }) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" className={`shrink-0 ${className}`} role="img" aria-label={title}>
+      <rect x="4.5" y="4.5" width="39" height="39" rx="7.5" fill={PAPER} stroke={INK} strokeWidth="2.6" />
+      <path d="M8.5 39.5h31" stroke={YELLOW} strokeWidth="2" strokeLinecap="round" />
+      <g stroke={ORANGE} strokeWidth="4.4" strokeLinecap="round" strokeLinejoin="round" transform="translate(-0.7 -3)">
+        <path d="M21.6 21.2c-1-1.7-2.9-2.7-5.1-2.7-2.9 0-5 1.6-5 4.1 0 5.4 10.6 3.1 10.6 8.9 0 2.7-2.3 4.6-5.6 4.6-2.5 0-4.6-1-5.8-3" />
+        <path d="M36.3 31.2a5.1 5.3 0 1 1-10.2 0 5.1 5.3 0 0 1 10.2 0Z" />
+        <path d="M36.3 18.6v17.7" />
+      </g>
     </svg>
   );
 }

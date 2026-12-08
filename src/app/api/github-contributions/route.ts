@@ -9,9 +9,11 @@ export type ContributionDay = {
 };
 
 export async function GET() {
+  const year = new Date().getFullYear();
   try {
+    // Calendar year (Jan 1 – Dec 31): the periodic grid maps week 1 → element 1.
     const res = await fetch(
-      `https://github-contributions-api.jogruber.de/v4/${GITHUB_USER}?y=last`,
+      `https://github-contributions-api.jogruber.de/v4/${GITHUB_USER}?y=${year}`,
       {
         next: { revalidate: 3600 },
         headers: { Accept: "application/json" },
@@ -23,14 +25,14 @@ export async function GET() {
     }
 
     const data = (await res.json()) as {
-      total?: { lastYear?: number };
+      total?: Record<string, number>;
       contributions?: ContributionDay[];
     };
 
     const days = Array.isArray(data.contributions) ? data.contributions : [];
     const total =
-      typeof data.total?.lastYear === "number"
-        ? data.total.lastYear
+      typeof data.total?.[year] === "number"
+        ? data.total[year]
         : days.reduce((sum, d) => sum + d.count, 0);
 
     return NextResponse.json(

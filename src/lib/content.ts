@@ -338,6 +338,7 @@ export const ventureTiles = [
   {
     name: "Timewheel Internet",
     short: "TW",
+    icon: "timewheel",
     role: "Founder & CEO",
     href: "https://timewheel.co.in",
     bg: "#FE5100",
@@ -347,6 +348,7 @@ export const ventureTiles = [
   {
     name: "Book A Sloth",
     short: "BS",
+    icon: "sloth",
     role: "Chief Marketing Officer",
     href: "https://bookasloth.com",
     bg: "#4AB765",
@@ -356,6 +358,7 @@ export const ventureTiles = [
   {
     name: "Grey Hawks Media",
     short: "GH",
+    icon: "hawk",
     role: "Co-founder",
     href: "/about#ventures",
     bg: "#FF4D93",
@@ -365,6 +368,7 @@ export const ventureTiles = [
   {
     name: "The Bogus Company",
     short: "BC",
+    icon: "bogus",
     role: "Founder",
     href: "/about#ventures",
     bg: "#269CEF",
@@ -678,6 +682,7 @@ export const companies = [
   {
     name: "Timewheel Internet",
     kind: "Internet & SaaS studio",
+    icon: "timewheel",
     role: "Founder & CEO",
     since: "2025",
     blurb: "Internet products that compound while you sleep.",
@@ -686,6 +691,7 @@ export const companies = [
   {
     name: "Book A Sloth",
     kind: "Booking SaaS",
+    icon: "sloth",
     role: "CMO",
     since: "2026",
     blurb: "India's calmest booking platform — appointments without the chaos.",
@@ -694,6 +700,7 @@ export const companies = [
   {
     name: "The Bogus Company",
     kind: "Creative & ads studio",
+    icon: "bogus",
     role: "Founder",
     since: "2021",
     blurb: "Where ideas dress up as ads and refuse to be ignored.",
@@ -702,6 +709,7 @@ export const companies = [
   {
     name: "Grey Hawks Media",
     kind: "Performance marketing",
+    icon: "hawk",
     role: "Co-founder",
     since: "2025",
     blurb: "Acquisition systems built to scale without losing the plot.",

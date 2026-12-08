@@ -11,9 +11,8 @@ import {
   profile,
   recentUpdates,
   site,
-  ventureTiles,
 } from "@/lib/content";
-import { DiyaSticker, StickerIcon } from "@/components/sticker-icons";
+import { DiyaSticker, SdMark, StickerIcon } from "@/components/sticker-icons";
 import { COOL_TINT, WARM_TINT, warmNow } from "@/lib/torch/warm-now";
 import { LEFT_NAV_ITEMS, NavIcon, isNavActiveFor } from "@/components/nav-items";
 import { MobileChrome } from "@/components/mobile-chrome";
@@ -88,7 +87,7 @@ export function XHomeProfileHero() {
           <Link
             href="/about"
             title="Shubham Datarkar — About"
-            className="relative z-10 -mt-14 block size-28 shrink-0 overflow-hidden rounded-full border-4 border-[var(--paper)] bg-[#0F1111] outline outline-[1.5px] outline-[var(--ink)] transition-transform hover:-translate-x-px hover:-translate-y-px sm:-mt-16 sm:size-32"
+            className="relative z-10 -mt-14 block size-28 shrink-0 overflow-hidden rounded-full border-4 border-[var(--paper)] bg-[#0F1111] outline outline-[1.5px] outline-[var(--ink)] transition-transform hover:scale-[1.03] sm:-mt-16 sm:size-32"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -243,7 +242,6 @@ export function XHomeShell({
     () => false,
   );
 
-  const isDarkSurface = mounted && (theme === "dark" || theme === "torch");
   const isTorch = mounted && theme === "torch";
   const flameTint = mounted ? (warmNow() ? WARM_TINT : COOL_TINT) : WARM_TINT;
 
@@ -268,16 +266,7 @@ export function XHomeShell({
               aria-label={`${site.name} — Home`}
               className="mb-3 inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-[var(--accent)] xl:ml-1"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={
-                  isDarkSurface
-                    ? "/logos/sd-micro-dark.png"
-                    : "/logos/sd-primary-light.png"
-                }
-                alt="Sd '95"
-                className="size-7 object-contain"
-              />
+              <SdMark className="size-8" />
             </Link>
 
             {/* Vertical Menu */}
@@ -366,7 +355,7 @@ export function XHomeShell({
               className={`inline-flex h-9 items-center gap-2 rounded-full border-[1.5px] border-[var(--ink)] px-2.5 text-xs font-medium transition-transform duration-[120ms] ease-out xl:w-full ${
                 isTorch
                   ? "relative z-[10000] bg-black text-white"
-                  : "bg-[var(--paper)] text-[var(--muted-foreground)] hover:-translate-x-px hover:-translate-y-px hover:text-[var(--foreground)]"
+                  : "bg-[var(--paper)] text-[var(--muted-foreground)] hover:scale-[1.03] hover:text-[var(--foreground)]"
               }`}
             >
               {!mounted ? (
@@ -407,16 +396,10 @@ export function XHomeShell({
               aria-label={`${site.name} — Home`}
               className="inline-flex shrink-0 items-center transition-opacity hover:opacity-85"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={
-                  isDarkSurface
-                    ? "/logos/sd-wordmark-dark.png"
-                    : "/logos/sd-wordmark-light.png"
-                }
-                alt="Sd '95 — Shubham Datarkar"
-                className="h-[28px] w-auto object-contain"
-              />
+              <SdMark className="size-8" />
+              <span className="ml-2 text-[16px] font-bold tracking-[-0.02em] text-[var(--foreground)]">
+                {site.name}
+              </span>
             </Link>
 
             {/* Icon next to Logo & Name -> meeticulous.com/welcome */}
@@ -508,21 +491,14 @@ export function XHomeShell({
             </h2>
 
             <ul className="mt-3.5 space-y-3">
-              {companies.slice(0, 3).map((co, i) => {
-                const tile = ventureTiles[i] ?? ventureTiles[0];
+              {companies.slice(0, 3).map((co) => {
                 return (
                   <li
                     key={co.name}
                     className="flex items-center justify-between gap-2.5"
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
-                      <span
-                        style={{ backgroundColor: tile.bg, color: tile.fg }}
-                        className="flex size-9 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-bold"
-                        aria-hidden
-                      >
-                        {tile.short}
-                      </span>
+                      <StickerIcon name={co.icon} className="size-9" />
                       <div className="min-w-0 leading-tight">
                         <p className="truncate text-[13px] font-semibold text-[var(--foreground)]">
                           {co.name}
@@ -570,7 +546,7 @@ export function XHomeShell({
             </h2>
 
             <ul className="mt-3 space-y-3">
-              {recentUpdates.map((item) => {
+              {recentUpdates.slice(0, 3).map((item) => {
                 const body = (
                   <>
                     <div className="min-w-0">

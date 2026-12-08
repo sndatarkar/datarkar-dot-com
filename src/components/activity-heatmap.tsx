@@ -17,23 +17,43 @@ type ApiResponse = {
   live: boolean;
 };
 
+type Block = "s" | "p" | "d";
+
 type PeriodicCell = {
-  index: number;
-  row: number; // 1..7
+  index: number; // atomic number = week of the year
+  row: number; // 1..5
   col: number; // 1..18
+  block: Block;
   count: number;
   level: 0 | 1 | 2 | 3 | 4;
   dateLabel: string;
+  future: boolean;
 };
 
-// Classic 18-column × 7-period Periodic Table silhouette (90 element cells)
-const PERIODIC_SLOTS: { row: number; col: number }[] = (() => {
-  const slots: { row: number; col: number }[] = [];
-  for (let row = 1; row <= 7; row++) {
+// Block colours from the sticker palette; levels are tints of each.
+const BLOCK_COLOR: Record<Block, string> = {
+  s: "#269CEF",
+  d: "#FE5100",
+  p: "#4AB765",
+};
+const BLOCK_NAME: Record<Block, string> = { s: "s-block", d: "d-block", p: "p-block" };
+const LEVEL_MIX = [0, 28, 52, 76, 100];
+
+function cellColor(block: Block, level: number) {
+  if (level === 0) return "var(--heatmap-level-0)";
+  return `color-mix(in srgb, ${BLOCK_COLOR[block]} ${LEVEL_MIX[level]}%, var(--paper))`;
+}
+
+// Periods 1–5 of the real table, in atomic-number order: H (1) … Xe (54).
+// 54 elements ≥ 53 weeks, so element N is week N of the year.
+const PERIODIC_SLOTS: { row: number; col: number; block: Block }[] = (() => {
+  const slots: { row: number; col: number; block: Block }[] = [];
+  for (let row = 1; row <= 5; row++) {
     for (let col = 1; col <= 18; col++) {
       if (row === 1 && col > 1 && col < 18) continue;
       if ((row === 2 || row === 3) && col > 2 && col < 13) continue;
-      slots.push({ row, col });
+      const block: Block = col <= 2 || (row === 1 && col === 18) ? "s" : col <= 12 ? "d" : "p";
+      slots.push({ row, col, block });
     }
   }
   return slots;
@@ -54,17 +74,14 @@ function levelFromBucket(count: number, maxCount: number): 0 | 1 | 2 | 3 | 4 {
   return 4;
 }
 
+// Placeholder until the API answers: no real dates, so server and client match.
 function fallbackDays(): ContributionDay[] {
   const days: ContributionDay[] = [];
-  for (let i = 0; i < 360; i++) {
+  for (let i = 0; i < 365; i++) {
     const hash = Math.sin(i * 12.9898 + 41.2) * 43758.5453;
     const frac = hash - Math.floor(hash);
     const count = frac < 0.35 ? 0 : Math.floor(frac * 14);
-    days.push({
-      date: `Day ${i + 1}`,
-      count,
-      level: count === 0 ? 0 : count < 4 ? 1 : count < 8 ? 2 : count < 11 ? 3 : 4,
-    });
+    days.push({ date: "", count, level: 0 });
   }
   return days;
 }
@@ -96,39 +113,35 @@ export function ActivityHeatmap() {
       data?.total ??
       days.reduce((sum, d) => sum + d.count, 0);
 
-    // Map the last year's days evenly across the 90 Periodic Table cells
-    const countSlots = PERIODIC_SLOTS.length;
-    const buckets: { count: number; start: string; end: string }[] = [];
-    for (let i = 0; i < countSlots; i++) {
-      const startIdx = Math.floor((i * days.length) / countSlots);
-      const endIdx = Math.max(
-        startIdx + 1,
-        Math.floor(((i + 1) * days.length) / countSlots),
-      );
-      const slice = days.slice(startIdx, endIdx);
-      const sum = slice.reduce((acc, d) => acc + d.count, 0);
-      buckets.push({
-        count: sum,
-        start: slice[0]?.date ?? "",
-        end: slice[slice.length - 1]?.date ?? "",
+    // Week N (Jan 1–7 is week 1) → element N.
+    // Only read the clock once live data is in (client-only), so prerender stays static.
+    const today = data ? new Date().toISOString().slice(0, 10) : "";
+    const weeks: { count: number; start: string; end: string }[] = [];
+    for (let i = 0; i < days.length; i += 7) {
+      const slice = days.slice(i, i + 7);
+      weeks.push({
+        count: slice.reduce((acc, d) => acc + d.count, 0),
+        start: slice[0].date,
+        end: slice[slice.length - 1].date,
       });
     }
 
-    const maxBucket = Math.max(...buckets.map((b) => b.count), 1);
+    const maxWeek = Math.max(...weeks.map((w) => w.count), 1);
 
-    const mapped: PeriodicCell[] = PERIODIC_SLOTS.map((slot, idx) => {
-      const b = buckets[idx];
-      const dateLabel =
-        b.start && b.end && b.start !== b.end
-          ? `${formatShortDate(b.start)} – ${formatShortDate(b.end)}`
-          : formatShortDate(b.start);
+    const mapped: PeriodicCell[] = PERIODIC_SLOTS.slice(0, weeks.length).map((slot, idx) => {
+      const w = weeks[idx];
+      const dateLabel = !w.start
+        ? `Week ${idx + 1}`
+        : w.start === w.end
+          ? formatShortDate(w.start)
+          : `${formatShortDate(w.start)} – ${formatShortDate(w.end)}`;
       return {
         index: idx + 1,
-        row: slot.row,
-        col: slot.col,
-        count: b.count,
-        level: levelFromBucket(b.count, maxBucket),
+        ...slot,
+        count: w.count,
+        level: levelFromBucket(w.count, maxWeek),
         dateLabel,
+        future: Boolean(w.start) && w.start > today,
       };
     });
 
@@ -166,7 +179,7 @@ export function ActivityHeatmap() {
         className="grid w-full gap-[3px] sm:gap-1"
         style={{
           gridTemplateColumns: "repeat(18, minmax(0, 1fr))",
-          gridTemplateRows: "repeat(7, minmax(0, 1fr))",
+          gridTemplateRows: "repeat(5, minmax(0, 1fr))",
         }}
       >
         {/* Center Periodic Table Alcove (Rows 1–3, Cols 3–12): Live GitHub Readout */}
@@ -183,19 +196,18 @@ export function ActivityHeatmap() {
               : `${totalCommits.toLocaleString()} commits`}
           </p>
           <p className="hidden font-mono text-[9.5px] text-[var(--muted-foreground)] sm:block">
-            {hovered ? "4-day shipping window" : "Last 12 months · 90 elements · No scroll"}
+            {hovered ? `Week ${hovered.index} · ${BLOCK_NAME[hovered.block]}` : "1 element = 1 week · Jan → Dec"}
           </p>
         </div>
 
-        {/* 90 Periodic Table Cells */}
+        {/* One element per week */}
         {cells.map((cell) => {
           const isActive = hovered?.index === cell.index;
-          const bgVar = `var(--heatmap-level-${cell.level})`;
           const textTone =
             cell.level >= 3
-              ? "text-white"
+              ? "text-[#0F1111]"
               : cell.level >= 1
-                ? "text-[#0F1111] dark:text-[#F2F2F2]"
+                ? "text-[var(--ink)]"
                 : "text-[var(--muted-foreground)]/50";
 
           return (
@@ -209,9 +221,10 @@ export function ActivityHeatmap() {
               style={{
                 gridColumn: cell.col,
                 gridRow: cell.row,
-                backgroundColor: bgVar,
+                backgroundColor: cellColor(cell.block, cell.level),
+                opacity: cell.future ? 0.45 : undefined,
               }}
-              title={`${cell.dateLabel}: ${cell.count} commits`}
+              title={`Element #${cell.index} · ${cell.dateLabel}: ${cell.count} commits`}
               aria-label={`${cell.dateLabel}: ${cell.count} commits`}
               className={`aspect-square w-full rounded-[4px] border font-mono text-[8px] font-semibold leading-none transition-transform duration-150 focus:outline-none sm:rounded-[5px] sm:text-[9px] ${textTone} ${
                 isActive
@@ -230,19 +243,22 @@ export function ActivityHeatmap() {
       {/* Minimal Footer Legend */}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[var(--muted-foreground)]">
         <span>
-          {totalCommits.toLocaleString()} GitHub contributions in the past year
+          {totalCommits.toLocaleString()} GitHub contributions this year
         </span>
 
-        <span className="inline-flex items-center gap-1">
-          <span>Less</span>
-          {[0, 1, 2, 3, 4].map((lvl) => (
-            <span
-              key={lvl}
-              className="inline-block size-2.5 rounded-[3px]"
-              style={{ backgroundColor: `var(--heatmap-level-${lvl})` }}
-            />
+        <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
+          {(["s", "d", "p"] as const).map((b) => (
+            <span key={b} className="inline-flex items-center gap-1">
+              <span>{b}</span>
+              {[1, 2, 3, 4].map((lvl) => (
+                <span
+                  key={lvl}
+                  className="inline-block size-2.5 rounded-[3px]"
+                  style={{ backgroundColor: cellColor(b, lvl) }}
+                />
+              ))}
+            </span>
           ))}
-          <span>More</span>
         </span>
       </div>
     </section>

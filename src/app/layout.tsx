@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Gochi_Hand } from "next/font/google";
+import { Gochi_Hand, Poppins } from "next/font/google";
 
 import { AppShell } from "@/components/app-shell";
 import { CommandPalette } from "@/components/command-palette";
@@ -10,9 +10,10 @@ import { site, socials } from "@/lib/content";
 
 import "./globals.css";
 
-const geist = Geist({
-  variable: "--font-geist",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -20,12 +21,6 @@ const gochiHand = Gochi_Hand({
   variable: "--font-gochi",
   subsets: ["latin"],
   weight: "400",
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
   display: "swap",
 });
 
@@ -151,7 +146,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`light ${geist.variable} ${geistMono.variable} ${gochiHand.variable}`}
+      className={`light ${poppins.variable} ${gochiHand.variable}`}
       suppressHydrationWarning
     >
       <head>

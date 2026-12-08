@@ -29,7 +29,7 @@ export function NavIcon({ kind }: { kind: (typeof LEFT_NAV_ITEMS)[number]["icon"
   return (
     <StickerIcon
       name={NAV_STICKERS[kind]}
-      className="size-[22px] transition-transform duration-150 group-hover:-rotate-6 group-hover:scale-110"
+      className="size-[22px] transition-transform duration-150 group-hover:scale-110"
     />
   );
 }

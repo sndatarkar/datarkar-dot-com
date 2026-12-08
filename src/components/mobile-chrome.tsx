@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { LEFT_NAV_ITEMS, NavIcon, isNavActiveFor } from "@/components/nav-items";
-import { DiyaSticker, StickerIcon, type StickerIconName } from "@/components/sticker-icons";
+import { DiyaSticker, SdMark, StickerIcon, type StickerIconName } from "@/components/sticker-icons";
 import { useTheme } from "@/components/theme-provider";
 import { profile, site } from "@/lib/content";
 import { COOL_TINT, WARM_TINT, warmNow } from "@/lib/torch/warm-now";
@@ -70,7 +70,6 @@ export function MobileChrome() {
   const pathname = usePathname();
   const { theme, openCommandPalette } = useTheme();
   const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
-  const isDark = mounted && theme !== "light";
   const hidden = useHideOnScrollDown();
   const drawerRef = useRef<HTMLDialogElement>(null);
 
@@ -103,12 +102,7 @@ export function MobileChrome() {
           </button>
 
           <Link href="/" aria-label={`${site.name} — Home`} className="inline-flex">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={isDark ? "/logos/sd-micro-dark.png" : "/logos/sd-primary-light.png"}
-              alt="Sd '95"
-              className="size-7 object-contain"
-            />
+            <SdMark className="size-8" />
           </Link>
 
           <ThemeButton className="justify-self-end" />

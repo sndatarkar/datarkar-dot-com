@@ -35,7 +35,7 @@ export function GoodMorningSection() {
           onClick={() => setLeftIdx((i) => (i + 1) % LEFT_VARIANTS.length)}
           title="Click to swap mascot"
           aria-label="Swap left mascot"
-          className="group -mb-1 inline-flex transition-transform duration-150 hover:-translate-y-1 hover:rotate-3 active:scale-95"
+          className="group -mb-1 inline-flex transition-transform duration-150 hover:scale-110 active:scale-95"
         >
           <CornerMascot variant={LEFT_VARIANTS[leftIdx]} className="size-11" />
         </button>
@@ -45,7 +45,7 @@ export function GoodMorningSection() {
           onClick={() => setRightIdx((i) => (i + 1) % RIGHT_VARIANTS.length)}
           title="Click to swap mascot"
           aria-label="Swap right mascot"
-          className="group -mb-1 inline-flex transition-transform duration-150 hover:-translate-y-1 hover:-rotate-3 active:scale-95"
+          className="group -mb-1 inline-flex transition-transform duration-150 hover:scale-110 active:scale-95"
         >
           <CornerMascot variant={RIGHT_VARIANTS[rightIdx]} className="size-11" />
         </button>

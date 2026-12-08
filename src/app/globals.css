@@ -266,9 +266,10 @@
   --color-destructive: var(--destructive);
   --color-success: var(--success);
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  /* No typewriter face: "mono" metadata (dates, handles, labels) uses Poppins too */
+  --font-mono: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-gochi), "Comic Sans MS", cursive;
 }
 
@@ -293,6 +294,21 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+/* Every h1/h2/h3 uses the handwritten display face (single weight, so no faux bold).
+   Unlayered on purpose: beats font-weight/tracking utilities on headings. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+/* h3s are sized for body text (13–15px); match Poppins' x-height so the
+   handwritten face doesn't read smaller than the copy around it. */
+h3 {
+  font-size-adjust: ex-height 0.55;
 }
 
 ::selection {
@@ -427,7 +443,7 @@ body {
   line-height: 1.15;
 }
 
-/* Buttons: 8px radius, lift 1px + reveal offset outline on hover */
+/* Buttons: 8px radius, zoom on hover */
 .pn-btn-primary,
 .pn-btn-secondary {
   display: inline-flex;
@@ -451,16 +467,12 @@ body {
 }
 /* Hover lift only for real pointers; touch gets the :active press instead */
 @media (hover: hover) and (pointer: fine) {
+  /* Hover = zoom only: no lift, tilt or shadow change */
   .pn-btn-primary:hover,
-  .pn-btn-secondary:hover {
-    transform: translate(-1px, -1px);
-    box-shadow:
-      3px 3px 0 0 var(--paper),
-      3px 3px 0 var(--outline-w) var(--ink);
-  }
+  .pn-btn-secondary:hover,
   .pn-fab:hover,
   .nav-tile:hover {
-    transform: translate(-1px, -1px);
+    transform: scale(1.04);
   }
   .pn-nav-item:hover {
     background-color: var(--accent);
@@ -470,8 +482,7 @@ body {
 .pn-btn-secondary:active,
 .pn-fab:active,
 .nav-tile:active {
-  transform: translateY(1px);
-  box-shadow: none;
+  transform: scale(0.97);
 }
 
 /* Chips: full pill, white, small icon + label; selected = ink fill */
@@ -608,7 +619,7 @@ body {
     transition: transform 120ms ease-out;
   }
   .game-key:active {
-    transform: translateY(1px);
+    transform: scale(0.95);
   }
   .game-tile--correct,
   .game-tile--present,

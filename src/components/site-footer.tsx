@@ -33,8 +33,8 @@ export function SiteFooter() {
         {/* Live presence strip + GitHub & X */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-left">
           <div className="flex items-center gap-2.5">
-            <div className="relative flex size-8 items-center justify-center rounded-[8px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] font-mono text-[10px] font-bold text-[var(--foreground)]">
-              TW
+            <div className="relative flex size-8 items-center justify-center">
+              <StickerIcon name="timewheel" className="size-8" />
               <span className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full bg-[#4AB765] ring-2 ring-[var(--background)]" />
             </div>
             <div className="leading-tight">

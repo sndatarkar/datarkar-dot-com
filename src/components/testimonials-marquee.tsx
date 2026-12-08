@@ -64,7 +64,7 @@ export function TestimonialsMarquee() {
       >
         <span>View all {testimonials.length} testimonials</span>
         <span
-          className="font-mono text-xs transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          className="font-mono text-xs transition-transform duration-150 inline-block group-hover:scale-125"
           aria-hidden
         >
           ↗
