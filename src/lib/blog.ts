@@ -41,6 +41,7 @@ export const BLOG_CATEGORIES = [
   { slug: "ai", label: "AI", description: "Workflows, prompting, and automation that ships." },
   { slug: "saas", label: "SaaS", description: "Building, pricing, and growing internet products." },
   { slug: "founder", label: "Founder", description: "Operating ventures, mental models, and lessons from the field." },
+  { slug: "updates", label: "Updates", description: "The daily log — what shipped, what broke, and what it taught me." },
 ] as const;
 
 type Row = Omit<Post, "date"> & { published_at: string };
@@ -73,10 +74,14 @@ export const readMins = (words: number) => Math.max(1, Math.round(words / 220));
 export const formatPostDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 
-/** Hero tabs shared by /blog and /blog/[category]. */
-export const blogTabs = (active?: string) => [
+/** Hero tabs shared by /blog and /blog/[category]: only categories that have posts. */
+export const blogTabs = (posts: Post[], active?: string) => [
   { label: "All", href: "/blog", active: !active },
-  ...BLOG_CATEGORIES.map((c) => ({ label: c.label, href: `/blog/${c.slug}`, active: c.slug === active })),
+  ...BLOG_CATEGORIES.filter((c) => posts.some((p) => p.category === c.slug)).map((c) => ({
+    label: c.label,
+    href: `/blog/${c.slug}`,
+    active: c.slug === active,
+  })),
 ];
 
 /** Newsletter the blog publishes as (name/promise/claim carried over from the old site). */
@@ -96,4 +101,5 @@ export const CATEGORY_STYLE: Record<string, { color: string; icon: StickerIconNa
   ai: { color: "#FF4D93", icon: "spark" },
   saas: { color: "#269CEF", icon: "layers" },
   founder: { color: "#FE5100", icon: "target" },
+  updates: { color: "#4AB765", icon: "calendar-check" },
 };

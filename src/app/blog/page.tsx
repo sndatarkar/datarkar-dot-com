@@ -28,9 +28,9 @@ export default async function BlogPage() {
         emblemBg="#FFFFFF"
         emblemText="Bl"
         emblemIcon={<StickerIcon name="essay" className="size-10" />}
-        metaLine="SEO · Performance · Content · AI · SaaS"
+        metaLine={blogTabs(posts).slice(1).map((t) => t.label).join(" · ")}
         primaryCta={{ label: "Book a call", href: site.bookingUrl, external: true }}
-        tabs={blogTabs()}
+        tabs={blogTabs(posts)}
       />
       <PostList posts={posts} title="All posts" />
     </>

@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { PageHeroBanner } from "@/components/page-hero-banner";
 import { PostList } from "@/components/post-list";
 import { StickerIcon } from "@/components/sticker-icons";
-import { BLOG_CATEGORIES, blogTabs, categoryOf, postsIn } from "@/lib/blog";
+import { BLOG_CATEGORIES, blogTabs, categoryOf, getPosts } from "@/lib/blog";
 import { site } from "@/lib/content";
 
 type PageParams = { category: string };
@@ -32,7 +32,8 @@ export default function CategoryPage({ params }: { params: Promise<PageParams> }
 async function Category({ params }: { params: Promise<PageParams> }) {
   const cat = categoryOf((await params).category);
   if (!cat) notFound();
-  const list = await postsIn(cat.slug);
+  const all = await getPosts();
+  const list = all.filter((p) => p.category === cat.slug);
   return (
     <>
       <PageHeroBanner
@@ -46,9 +47,9 @@ async function Category({ params }: { params: Promise<PageParams> }) {
         emblemBg="#FFFFFF"
         emblemText="Bl"
         emblemIcon={<StickerIcon name="essay" className="size-10" />}
-        metaLine="SEO · Performance · Content · AI · SaaS"
+        metaLine={blogTabs(all).slice(1).map((t) => t.label).join(" · ")}
         primaryCta={{ label: "Book a call", href: site.bookingUrl, external: true }}
-        tabs={blogTabs(cat.slug)}
+        tabs={blogTabs(all, cat.slug)}
       />
       <PostList posts={list} title={`${cat.label} posts`} showCategory={false} />
     </>

@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { LikeButton } from "@/components/like-button";
 import { StickerIcon } from "@/components/sticker-icons";
 import { formatPostDate } from "@/lib/blog";
@@ -40,7 +42,7 @@ export function TweetCard({ tweet }: { tweet: Tweet }) {
     <article className="flex gap-3 px-4 py-4 sm:px-5">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={tweet.avatar || "/profile.jpg"}
+        src="/profile.jpg" // founder-only feed; the local photo saves a storage fetch per card
         alt=""
         className="size-10 shrink-0 rounded-full border-[1.5px] border-[var(--ink)] bg-[#0F1111] object-cover object-top"
       />
@@ -84,16 +86,16 @@ export function TweetCard({ tweet }: { tweet: Tweet }) {
           <div
             className={`mt-2 grid gap-1 overflow-hidden rounded-xl border-[1.5px] border-[var(--ink)] ${tweet.images.length > 1 ? "grid-cols-2" : ""}`}
           >
-            {tweet.images.slice(0, 4).map((src, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={i}
-                src={src}
-                alt=""
-                loading="lazy"
-                className={tweet.images!.length > 1 ? "aspect-video size-full object-cover" : "h-auto w-full"}
-              />
-            ))}
+            {/* next/image: storage serves each file once, then the optimiser's cache does (egress). */}
+            {tweet.images.length > 1
+              ? tweet.images.slice(0, 4).map((src, i) => (
+                  <div key={i} className="relative aspect-video">
+                    <Image src={src} alt="" fill sizes="(max-width: 640px) 50vw, 300px" className="object-cover" />
+                  </div>
+                ))
+              : (
+                  <Image src={tweet.images[0]} alt="" width={1200} height={1200} sizes="(max-width: 640px) 100vw, 600px" className="h-auto w-full" />
+                )}
           </div>
         ) : null}
 

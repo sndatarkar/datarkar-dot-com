@@ -22,7 +22,7 @@ export default async function TweetsPage() {
         title="Thinking out loud."
         subtitle="Short notes and build-in-public updates"
         description="The small stuff that doesn't make a blog post: links, half-formed ideas and what shipped this week."
-        statusLabel={`${tweets.length} tweets`}
+        statusLabel={`${tweets.length} latest`}
         statusColor="#FE5100"
         emblemBg="#FFFFFF"
         emblemText="Tw"
@@ -33,7 +33,7 @@ export default async function TweetsPage() {
       <section className="section-band">
         <div className="section-header-bar flex items-center justify-between">
           <h2 className="section-heading">Latest</h2>
-          <span className="font-mono text-[11px] text-[var(--muted-foreground)]">{tweets.length} tweets</span>
+          <span className="font-mono text-[11px] text-[var(--muted-foreground)]">newest {tweets.length}</span>
         </div>
         {tweets.length ? (
           <div className="divide-y divide-[var(--border)]">

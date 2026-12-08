@@ -23,7 +23,6 @@ export type Tweet = {
   date: string;
   name: string;
   username: string;
-  avatar: string | null;
 };
 
 type Row = {
@@ -39,13 +38,13 @@ type Row = {
   up_count: number;
   reply_count: number;
   publish_at: string;
-  profiles: { username: string; display_name: string | null; avatar_url: string | null };
+  profiles: { username: string; display_name: string | null };
 };
 
 // The secret key bypasses RLS, so every visibility rule the old site's
 // community_visible_public() applied is spelled out here.
 const QUERY = [
-  "select=id,public_id,type,body,images,youtube_id,poll,meta,tags,up_count,reply_count,publish_at,profiles!inner(username,display_name,avatar_url,is_founder)",
+  "select=id,public_id,type,body,images,youtube_id,poll,meta,tags,up_count,reply_count,publish_at,profiles!community_posts_user_id_fkey!inner(username,display_name,is_founder)",
   "profiles.is_founder=is.true",
   "parent_id=is.null",
   "reblog_of=is.null",
@@ -53,13 +52,14 @@ const QUERY = [
   "deleted_at=is.null",
   "audience=eq.everyone",
   "order=publish_at.desc",
-  "limit=200", // ponytail: one page; add paging past 200 tweets
+  // ponytail: newest 30 only (1,500+ exist, and Supabase egress is tight); add "older" paging when wanted.
+  "limit=30",
 ].join("&");
 
 /** Newest first; [] when Supabase isn't configured or the read fails. */
 export async function getTweets(): Promise<Tweet[]> {
   "use cache";
-  cacheLife("minutes"); // like counts stay fresh-ish
+  cacheLife("hours"); // egress: one Supabase read per hour; likes adjust client-side
   try {
     const now = encodeURIComponent(new Date().toISOString());
     const rows = (await rest(`community_posts?${QUERY}&publish_at=lte.${now}`)) as Row[] | null;
@@ -78,7 +78,6 @@ export async function getTweets(): Promise<Tweet[]> {
       date: r.publish_at,
       name: r.profiles.display_name || r.profiles.username,
       username: r.profiles.username,
-      avatar: r.profiles.avatar_url,
     }));
   } catch (e) {
     console.warn("[tweets] Supabase read failed:", (e as Error).message);

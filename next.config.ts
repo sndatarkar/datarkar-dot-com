@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  images: {
+    // Tweet images live in the old site's Supabase storage.
+    remotePatterns: [{ protocol: "https", hostname: "oyzzgjrefkppqkxjccot.supabase.co", pathname: "/storage/v1/object/public/**" }],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
