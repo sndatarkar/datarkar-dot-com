@@ -35,7 +35,7 @@ export default function GamesHubPage() {
                 <span className="flex min-w-0 items-center gap-3.5">
                   <StickerIcon
                     name={g.icon}
-                    className="size-9 transition-transform duration-150 group-hover:scale-110"
+                    className="size-9 transition-transform duration-150 group-hover:scale-[1.03]"
                   />
                   <span className="min-w-0">
                     <span className="block text-[14px] font-semibold">{g.name}</span>

@@ -81,7 +81,7 @@ function CommandPaletteDialog() {
       {
         id: "act-book",
         group: "Actions",
-        label: "Book a call on Book A Sloth",
+        label: "Book a call",
         hint: "↗",
         action: () => go(site.bookingUrl, true),
       },

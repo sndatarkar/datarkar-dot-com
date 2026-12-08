@@ -130,7 +130,7 @@ function ElementTile({
             src={element.src}
             alt={`${element.name} — Shubham Datarkar`}
             loading="lazy"
-            className={`object-contain transition-transform duration-200 group-hover:scale-[1.04] ${
+            className={`object-contain transition-transform duration-200 group-hover:scale-[1.012] ${
               element.family === "lockup"
                 ? "max-h-[34px] max-w-[86%]"
                 : element.id === "sd-micro-dark"
@@ -366,7 +366,7 @@ export function PeriodicLogosSection() {
                     aria-label={`Preview on ${hex}`}
                     title={`Preview on ${hex}`}
                     style={{ backgroundColor: hex }}
-                    className={`size-4 rounded-full border transition-transform hover:scale-110 ${
+                    className={`size-4 rounded-full border transition-transform hover:scale-[1.03] ${
                       previewBg.toUpperCase() === hex
                         ? "ring-2 ring-[#FE5100] ring-offset-1 ring-offset-[var(--background)] border-white/40"
                         : "border-[var(--border-strong)]"

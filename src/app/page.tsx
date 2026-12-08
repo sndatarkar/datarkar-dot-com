@@ -90,7 +90,7 @@ export default function HomePage() {
                 idx >= 2 ? "sm:border-t sm:border-[var(--border)]" : ""
               } ${idx % 2 === 1 ? "sm:border-l sm:border-[var(--border)]" : ""}`}
             >
-              <div className="mt-0.5 shrink-0 transition-transform duration-150 group-hover:scale-110">
+              <div className="mt-0.5 shrink-0 transition-transform duration-150 group-hover:scale-[1.03]">
                 <CaseStudySticker kind={study.sticker} className="size-9" />
               </div>
 
@@ -125,7 +125,7 @@ export default function HomePage() {
         >
           <span>See all {caseStudies.length} case studies</span>
           <span
-            className="font-mono text-xs transition-transform duration-150 inline-block group-hover:scale-125"
+            className="font-mono text-xs transition-transform duration-150 inline-block group-hover:scale-[1.075]"
             aria-hidden
           >
             ↗
@@ -200,8 +200,8 @@ export default function HomePage() {
                 href={site.bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Book a coffee chat on Book A Sloth"
-                aria-label="Book a coffee chat on Book A Sloth"
+                title="Book a coffee chat"
+                aria-label="Book a coffee chat"
                 className="pn-btn-secondary relative size-12 rounded-[10px]"
               >
                 <StickerIcon name="coffee" className="size-6" />

@@ -30,7 +30,7 @@ export function SocialsGrid({ items }: { items: readonly SocialItem[] }) {
         const inner = (
           <>
             <div className="flex min-w-0 items-center gap-3">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-[8px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] transition-transform duration-[120ms] ease-out group-hover:scale-110">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-[8px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] transition-transform duration-[120ms] ease-out group-hover:scale-[1.03]">
                 <SocialIcon id={item.id} />
               </span>
               <div className="min-w-0">
@@ -50,7 +50,7 @@ export function SocialsGrid({ items }: { items: readonly SocialItem[] }) {
                   <StickerIcon name="copy" className="size-4" />
                 )
               ) : (
-                <span className="inline-block transition-transform duration-150 group-hover:scale-125">
+                <span className="inline-block transition-transform duration-150 group-hover:scale-[1.075]">
                   ↗
                 </span>
               )}

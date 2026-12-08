@@ -16,6 +16,7 @@ import { DiyaSticker, SdMark, StickerIcon } from "@/components/sticker-icons";
 import { COOL_TINT, WARM_TINT, warmNow } from "@/lib/torch/warm-now";
 import { LEFT_NAV_ITEMS, NavIcon, isNavActiveFor } from "@/components/nav-items";
 import { MobileChrome } from "@/components/mobile-chrome";
+import { CoverSlider } from "@/components/cover-slider";
 
 const emptySubscribe = () => () => {};
 const MEETICULOUS_URL = "https://meeticulous.com/welcome";
@@ -26,7 +27,7 @@ function DiyaIcon({ tint, active }: { tint: string; active: boolean }) {
 
 /** Meeticulous icon badge linking to meeticulous.com/welcome */
 function MeeticulousIcon({ className = "size-4" }: { className?: string }) {
-  return <StickerIcon name="calendar-check" className={className} />;
+  return <StickerIcon name="meeticulous" className={className} />;
 }
 
 export function XHomeProfileHero() {
@@ -40,145 +41,39 @@ export function XHomeProfileHero() {
 
   return (
     <section id="top" className="section-band pn-stack mt-3">
-      {/* Cover Banner (adapts cleanly to White default & Dark/Torch modes) */}
-      <div className="relative h-[180px] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--card-subtle)] sm:h-[205px]">
+      {/* Cover: colour-morphing highlights slider */}
+      <div className="relative h-[168px] w-full overflow-hidden border-b-[1.5px] border-[var(--ink)] bg-[var(--card-subtle)] sm:h-[156px]">
         {profile.coverImage ? (
           /* eslint-disable-next-line @next/next/no-img-element */
-          <img
-            src={profile.coverImage}
-            alt="Cover"
-            className="size-full object-cover"
-          />
+          <img src={profile.coverImage} alt="Cover" className="size-full object-cover" />
         ) : (
-          <div className="relative flex size-full items-center justify-between overflow-hidden px-6">
-            {/* Architectural dot matrix */}
-            <div
-              className="pointer-events-none absolute inset-0 opacity-60"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle, var(--gutter-dot) 1px, transparent 1px)",
-                backgroundSize: "16px 16px",
-              }}
-              aria-hidden
-            />
-
-            {/* Left editorial tagline */}
-            <div className="relative z-10 max-w-md pb-4">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FE5100]">
-                Element 95 · {site.alias}
-              </p>
-              <p className="font-display mt-1.5 text-[26px] leading-tight text-[var(--foreground)] sm:text-[32px]">
-                {site.tagline}
-              </p>
-            </div>
-
-            {/* Right: Real handwritten signature adapting to black/white */}
-            <div className="relative z-10 hidden self-end pb-4 text-[var(--foreground)]/70 sm:block">
-              <ShubhamSignature className="h-11 w-36" />
-            </div>
-          </div>
+          <CoverSlider />
         )}
       </div>
 
-      {/* Avatar Row + Right Quick Actions */}
       <div className="px-4 pb-5 sm:px-5">
-        <div className="flex items-end justify-between gap-3">
-          {/* Overlapping Circular Profile Photo */}
-          <Link
-            href="/about"
-            title="Shubham Datarkar — About"
-            className="relative z-10 -mt-14 block size-28 shrink-0 overflow-hidden rounded-full border-4 border-[var(--paper)] bg-[#0F1111] outline outline-[1.5px] outline-[var(--ink)] transition-transform hover:scale-[1.03] sm:-mt-16 sm:size-32"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/profile.jpg"
-              alt="Shubham Datarkar"
-              className="size-full object-cover object-top"
-            />
-          </Link>
+        <Link
+          href="/about"
+          title="Shubham Datarkar — About"
+          className="relative z-10 -mt-12 block size-24 overflow-hidden rounded-full border-4 border-[var(--paper)] bg-[#0F1111] outline outline-[1.5px] outline-[var(--ink)] transition-transform hover:scale-[1.009] sm:size-28"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/profile.jpg" alt="Shubham Datarkar" className="size-full object-cover object-top" />
+        </Link>
 
-          {/* Top-right compact icon actions */}
-          <div className="flex items-center gap-2 pt-3">
-            <a
-              href={site.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="GitHub — github.com/thekalamwala"
-              aria-label="Open GitHub"
-              className="nav-tile size-9 text-[var(--foreground)]"
-            >
-              <StickerIcon name="github" className="size-5" />
-            </a>
-
-            <Link
-              href="/logos"
-              title="Element 95 · My Logos"
-              aria-label="Open Brand Marks"
-              className="nav-tile size-9 font-mono text-[11px] font-bold text-[var(--foreground)]"
-            >
-              95
-            </Link>
-          </div>
+        <div className="mt-3 flex items-center gap-1.5">
+          <h1 className="font-display text-[30px] leading-none text-[var(--foreground)]">
+            {profile.displayName}
+          </h1>
+          <StickerIcon name="verified" className="size-[18px]" />
         </div>
+        <p className="mt-1 text-[12.5px] text-[var(--muted-foreground)]">
+          {profile.role} · {profile.location}
+        </p>
 
-        {/* Name & Handle */}
-        <div className="mt-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-display text-[30px] leading-none text-[var(--foreground)]">
-              {profile.displayName}
-            </h1>
-            <span className="font-mono text-[11px] font-bold text-[var(--muted-foreground)]">
-              {profile.countryTag}
-            </span>
-            <span
-              title="Verified Founder & Marketer"
-              className="inline-flex size-5 items-center justify-center"
-            >
-              <StickerIcon name="verified" className="size-[18px]" />
-            </span>
-            <span className="inline-flex h-5 items-center gap-1.5 rounded-full bg-[#4AB765]/15 px-2 text-[10.5px] font-medium text-[#4AB765]">
-              <span className="size-1.5 rounded-full bg-[#4AB765]" aria-hidden />
-              {site.availability}
-            </span>
-          </div>
-
-          <p className="mt-0.5 font-mono text-[12.5px] text-[var(--muted-foreground)]">
-            {profile.handle}
-          </p>
-        </div>
-
-        {/* Bio */}
         <p className="mt-3 text-[13.5px] leading-[1.6] text-[var(--foreground)]/92">
           {profile.bio}
         </p>
-
-        {/* Inline Metadata Strip */}
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] text-[var(--muted-foreground)]">
-          <span className="inline-flex items-center gap-1.5">
-            <StickerIcon name="briefcase" className="size-3.5" />
-            <span>{profile.role}</span>
-          </span>
-
-          <span className="inline-flex items-center gap-1.5">
-            <StickerIcon name="pin" className="size-3.5" />
-            <span>{profile.location}</span>
-          </span>
-
-          <a
-            href={profile.link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[var(--foreground)] underline decoration-[var(--ink)] decoration-[1.5px] underline-offset-2"
-          >
-            <StickerIcon name="link" className="size-3.5" />
-            <span>{profile.link.label}</span>
-          </a>
-
-          <span className="inline-flex items-center gap-1.5">
-            <StickerIcon name="calendar" className="size-3.5" />
-            <span>{profile.since}</span>
-          </span>
-        </div>
 
         {/* Numbers Row */}
         <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-[13px]">
@@ -191,14 +86,6 @@ export function XHomeProfileHero() {
             </span>
           ))}
         </div>
-
-        <p className="mt-2.5 text-[11.5px] text-[var(--muted-foreground)]">
-          Worked with{" "}
-          <span className="text-[var(--foreground)]/80">
-            {profile.trustedCompanies.join(", ")}
-          </span>{" "}
-          and 30+ founders &amp; teams
-        </p>
 
         {/* Dual Pill Action Row */}
         <div className="mt-4 grid grid-cols-2 gap-2.5">
@@ -355,7 +242,7 @@ export function XHomeShell({
               className={`inline-flex h-9 items-center gap-2 rounded-full border-[1.5px] border-[var(--ink)] px-2.5 text-xs font-medium transition-transform duration-[120ms] ease-out xl:w-full ${
                 isTorch
                   ? "relative z-[10000] bg-black text-white"
-                  : "bg-[var(--paper)] text-[var(--muted-foreground)] hover:scale-[1.03] hover:text-[var(--foreground)]"
+                  : "bg-[var(--paper)] text-[var(--muted-foreground)] hover:scale-[1.009] hover:text-[var(--foreground)]"
               }`}
             >
               {!mounted ? (
@@ -396,8 +283,8 @@ export function XHomeShell({
               aria-label={`${site.name} — Home`}
               className="inline-flex shrink-0 items-center transition-opacity hover:opacity-85"
             >
-              <SdMark className="size-8" />
-              <span className="ml-2 text-[16px] font-bold tracking-[-0.02em] text-[var(--foreground)]">
+              {/* Logo lives in the left rail only (X-style); header shows the name */}
+              <span className="text-[16px] font-bold tracking-[-0.02em] text-[var(--foreground)]">
                 {site.name}
               </span>
             </Link>

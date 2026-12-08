@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Gochi_Hand, Poppins } from "next/font/google";
+import { Bricolage_Grotesque, Poppins } from "next/font/google";
 
 import { AppShell } from "@/components/app-shell";
 import { CommandPalette } from "@/components/command-palette";
@@ -17,10 +17,11 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const gochiHand = Gochi_Hand({
-  variable: "--font-gochi",
+// Headings: same face as meeticulous.com
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
@@ -41,8 +42,9 @@ export const metadata: Metadata = {
   keywords: [
     "Shubham Datarkar",
     "The Kalamwala",
-    "Timewheel Internet",
-    "Book A Sloth",
+    "Rajmudra Media",
+    "Meeticulous",
+    "Timewheel Studios",
     "copywriter Nagpur",
     "digital marketer India",
     "SEO consultant",
@@ -59,7 +61,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: "Shubham Datarkar — Founder, Marketer & Copywriter",
     description:
-      "I write the copy, run the growth, and build the software. Founder & CEO of Timewheel Internet, CMO at Book A Sloth, and the pen behind The Kalamwala.",
+      "I write the copy, run the growth, and build the software. Founder of Rajmudra Media, Meeticulous and Timewheel Studios, and the pen behind The Kalamwala.",
   },
   twitter: {
     card: "summary_large_image",
@@ -116,8 +118,9 @@ const personJsonLd = {
     "Brand Strategy",
   ],
   worksFor: [
-    { "@type": "Organization", name: "Timewheel Internet", url: "https://timewheel.co.in" },
-    { "@type": "Organization", name: "Book A Sloth", url: "https://bookasloth.com" },
+    { "@type": "Organization", name: "Rajmudra Media", url: "https://rajmudramedia.com" },
+    { "@type": "Organization", name: "Meeticulous", url: "https://meeticulous.com" },
+    { "@type": "Organization", name: "Timewheel Studios", url: "https://timewheel.co.in" },
   ],
 };
 
@@ -146,7 +149,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`light ${poppins.variable} ${gochiHand.variable}`}
+      className={`light ${poppins.variable} ${bricolage.variable}`}
       suppressHydrationWarning
     >
       <head>

@@ -228,8 +228,8 @@ export function ActivityHeatmap() {
               aria-label={`${cell.dateLabel}: ${cell.count} commits`}
               className={`aspect-square w-full rounded-[4px] border font-mono text-[8px] font-semibold leading-none transition-transform duration-150 focus:outline-none sm:rounded-[5px] sm:text-[9px] ${textTone} ${
                 isActive
-                  ? "z-10 scale-110 border-[#FFCC1C] ring-1 ring-[#FFCC1C]"
-                  : "border-[var(--border)]/60 hover:z-10 hover:scale-110"
+                  ? "z-10 scale-[1.03] border-[#FFCC1C] ring-1 ring-[#FFCC1C]"
+                  : "border-[var(--border)]/60 hover:z-10 hover:scale-[1.03]"
               }`}
             >
               <span className="flex size-full items-center justify-center">

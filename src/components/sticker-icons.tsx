@@ -57,7 +57,10 @@ export type StickerIconName =
   | "timewheel"
   | "sloth"
   | "bogus"
-  | "hawk";
+  | "hawk"
+  | "meeticulous"
+  | "rajmudra"
+  | "wheel";
 
 export function StickerIcon({
   name,
@@ -223,6 +226,34 @@ const GLYPHS: Record<StickerIconName, React.ReactNode> = {
       <circle cx="12" cy="12" r="5.6" fill={PAPER} {...S} />
       <path d="M12 8.6V12l2.5 1.5" stroke={INK} strokeWidth="0.78" strokeLinecap="round" strokeLinejoin="round" />
       <circle cx="12" cy="12" r=".9" fill={BLUE} />
+    </>
+  ),
+  meeticulous: (
+    <>
+      <path d="M8 3v3.2M16 3v3.2" stroke={LINE} strokeWidth="0.88" strokeLinecap="round" />
+      <rect x="3" y="4.6" width="18" height="16.4" rx="3.2" fill={PINK} {...S} />
+      <rect x="5.4" y="8.4" width="13.2" height="10.4" rx="2" fill={PAPER} {...S} />
+      <ellipse cx="10" cy="12.6" rx="1.15" ry="1.4" fill={INK} />
+      <ellipse cx="14" cy="12.6" rx="1.15" ry="1.4" fill={INK} />
+      <path d="M9.9 15.6c1.2.9 3 .9 4.2 0" stroke={INK} strokeWidth="0.9" strokeLinecap="round" />
+    </>
+  ),
+  rajmudra: (
+    <>
+      <path d="M8.6 18.5 7 22.5l2.4-.9 1.2 2 .9-4.4M15.4 18.5l1.6 4-2.4-.9-1.2 2-.9-4.4" fill={PINK} {...S} />
+      <path d="M12.00 2.40L13.31 3.70L14.97 2.87L15.81 4.52L17.64 4.23L17.94 6.06L19.77 6.36L19.48 8.19L21.13 9.03L20.30 10.69L21.60 12.00L20.30 13.31L21.13 14.97L19.48 15.81L19.77 17.64L17.94 17.94L17.64 19.77L15.81 19.48L14.97 21.13L13.31 20.30L12.00 21.60L10.69 20.30L9.03 21.13L8.19 19.48L6.36 19.77L6.06 17.94L4.23 17.64L4.52 15.81L2.87 14.97L3.70 13.31L2.40 12.00L3.70 10.69L2.87 9.03L4.52 8.19L4.23 6.36L6.06 6.06L6.36 4.23L8.19 4.52L9.03 2.87L10.69 3.70Z" fill={ORANGE} {...S} />
+      <circle cx="12" cy="12" r="5.9" fill={YELLOW} {...S} />
+      <path d="M8.9 14.4 8.5 10l2 1.6L12 9l1.5 2.6 2-1.6-.4 4.4Z" fill={PAPER} {...S} />
+      <circle cx="12" cy="8.4" r=".55" fill={INK} />
+    </>
+  ),
+  wheel: (
+    <>
+      <circle cx="12" cy="12" r="9" fill={ORANGE} {...S} />
+      <circle cx="12" cy="12" r="6.1" fill={PAPER} {...S} />
+      <path d="M14.10 12.00L18.10 12.00M13.48 13.48L16.31 16.31M12.00 14.10L12.00 18.10M10.52 13.48L7.69 16.31M9.90 12.00L5.90 12.00M10.52 10.52L7.69 7.69M12.00 9.90L12.00 5.90M13.48 10.52L16.31 7.69" stroke={INK} strokeWidth="0.8" strokeLinecap="round" />
+      <circle cx="12" cy="12" r="2.1" fill={YELLOW} {...S} />
+      <circle cx="12" cy="12" r=".6" fill={INK} />
     </>
   ),
   sloth: (

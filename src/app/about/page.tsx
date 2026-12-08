@@ -226,7 +226,7 @@ export default function AboutPage() {
               rel="noopener noreferrer"
               className="font-medium text-[#4AB765] hover:underline"
             >
-              grab a slot on Book A Sloth
+              grab a slot
             </a>
             .
           </p>

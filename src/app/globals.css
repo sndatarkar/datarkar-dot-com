@@ -18,7 +18,7 @@
   /* Paper Neubrutalism — ink outlines on white paper over a dotted canvas.
      --ink drives every outline + active fill. Monochrome; colour comes
      only from sticker icons and small status accents. */
-  --ink: #0f1111;
+  --ink: #24272b; /* soft black: outlines + buttons, no harsh pure black */
   --ink-contrast: #ffffff; /* glyph/text on ink fills */
   --paper: #ffffff;
   --canvas: #fafaf8;
@@ -270,7 +270,7 @@
   --font-serif: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   /* No typewriter face: "mono" metadata (dates, handles, labels) uses Poppins too */
   --font-mono: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-gochi), "Comic Sans MS", cursive;
+  --font-display: var(--font-bricolage), var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 }
 
 html.theme-switching *,
@@ -302,13 +302,13 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: 0;
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
-/* h3s are sized for body text (13–15px); match Poppins' x-height so the
-   handwritten face doesn't read smaller than the copy around it. */
+/* h3s sit at body size: lighter and looser so they don't shout */
 h3 {
-  font-size-adjust: ex-height 0.55;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 ::selection {
@@ -433,8 +433,8 @@ h3 {
 .font-display,
 .section-heading {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: 0;
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 .section-heading {
@@ -472,7 +472,7 @@ h3 {
   .pn-btn-secondary:hover,
   .pn-fab:hover,
   .nav-tile:hover {
-    transform: scale(1.04);
+    transform: scale(1.012);
   }
   .pn-nav-item:hover {
     background-color: var(--accent);
@@ -832,6 +832,29 @@ button,
   .quote-word {
     animation: none;
     opacity: 1;
+    filter: none;
+  }
+}
+
+/* Cover slider: flat colour morphs, text cross-fades with a soft blur-in */
+.cover-morph {
+  transition: background-color 700ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.cover-morph-item {
+  transition:
+    opacity 450ms ease-out,
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 450ms ease-out;
+}
+.cover-morph-item[data-active="false"] {
+  opacity: 0;
+  transform: translateY(6px) scale(0.98);
+  filter: blur(4px);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover-morph-item[data-active="false"] {
+    transform: none;
     filter: none;
   }
 }

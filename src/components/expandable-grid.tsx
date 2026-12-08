@@ -60,7 +60,7 @@ export function ExpandableGrid({
                 </div>
               </div>
               <span
-                className="ml-2 shrink-0 font-mono text-xs text-[var(--muted-foreground)] transition-transform duration-150 inline-block group-hover:scale-125 group-hover:text-[var(--foreground)]"
+                className="ml-2 shrink-0 font-mono text-xs text-[var(--muted-foreground)] transition-transform duration-150 inline-block group-hover:scale-[1.075] group-hover:text-[var(--foreground)]"
                 aria-hidden
               >
                 ↗

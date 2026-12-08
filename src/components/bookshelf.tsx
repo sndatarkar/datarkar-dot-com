@@ -38,7 +38,7 @@ export function BookshelfSection() {
                 } ${
                   isOpen
                     ? "w-[152px] sm:w-[168px] text-left"
-                    : "w-[30px] sm:w-[36px] hover:scale-105"
+                    : "w-[30px] sm:w-[36px] hover:scale-[1.015]"
                 }`}
               >
                 {isOpen ? (

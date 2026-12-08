@@ -247,7 +247,7 @@ export default async function CaseStudyPage({
                 {next.metric.value} {next.metric.label}
               </p>
             </div>
-            <span className="font-mono text-sm text-[var(--muted-foreground)] transition-transform inline-block group-hover:scale-125 group-hover:text-[var(--foreground)]">
+            <span className="font-mono text-sm text-[var(--muted-foreground)] transition-transform inline-block group-hover:scale-[1.075] group-hover:text-[var(--foreground)]">
               →
             </span>
           </Link>
@@ -269,7 +269,7 @@ export default async function CaseStudyPage({
                 bookasloth.com/sndatarkar
               </p>
             </div>
-            <span className="font-mono text-sm text-[var(--muted-foreground)] transition-transform inline-block group-hover:scale-125 group-hover:text-[var(--foreground)]">
+            <span className="font-mono text-sm text-[var(--muted-foreground)] transition-transform inline-block group-hover:scale-[1.075] group-hover:text-[var(--foreground)]">
               ↗
             </span>
           </a>

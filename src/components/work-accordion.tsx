@@ -28,7 +28,7 @@ export function WorkAccordion({ groups }: { groups: WorkYearGroup[] }) {
               className="group flex w-full items-center justify-between text-left"
             >
               <span className="inline-flex items-center gap-2.5">
-                <FolderNoteSticker className="size-6 transition-transform duration-150 group-hover:scale-110" />
+                <FolderNoteSticker className="size-6 transition-transform duration-150 group-hover:scale-[1.03]" />
                 <span className="year-badge">{group.year}</span>
               </span>
               <span className="pn-chip px-2 py-0.5 font-mono text-[10.5px]">
@@ -61,7 +61,7 @@ export function WorkAccordion({ groups }: { groups: WorkYearGroup[] }) {
                           {item.tag}
                         </span>
                         <span
-                          className="font-mono text-xs text-[var(--muted-foreground)] transition-transform duration-150 inline-block group-hover:scale-125 group-hover:text-[var(--foreground)]"
+                          className="font-mono text-xs text-[var(--muted-foreground)] transition-transform duration-150 inline-block group-hover:scale-[1.075] group-hover:text-[var(--foreground)]"
                           aria-hidden
                         >
                           ↗

@@ -11,11 +11,11 @@ export const site = {
   role: "Founder · Marketer · Copywriter",
   tagline: "Build what you market. Market what you build.",
   heroSummaryShort:
-    "Founder & CEO of Timewheel Internet, CMO at Book A Sloth, and the pen behind The Kalamwala. I write sharp copy, engineer compounding SEO & paid growth systems, and ship internet software in public.",
+    "Founder of Rajmudra Media, Meeticulous and Timewheel Studios, and the pen behind The Kalamwala. I write sharp copy, engineer compounding SEO & paid growth systems, and ship internet software in public.",
   heroSummaryMore:
     "Over the last 9+ years across creative agencies, D2C brands, and my own ventures, I've shipped 20+ websites, 30+ campaigns (including an IPL TVC for Disney+ Hotstar), and multiple SaaS products — always pairing crisp positioning with measurable funnels.",
   description:
-    "Shubham Datarkar is a founder, marketer and copywriter from Nagpur, India. Founder & CEO of Timewheel Internet, CMO at Book A Sloth, and the pen behind The Kalamwala.",
+    "Shubham Datarkar is a founder, marketer and copywriter from Nagpur, India. Founder of Rajmudra Media, Meeticulous and Timewheel Studios, and the pen behind The Kalamwala.",
   email: "hello@shubhamdatarkar.com",
   location: "Nagpur, India",
   url: "https://shubhamdatarkar.com",
@@ -176,8 +176,32 @@ export const workByYear: WorkYearGroup[] = [
     year: "2026",
     items: [
       {
+        name: "Meeticulous",
+        description: "Booking software for creators, pros & bros — founder",
+        tag: "SaaS",
+        tagColor: "#FF4D93",
+        href: "https://meeticulous.com",
+        external: true,
+      },
+      {
+        name: "Rajmudra Media",
+        description: "Product studio & agency building systems clients own",
+        tag: "Studio",
+        tagColor: "#FE5100",
+        href: "https://rajmudramedia.com",
+        external: true,
+      },
+      {
+        name: "Timewheel Studios",
+        description: "Websites, apps and growth from one team",
+        tag: "Studio",
+        tagColor: "#269CEF",
+        href: "https://timewheel.co.in",
+        external: true,
+      },
+      {
         name: "Book A Sloth",
-        description: "India's calmest booking platform — CMO & positioning",
+        description: "Led marketing & positioning as CMO (2026)",
         tag: "SaaS",
         tagColor: "#269CEF",
         href: "https://bookasloth.com",
@@ -185,7 +209,7 @@ export const workByYear: WorkYearGroup[] = [
       },
       {
         name: "Timewheel Internet",
-        description: "Internet & SaaS studio building compounding software",
+        description: "Founded & ran the Pvt. Ltd. studio (Feb – Dec 2026)",
         tag: "Studio",
         tagColor: "#FE5100",
         href: "https://timewheel.co.in",
@@ -330,28 +354,38 @@ export const editorialBullets = [
   {
     lead: "Right now, I'm shipping internet products",
     sticker: "plane" as const,
-    rest: "at Timewheel Internet & Book A Sloth while advising select founders on compounding acquisition.",
+    rest: "at Rajmudra Media, Meeticulous & Timewheel Studios while advising select founders on compounding acquisition.",
   },
 ];
 
 export const ventureTiles = [
   {
-    name: "Timewheel Internet",
-    short: "TW",
-    icon: "timewheel",
-    role: "Founder & CEO",
-    href: "https://timewheel.co.in",
+    name: "Meeticulous",
+    short: "ME",
+    icon: "meeticulous",
+    role: "Founder",
+    href: "https://meeticulous.com",
+    bg: "#FF4D93",
+    fg: "#0F1111",
+    external: true,
+  },
+  {
+    name: "Rajmudra Media",
+    short: "RM",
+    icon: "rajmudra",
+    role: "Founder",
+    href: "https://rajmudramedia.com",
     bg: "#FE5100",
     fg: "#FFFFFF",
     external: true,
   },
   {
-    name: "Book A Sloth",
-    short: "BS",
-    icon: "sloth",
-    role: "Chief Marketing Officer",
-    href: "https://bookasloth.com",
-    bg: "#4AB765",
+    name: "Timewheel Studios",
+    short: "TS",
+    icon: "wheel",
+    role: "Founder",
+    href: "https://timewheel.co.in",
+    bg: "#269CEF",
     fg: "#0F1111",
     external: true,
   },
@@ -673,29 +707,38 @@ export const certificates = [
 
 export const stats = [
   { value: "9+", label: "Years in the trade", sub: "Copy, SEO & growth" },
-  { value: "4", label: "Ventures", sub: "Studio · SaaS · media" },
+  { value: "5", label: "Ventures", sub: "Studio · SaaS · media" },
   { value: "20+", label: "Websites shipped", sub: "Designed, built, launched" },
   { value: "30+", label: "Campaigns run", sub: "Across India & beyond" },
 ] as const;
 
 export const companies = [
   {
-    name: "Timewheel Internet",
-    kind: "Internet & SaaS studio",
-    icon: "timewheel",
-    role: "Founder & CEO",
-    since: "2025",
-    blurb: "Internet products that compound while you sleep.",
-    url: "https://timewheel.co.in",
+    name: "Meeticulous",
+    kind: "Booking software",
+    icon: "meeticulous",
+    role: "Founder",
+    since: "2026",
+    blurb: "One link to get booked, paid and reminded.",
+    url: "https://meeticulous.com",
   },
   {
-    name: "Book A Sloth",
-    kind: "Booking SaaS",
-    icon: "sloth",
-    role: "CMO",
+    name: "Rajmudra Media",
+    kind: "Product studio & agency",
+    icon: "rajmudra",
+    role: "Founder",
     since: "2026",
-    blurb: "India's calmest booking platform — appointments without the chaos.",
-    url: "https://bookasloth.com",
+    blurb: "Websites, apps and growth on systems you own.",
+    url: "https://rajmudramedia.com",
+  },
+  {
+    name: "Timewheel Studios",
+    kind: "Design & build studio",
+    icon: "wheel",
+    role: "Founder",
+    since: "2026",
+    blurb: "One team to design, build and grow you online.",
+    url: "https://timewheel.co.in",
   },
   {
     name: "The Bogus Company",
@@ -779,18 +822,39 @@ export const principles = [
 
 export const experience = [
   {
-    period: "Feb 2026 — Present",
-    company: "Timewheel Internet",
-    role: "Founder & CEO",
-    detail: "Building internet products that help small businesses make the most of their time.",
+    period: "Dec 2026 — Present",
+    company: "Rajmudra Media",
+    role: "Founder",
+    detail: "Product studio and digital agency: websites, apps, SEO and ads on systems clients own.",
     current: true,
   },
   {
-    period: "2026 — Present",
+    period: "Dec 2026 — Present",
+    company: "Meeticulous",
+    role: "Founder",
+    detail: "Booking software for creators and professionals — UPI checkout, WhatsApp reminders, GST invoices.",
+    current: true,
+  },
+  {
+    period: "Dec 2026 — Present",
+    company: "Timewheel Studios",
+    role: "Founder",
+    detail: "Design and build studio for websites, apps and the growth that fills them.",
+    current: true,
+  },
+  {
+    period: "Feb 2026 — Dec 2026",
+    company: "Timewheel Internet Pvt. Ltd.",
+    role: "Founder & CEO",
+    detail: "Built internet products that helped small businesses make the most of their time.",
+    current: false,
+  },
+  {
+    period: "2026 — Dec 2026",
     company: "Book A Sloth",
     role: "Chief Marketing Officer",
-    detail: "Leading marketing and positioning for India's calmest booking platform.",
-    current: true,
+    detail: "Led marketing and positioning for India's calmest booking platform.",
+    current: false,
   },
   {
     period: "Mar 2025 — Present",
@@ -1193,8 +1257,8 @@ export const testimonials: TestimonialItem[] = [
 export const footerQuote = {
   text: "The soul becomes dyed with the color of its thoughts.",
   author: "Marcus Aurelius",
-  activityTitle: "Timewheel Internet",
-  activitySub: "Building compounding products · Writing sharp copy...",
+  activityTitle: "Rajmudra Media",
+  activitySub: "Building Meeticulous · Writing sharp copy...",
 } as const;
 
 export const portfolioCounts = [
@@ -1223,7 +1287,7 @@ export const profile = {
   displayName: "Shubham Datarkar",
   handle: "@sndatarkar",
   countryTag: "IN",
-  bio: "Writer at the core. I build what I market and market what I build — founder at Timewheel Internet, CMO at Book A Sloth, and the pen behind The Kalamwala.",
+  bio: "Writer at the core. I build what I market and market what I build — founder of Rajmudra Media, Meeticulous and Timewheel Studios, and the pen behind The Kalamwala.",
   role: "Founder & Copywriter",
   location: "Nagpur, Maharashtra",
   link: {
@@ -1254,15 +1318,21 @@ export type RecentUpdate = {
 
 export const recentUpdates: RecentUpdate[] = [
   {
-    category: "Now building · Timewheel Internet",
-    title: "Calm internet utilities for small businesses",
-    href: "https://timewheel.co.in",
+    category: "Now building · Meeticulous",
+    title: "Booking software for creators, pros & bros",
+    href: "https://meeticulous.com",
     external: true,
   },
   {
-    category: "CMO · Book A Sloth",
-    title: "Positioning India's calmest booking platform",
-    href: "https://bookasloth.com",
+    category: "Founded · Rajmudra Media",
+    title: "A product studio building systems you own",
+    href: "https://rajmudramedia.com",
+    external: true,
+  },
+  {
+    category: "Launched · Timewheel Studios",
+    title: "Websites, apps & growth from one team",
+    href: "https://timewheel.co.in",
     external: true,
   },
   {
