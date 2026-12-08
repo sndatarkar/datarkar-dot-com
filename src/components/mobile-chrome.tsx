@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
+import { AccountNav } from "@/components/account-nav";
 import { LEFT_NAV_ITEMS, NavIcon, isNavActiveFor } from "@/components/nav-items";
 import { DiyaSticker, SdMark, StickerIcon, type StickerIconName } from "@/components/sticker-icons";
 import { useTheme } from "@/components/theme-provider";
@@ -179,6 +180,7 @@ export function MobileChrome() {
               <StickerIcon name="search" className="size-[22px]" />
               Search
             </button>
+            <AccountNav onNavigate={closeDrawer} className="pn-nav-item flex h-12 items-center gap-4 rounded-full px-3 text-[18px] font-medium" />
           </nav>
 
           <div className="mt-auto flex flex-col gap-3 border-t border-[var(--border)] pt-4">

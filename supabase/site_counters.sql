@@ -3,7 +3,7 @@
 --
 -- Access model: nothing is reachable with the publishable key. The table has RLS on
 -- and no policies; the increment function is SECURITY INVOKER and executable only by
--- service_role, i.e. by the Next.js server holding SUPABASE_SECRET_KEY.
+-- service_role, i.e. by the Next.js server holding SUPABASE_SERVICE_ROLE_KEY.
 
 create table if not exists public.site_counters (
   key text primary key,

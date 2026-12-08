@@ -15,6 +15,7 @@ import {
 } from "@/lib/content";
 import { DiyaSticker, SdMark, StickerIcon } from "@/components/sticker-icons";
 import { COOL_TINT, WARM_TINT, warmNow } from "@/lib/torch/warm-now";
+import { AccountNav } from "@/components/account-nav";
 import { LEFT_NAV_ITEMS, NavIcon, isNavActiveFor } from "@/components/nav-items";
 import { MobileChrome } from "@/components/mobile-chrome";
 import { CoverSlider } from "@/components/cover-slider";
@@ -204,6 +205,10 @@ export function XHomeShell({
                 <StickerIcon name="search" className="size-[22px]" />
                 <span className="hidden xl:inline">Search</span>
               </button>
+              <AccountNav
+                className="pn-nav-item inline-flex h-11 items-center gap-3.5 rounded-full px-3 text-[15px] font-medium text-[var(--foreground)]/75 hover:text-[var(--foreground)]"
+                labelClassName="hidden xl:inline"
+              />
             </nav>
 
             {/* Bottom Primary Pill CTA */}

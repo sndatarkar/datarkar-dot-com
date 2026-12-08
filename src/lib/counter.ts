@@ -2,19 +2,21 @@ import "server-only";
 
 /*
  * Tiny Supabase REST client (site counters, blog posts). See supabase/site_counters.sql.
- * Server-only: uses the secret key, sent on the `apikey` header as Supabase requires
- * for sb_secret_ keys. Returns null when env isn't set, so the UI can hide the count.
+ * Server-only: uses the secret (service role) key, which bypasses RLS. Returns null when env isn't set, so the UI can hide the count.
  */
 
-const URL_ = process.env.SUPABASE_URL;
-const KEY = process.env.SUPABASE_SECRET_KEY;
+const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL;
+// Same env names as the old site. sb_secret_ keys go on `apikey` only; a legacy
+// service_role JWT also needs the Bearer header.
+const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const AUTH: Record<string, string> = KEY?.startsWith("eyJ") ? { Authorization: `Bearer ${KEY}` } : {};
 
 export async function rest(path: string, init?: RequestInit) {
   if (!URL_ || !KEY) return null;
   const res = await fetch(`${URL_}/rest/v1/${path}`, {
     ...init,
     cache: "no-store",
-    headers: { apikey: KEY, "Content-Type": "application/json", ...init?.headers },
+    headers: { apikey: KEY, ...AUTH, "Content-Type": "application/json", ...init?.headers },
   });
   if (!res.ok) throw new Error(`Supabase ${res.status}`);
   return res.json();

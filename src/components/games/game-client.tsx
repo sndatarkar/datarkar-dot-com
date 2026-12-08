@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import * as alfazy from "@/lib/games/alfazy";
 import * as hitAndBlow from "@/lib/games/hit-and-blow";
@@ -146,6 +146,7 @@ function TileBoard({ cfg, puzzle }: { cfg: TileGame; puzzle: number }) {
       maxGuesses={cfg.maxGuesses}
       resultLine={status === "won" ? `Solved in ${guesses.length}/${cfg.maxGuesses}.` : `The ${cfg.noun} was ${shown.toUpperCase()}.`}
       grid={cfg.shareGrid(rows)}
+      guesses={guesses}
       toast={toast}
     >
       <div className="grid gap-1.5" style={{ width: `min(100%, ${cfg.length * 3.25}rem)` }}>
@@ -200,6 +201,7 @@ function HitAndBlowBoard({ puzzle }: { puzzle: number }) {
     { history: [], status: "playing" },
   );
   const { history, status } = saved;
+  const guessList = useMemo(() => history.map((r) => r.guess), [history]);
   const [current, setCurrent] = useState("");
   const [toast, flash] = useToast();
 
@@ -232,6 +234,7 @@ function HitAndBlowBoard({ puzzle }: { puzzle: number }) {
       maxGuesses={HIT_AND_BLOW.maxGuesses}
       resultLine={status === "won" ? `Cracked in ${history.length}/${HIT_AND_BLOW.maxGuesses}.` : `The code was ${secret}.`}
       grid={shareSummary(history)}
+      guesses={guessList}
       toast={toast}
     >
       <div className="w-full max-w-xs space-y-1.5">

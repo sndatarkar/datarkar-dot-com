@@ -1,3 +1,4 @@
+import { LikeButton } from "@/components/like-button";
 import { StickerIcon } from "@/components/sticker-icons";
 import { formatPostDate } from "@/lib/blog";
 import type { Tweet } from "@/lib/tweets";
@@ -130,10 +131,7 @@ export function TweetCard({ tweet }: { tweet: Tweet }) {
         ) : null}
 
         <p className="mt-2.5 flex items-center gap-4 font-mono text-[12px] text-[var(--muted-foreground)]">
-          <span className="inline-flex items-center gap-1.5">
-            <StickerIcon name="heart" className="size-4" /> {tweet.likes}
-            <span className="sr-only">likes</span>
-          </span>
+          <LikeButton postId={tweet.uuid} count={tweet.likes} />
           <span className="inline-flex items-center gap-1.5">
             <StickerIcon name="quote" className="size-4" /> {tweet.replies}
             <span className="sr-only">replies</span>

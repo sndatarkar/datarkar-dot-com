@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 
 import { StickerIcon } from "@/components/sticker-icons";
 import { msUntilNextPuzzle, puzzleNumberFor } from "@/lib/games/daily";
 import { gameByKey, type GameKey } from "@/lib/games/registry";
-import { computeStats, readResults, type PuzzleStatus } from "@/lib/games/stats";
+import { computeStats, readResults, type GameStats, type PuzzleStatus } from "@/lib/games/stats";
+import { syncResult } from "@/lib/games/sync-result";
+import { useViewer } from "@/lib/use-viewer";
 import { site } from "@/lib/content";
 
 export type TileState = "correct" | "present" | "absent";
@@ -142,6 +145,7 @@ export function GameFrame({
   maxGuesses,
   resultLine,
   grid,
+  guesses,
   toast,
   children,
 }: {
@@ -152,13 +156,28 @@ export function GameFrame({
   maxGuesses: number;
   resultLine: string;
   grid: string;
+  /** Raw guesses, re-checked on the server before a signed-in result is saved. */
+  guesses: string[];
   toast: string;
   children: React.ReactNode;
 }) {
   const cfg = gameByKey(game);
   // Re-derived each render (a few localStorage keys). Today's status is merged in
   // because the board persists it in an effect, after this render.
-  const stats = computeStats({ ...readResults(cfg.slug), [puzzle]: status }, puzzle);
+  const local = computeStats({ ...readResults(cfg.slug), [puzzle]: status }, puzzle);
+  // Signed in: the account's streaks (every device) replace the browser-only ones.
+  const [cloud, setCloud] = useState<GameStats | null>(null);
+  const viewer = useViewer();
+  const signedIn = !!viewer; // not the object: it changes again once the username loads
+  useEffect(() => {
+    if (status === "playing" || !signedIn) return;
+    let live = true;
+    void syncResult(game, puzzle, guesses).then((s) => live && setCloud(s));
+    return () => {
+      live = false;
+    };
+  }, [game, puzzle, status, signedIn, guesses]);
+  const stats = cloud ?? local;
   const [copied, setCopied] = useState(false);
 
   const share = () => {
@@ -210,6 +229,14 @@ export function GameFrame({
               </div>
             ))}
           </dl>
+          {viewer === null && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY && (
+            <p className="mt-2 text-[12px] text-[var(--muted-foreground)]">
+              <Link href={`/login?next=/games/${cfg.slug}`} className="font-semibold text-[var(--foreground)] underline underline-offset-2">
+                Log in
+              </Link>{" "}
+              to keep your streak on every device.
+            </p>
+          )}
           <div className="mt-3 flex items-center justify-between gap-3 text-[12px] text-[var(--muted-foreground)]">
             <span>
               Next puzzle in <Countdown />

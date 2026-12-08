@@ -4,11 +4,13 @@ import { rest } from "./counter";
 
 /*
  * Tweets: Shubham's own top-level posts from the old site's Supabase `community_posts`
- * (the /community feed). Read-only here: no replies, reblogs, votes or polls voting.
+ * (the /community feed). Visitors can like (src/lib/tweet-likes.ts); no replies, reblogs or poll votes.
  */
 
 export type Tweet = {
   id: string;
+  /** community_posts.id: what likes point at. */
+  uuid: string;
   type: "text" | "image" | "poll" | "youtube" | "quote" | "link" | "chat";
   body: string | null;
   images: string[] | null;
@@ -25,6 +27,7 @@ export type Tweet = {
 };
 
 type Row = {
+  id: string;
   public_id: number;
   type: Tweet["type"];
   body: string | null;
@@ -42,7 +45,7 @@ type Row = {
 // The secret key bypasses RLS, so every visibility rule the old site's
 // community_visible_public() applied is spelled out here.
 const QUERY = [
-  "select=public_id,type,body,images,youtube_id,poll,meta,tags,up_count,reply_count,publish_at,profiles!inner(username,display_name,avatar_url,is_founder)",
+  "select=id,public_id,type,body,images,youtube_id,poll,meta,tags,up_count,reply_count,publish_at,profiles!inner(username,display_name,avatar_url,is_founder)",
   "profiles.is_founder=is.true",
   "parent_id=is.null",
   "reblog_of=is.null",
@@ -56,12 +59,13 @@ const QUERY = [
 /** Newest first; [] when Supabase isn't configured or the read fails. */
 export async function getTweets(): Promise<Tweet[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("minutes"); // like counts stay fresh-ish
   try {
     const now = encodeURIComponent(new Date().toISOString());
     const rows = (await rest(`community_posts?${QUERY}&publish_at=lte.${now}`)) as Row[] | null;
     return (rows ?? []).map((r) => ({
       id: String(r.public_id),
+      uuid: r.id,
       type: r.type,
       body: r.body,
       images: r.images,
