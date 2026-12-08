@@ -4,6 +4,7 @@ export const LEFT_NAV_ITEMS = [
   { id: "home", label: "Home", href: "/", icon: "home" },
   { id: "work", label: "Work", href: "/work", icon: "work" },
   { id: "blog", label: "Blog", href: "/blog", icon: "essay" },
+  { id: "tweets", label: "Tweets", href: "/tweets", icon: "spark" },
   { id: "testimonials", label: "Testimonials", href: "/testimonials", icon: "quote" },
   { id: "games", label: "Games", href: "/games", icon: "games" },
   { id: "bookshelf", label: "Bookshelf", href: "/bookshelf", icon: "book" },
@@ -15,6 +16,7 @@ const NAV_STICKERS = {
   home: "home",
   work: "folder",
   essay: "essay",
+  spark: "spark",
   quote: "quote",
   games: "gamepad",
   book: "book",
@@ -35,6 +37,7 @@ export function isNavActiveFor(pathname: string, id: string) {
   if (id === "home") return pathname === "/";
   if (id === "work") return pathname === "/work" || pathname.startsWith("/work/");
   if (id === "blog") return pathname === "/blog" || pathname.startsWith("/blog/");
+  if (id === "tweets") return pathname === "/tweets";
   if (id === "testimonials") return pathname === "/testimonials";
   if (id === "games") return pathname === "/games" || pathname.startsWith("/games/");
   if (id === "bookshelf") return pathname === "/bookshelf";

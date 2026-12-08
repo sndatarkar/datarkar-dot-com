@@ -1,0 +1,83 @@
+import { cacheLife } from "next/cache";
+
+import { rest } from "./counter";
+
+/*
+ * Tweets: Shubham's own top-level posts from the old site's Supabase `community_posts`
+ * (the /community feed). Read-only here: no replies, reblogs, votes or polls voting.
+ */
+
+export type Tweet = {
+  id: string;
+  type: "text" | "image" | "poll" | "youtube" | "quote" | "link" | "chat";
+  body: string | null;
+  images: string[] | null;
+  youtubeId: string | null;
+  poll: { options: { i: number; label: string }[] } | null;
+  meta: { title?: string; source?: string; url?: string; link_title?: string; link_desc?: string; link_image?: string } | null;
+  tags: string[] | null;
+  likes: number;
+  replies: number;
+  date: string;
+  name: string;
+  username: string;
+  avatar: string | null;
+};
+
+type Row = {
+  public_id: number;
+  type: Tweet["type"];
+  body: string | null;
+  images: string[] | null;
+  youtube_id: string | null;
+  poll: Tweet["poll"];
+  meta: Tweet["meta"];
+  tags: string[] | null;
+  up_count: number;
+  reply_count: number;
+  publish_at: string;
+  profiles: { username: string; display_name: string | null; avatar_url: string | null };
+};
+
+// The secret key bypasses RLS, so every visibility rule the old site's
+// community_visible_public() applied is spelled out here.
+const QUERY = [
+  "select=public_id,type,body,images,youtube_id,poll,meta,tags,up_count,reply_count,publish_at,profiles!inner(username,display_name,avatar_url,is_founder)",
+  "profiles.is_founder=is.true",
+  "parent_id=is.null",
+  "reblog_of=is.null",
+  "hidden=is.false",
+  "deleted_at=is.null",
+  "audience=eq.everyone",
+  "order=publish_at.desc",
+  "limit=200", // ponytail: one page; add paging past 200 tweets
+].join("&");
+
+/** Newest first; [] when Supabase isn't configured or the read fails. */
+export async function getTweets(): Promise<Tweet[]> {
+  "use cache";
+  cacheLife("hours");
+  try {
+    const now = encodeURIComponent(new Date().toISOString());
+    const rows = (await rest(`community_posts?${QUERY}&publish_at=lte.${now}`)) as Row[] | null;
+    return (rows ?? []).map((r) => ({
+      id: String(r.public_id),
+      type: r.type,
+      body: r.body,
+      images: r.images,
+      youtubeId: r.youtube_id,
+      poll: r.poll,
+      meta: r.meta,
+      tags: r.tags,
+      likes: r.up_count,
+      replies: r.reply_count,
+      date: r.publish_at,
+      name: r.profiles.display_name || r.profiles.username,
+      username: r.profiles.username,
+      avatar: r.profiles.avatar_url,
+    }));
+  } catch (e) {
+    console.warn("[tweets] Supabase read failed:", (e as Error).message);
+    return [];
+  }
+}

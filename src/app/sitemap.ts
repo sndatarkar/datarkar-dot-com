@@ -64,6 +64,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const blog: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/blog`, lastModified, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/tweets`, lastModified, changeFrequency: "daily", priority: 0.6 },
     ...BLOG_CATEGORIES.map((c) => ({ url: `${baseUrl}/blog/${c.slug}`, lastModified, changeFrequency: "weekly" as const, priority: 0.5 })),
     ...posts.map((p) => ({ url: `${baseUrl}${postHref(p)}`, lastModified: new Date(p.date), changeFrequency: "yearly" as const, priority: 0.6 })),
   ];
