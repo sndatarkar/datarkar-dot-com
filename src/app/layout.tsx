@@ -92,6 +92,8 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: dark)", color: "#0F1111" },
   ],
   colorScheme: "light dark",
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
 };
 
 const personJsonLd = {

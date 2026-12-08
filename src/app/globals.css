@@ -391,9 +391,7 @@ body {
 /*  1.5px ink outline everywhere, no blur shadows. Depth = an offset   */
 /*  paper card outlined in ink, 3px down-right (hard box-shadows).     */
 /* ================================================================== */
-.pn-stack,
-.pn-btn-primary:hover,
-.pn-btn-secondary:hover {
+.pn-stack {
   box-shadow:
     3px 3px 0 0 var(--paper),
     3px 3px 0 var(--outline-w) var(--ink);
@@ -451,13 +449,28 @@ body {
   background-color: var(--paper);
   color: var(--foreground);
 }
-.pn-btn-primary:hover,
-.pn-btn-secondary:hover {
-  transform: translate(-1px, -1px);
+/* Hover lift only for real pointers; touch gets the :active press instead */
+@media (hover: hover) and (pointer: fine) {
+  .pn-btn-primary:hover,
+  .pn-btn-secondary:hover {
+    transform: translate(-1px, -1px);
+    box-shadow:
+      3px 3px 0 0 var(--paper),
+      3px 3px 0 var(--outline-w) var(--ink);
+  }
+  .pn-fab:hover,
+  .nav-tile:hover {
+    transform: translate(-1px, -1px);
+  }
+  .pn-nav-item:hover {
+    background-color: var(--accent);
+  }
 }
 .pn-btn-primary:active,
-.pn-btn-secondary:active {
-  transform: none;
+.pn-btn-secondary:active,
+.pn-fab:active,
+.nav-tile:active {
+  transform: translateY(1px);
   box-shadow: none;
 }
 
@@ -498,12 +511,7 @@ body {
   color: var(--ink-contrast);
   transition: transform 120ms ease-out;
 }
-.pn-fab:hover {
-  transform: translate(-1px, -1px);
-}
-.pn-fab:active {
-  transform: none;
-}
+
 
 /* Speech bubble / callout: ink rounded rect with a small tail */
 .pn-bubble {
@@ -532,9 +540,6 @@ body {
     border-color 120ms ease-out,
     background-color 120ms ease-out;
 }
-.pn-nav-item:hover {
-  background-color: var(--accent);
-}
 .pn-nav-active,
 .pn-nav-active:hover {
   border-color: var(--ink);
@@ -554,9 +559,6 @@ body {
   transition: transform 120ms ease-out;
 }
 
-.nav-tile:hover {
-  transform: translate(-1px, -1px);
-}
 
 /* Year badge: mono label in an outlined pill */
 .year-badge {
@@ -664,6 +666,75 @@ body {
   }
 }
 
+/* Mobile drawer: native <dialog> sliding in from the left */
+.pn-drawer {
+  margin: 0;
+  inset: 0 auto 0 0;
+  width: min(85vw, 320px);
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-right: var(--outline-w) solid var(--ink);
+  background-color: var(--paper);
+  color: var(--foreground);
+  translate: -100% 0;
+  transition:
+    translate 260ms cubic-bezier(0.32, 0.72, 0, 1),
+    display 260ms allow-discrete,
+    overlay 260ms allow-discrete;
+}
+.pn-drawer[open] {
+  translate: 0 0;
+}
+.pn-drawer::backdrop {
+  background-color: rgb(15 17 17 / 0);
+  transition:
+    background-color 260ms ease-out,
+    display 260ms allow-discrete,
+    overlay 260ms allow-discrete;
+}
+.pn-drawer[open]::backdrop {
+  background-color: rgb(15 17 17 / 0.4);
+}
+@starting-style {
+  .pn-drawer[open] {
+    translate: -100% 0;
+  }
+  .pn-drawer[open]::backdrop {
+    background-color: rgb(15 17 17 / 0);
+  }
+}
+html:has(.pn-drawer[open]) {
+  overflow: hidden;
+}
+
+/* Native feel on touch: no tap flash, no font inflation, instant taps,
+   controls don't select on long-press, inputs never trigger iOS zoom. */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+button,
+[role="button"],
+.tab-target {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
 /* Hide scrollbars cleanly for snap showcase carousel */
 .no-scrollbar {
   scrollbar-width: none;
@@ -741,6 +812,10 @@ body {
     animation: none;
   }
   .diya-trail {
+    transition: none;
+  }
+  .pn-drawer,
+  .pn-drawer::backdrop {
     transition: none;
   }
   .quote-word {

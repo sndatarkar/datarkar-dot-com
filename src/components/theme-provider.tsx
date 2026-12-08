@@ -57,6 +57,9 @@ function applyThemeClasses(next: Theme) {
   root.classList.add("theme-switching");
   root.classList.remove("light", "dark", "torch");
   root.classList.add(next);
+  // Status bar / browser chrome follows the in-app theme, not just the OS scheme.
+  const bar = next === "light" ? "#FAFAF8" : next === "dark" ? "#0F1111" : "#000000";
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", bar));
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
       root.classList.remove("theme-switching");

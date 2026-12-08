@@ -117,7 +117,7 @@ export function SiteFooter() {
         type="button"
         onClick={scrollToTop}
         aria-label="Back to top"
-        className="pn-fab fixed bottom-5 right-5 z-40 size-10"
+        className="pn-fab fixed bottom-5 right-5 z-40 hidden size-10 md:inline-flex"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-[18px]" aria-hidden><path d="M12 19V5M5 12l7-7 7 7" /></svg>
       </button>

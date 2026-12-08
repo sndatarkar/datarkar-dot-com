@@ -13,8 +13,10 @@ import {
   site,
   ventureTiles,
 } from "@/lib/content";
-import { DiyaSticker, StickerIcon, type StickerIconName } from "@/components/sticker-icons";
+import { DiyaSticker, StickerIcon } from "@/components/sticker-icons";
 import { COOL_TINT, WARM_TINT, warmNow } from "@/lib/torch/warm-now";
+import { LEFT_NAV_ITEMS, NavIcon, isNavActiveFor } from "@/components/nav-items";
+import { MobileChrome } from "@/components/mobile-chrome";
 
 const emptySubscribe = () => () => {};
 const MEETICULOUS_URL = "https://meeticulous.com/welcome";
@@ -26,39 +28,6 @@ function DiyaIcon({ tint, active }: { tint: string; active: boolean }) {
 /** Meeticulous icon badge linking to meeticulous.com/welcome */
 function MeeticulousIcon({ className = "size-4" }: { className?: string }) {
   return <StickerIcon name="calendar-check" className={className} />;
-}
-
-const LEFT_NAV_ITEMS = [
-  { id: "home", label: "Home", href: "/", icon: "home" },
-  { id: "work", label: "Work", href: "/work", icon: "work" },
-  { id: "case-studies", label: "Case Studies", href: "/#case-studies", icon: "spark" },
-  { id: "github", label: "GitHub", href: site.githubUrl, icon: "github", external: true },
-  { id: "testimonials", label: "Testimonials", href: "/testimonials", icon: "quote" },
-  { id: "games", label: "Games", href: "/games", icon: "games" },
-  { id: "bookshelf", label: "Bookshelf", href: "/#bookshelf", icon: "book" },
-  { id: "logos", label: "My Logos", href: "/logos", icon: "grid" },
-  { id: "about", label: "About", href: "/about", icon: "user" },
-] as const;
-
-const NAV_STICKERS = {
-  home: "home",
-  work: "folder",
-  spark: "layers",
-  github: "github",
-  quote: "quote",
-  games: "gamepad",
-  book: "book",
-  grid: "grid",
-  user: "heart",
-} as const satisfies Record<(typeof LEFT_NAV_ITEMS)[number]["icon"], StickerIconName>;
-
-function NavIcon({ kind }: { kind: (typeof LEFT_NAV_ITEMS)[number]["icon"] }) {
-  return (
-    <StickerIcon
-      name={NAV_STICKERS[kind]}
-      className="size-[22px] transition-transform duration-150 group-hover:-rotate-6 group-hover:scale-110"
-    />
-  );
 }
 
 export function XHomeProfileHero() {
@@ -285,15 +254,7 @@ export function XHomeShell({
         ? "Switch to Diya Lamp mode"
         : "Switch to Light mode";
 
-  const isNavActive = (id: string) => {
-    if (id === "home") return pathname === "/";
-    if (id === "work") return pathname === "/work" || pathname.startsWith("/work/");
-    if (id === "testimonials") return pathname === "/testimonials";
-    if (id === "games") return pathname === "/games" || pathname.startsWith("/games/");
-    if (id === "logos") return pathname === "/logos";
-    if (id === "about") return pathname === "/about";
-    return false;
-  };
+  const isNavActive = (id: string) => isNavActiveFor(pathname, id);
 
   return (
     <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1260px] justify-center px-0 sm:px-2 lg:px-4">
@@ -432,10 +393,11 @@ export function XHomeShell({
       </aside>
 
       {/* CENTER COLUMN (Unified across all pages) */}
-      <div className="min-w-0 flex-1 lg:max-w-[680px]">
+      <div className="min-w-0 flex-1 pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:pb-0 lg:max-w-[680px]">
+        <MobileChrome />
         {/* Sticky Center Top Bar: My Logo + My Name + Meeticulous Icon -> meeticulous.com/welcome */}
         <header
-          className={`sticky top-0 flex h-[54px] items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--background)] px-4 sm:px-5 ${
+          className={`sticky top-0 hidden h-[54px] items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--background)] px-4 sm:px-5 md:flex ${
             isTorch ? "z-[10000]" : "z-40"
           }`}
         >
@@ -443,7 +405,7 @@ export function XHomeShell({
             <Link
               href="/"
               aria-label={`${site.name} — Home`}
-              className="inline-flex min-w-0 items-center transition-opacity hover:opacity-85"
+              className="inline-flex shrink-0 items-center transition-opacity hover:opacity-85"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -453,7 +415,7 @@ export function XHomeShell({
                     : "/logos/sd-wordmark-light.png"
                 }
                 alt="Sd '95 — Shubham Datarkar"
-                className="h-[26px] w-auto max-w-[180px] object-contain sm:h-[28px] sm:max-w-none"
+                className="h-[28px] w-auto object-contain"
               />
             </Link>
 
@@ -471,19 +433,6 @@ export function XHomeShell({
           </div>
 
           <div className="flex items-center gap-1.5">
-            <Link
-              href="/work"
-              className="rounded-full px-2.5 py-1 text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--foreground)] md:hidden"
-            >
-              Work
-            </Link>
-            <Link
-              href="/about"
-              className="rounded-full px-2.5 py-1 text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--foreground)] md:hidden"
-            >
-              About
-            </Link>
-
             <button
               type="button"
               onClick={openCommandPalette}
