@@ -25,7 +25,6 @@ export const site = {
   availability: "Available for select projects",
   handle: "@sndatarkar",
   yearsBadge: "9+ yrs",
-  peepsCount: "2,400+",
 } as const;
 
 export const navLinks = [

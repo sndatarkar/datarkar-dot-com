@@ -62,7 +62,8 @@ export type StickerIconName =
   | "rajmudra"
   | "wheel"
   | "burger"
-  | "bulb";
+  | "bulb"
+  | "wave";
 
 export function StickerIcon({
   name,
@@ -265,6 +266,12 @@ const GLYPHS: Record<StickerIconName, React.ReactNode> = {
       <path d="M3.6 12.4c1.1-.9 2.2.9 3.3 0s2.2.9 3.3 0 2.2.9 3.3 0 2.2.9 3.3 0 2.2.9 3.6 0" stroke={GREEN} strokeWidth="1.8" strokeLinecap="round" />
       <rect x="4" y="13.6" width="16" height="2.8" rx="1.4" fill={ORANGE} {...S} />
       <path d="M4 17.6h16c0 1.6-1.3 2.4-3 2.4H7c-1.7 0-3-.8-3-2.4Z" fill={YELLOW} {...S} />
+    </>
+  ),
+  wave: (
+    <>
+      <path d="M3.4 8.6c.5-1.6 1.5-2.8 3-3.6M2.6 5.4c.6-1.2 1.5-2.1 2.6-2.8" stroke={ORANGE} strokeWidth="1.1" strokeLinecap="round" />
+      <path d="M8.6 21.2c-1.9-1-3-2.9-3.3-5.1l-.9-3.5c-.2-.9.3-1.6 1-1.8.8-.2 1.4.3 1.7 1l.6 1.9V6.4c0-.8.6-1.4 1.3-1.4s1.3.6 1.3 1.4v4.8V5c0-.8.6-1.4 1.3-1.4s1.3.6 1.3 1.4v6.2V5.9c0-.8.6-1.4 1.3-1.4s1.3.6 1.3 1.4v6.3-4.1c0-.8.6-1.3 1.3-1.3s1.3.5 1.3 1.3v7.4c0 3.6-2.6 6.1-5.9 6.1-1.2 0-2.2-.1-3.2-.4Z" fill={YELLOW} {...S} />
     </>
   ),
   bulb: (

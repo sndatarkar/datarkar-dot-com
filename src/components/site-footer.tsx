@@ -2,9 +2,9 @@
 
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { DitherEarthFooter } from "@/components/dither-earth-footer";
+import { WaveWall } from "@/components/wave-wall";
 import { CycleChip, type CycleItem } from "@/components/cycle-chip";
-import { companies, footerIntro, footerQuote, site } from "@/lib/content";
+import { companies, footerIntro, footerQuote } from "@/lib/content";
 import { StickerIcon, type StickerIconName } from "@/components/sticker-icons";
 
 const circle = "flex size-6 items-center justify-center overflow-hidden rounded-full";
@@ -145,43 +145,7 @@ export function SiteFooter() {
         </>
       )}
 
-      {/* Dithered Pixel Earth Dome + Orbiting Satellite + Frosted Pill CTA */}
-      <div className="relative mt-7">
-        <svg
-          viewBox="0 0 32 32"
-          fill="none"
-          className="pointer-events-none absolute left-[24%] top-1 z-10 size-7 -rotate-12"
-          aria-hidden
-        >
-          <rect x="4" y="13" width="7" height="6" fill="#269CEF" />
-          <rect x="21" y="13" width="7" height="6" fill="#269CEF" />
-          <rect x="12" y="10" width="8" height="12" rx="1" fill="#F2F2F2" stroke="#0F1111" strokeWidth="1" />
-          <rect x="14" y="13" width="4" height="4" fill="#FE5100" />
-          <path d="M16 10V6M14 6h4" stroke="#FFCC1C" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
-
-        <DitherEarthFooter />
-
-        <div className="absolute inset-x-0 bottom-8 z-20 flex justify-center px-4">
-          <a
-            href={site.bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pn-btn-secondary px-4 py-2 text-xs font-medium"
-          >
-            <span className="text-[var(--muted-foreground)]">Say hi</span>
-            <span className="flex -space-x-1" aria-hidden>
-              <span className="inline-flex size-4 items-center justify-center rounded-full bg-[#FF4D93] text-[9px] font-bold text-[#0F1111]">☺</span>
-              <span className="inline-flex size-4 items-center justify-center rounded-full bg-[#FFCC1C] text-[9px] font-bold text-[#0F1111]">☺</span>
-              <span className="inline-flex size-4 items-center justify-center rounded-full bg-[#4AB765] text-[9px] font-bold text-[#0F1111]">☺</span>
-            </span>
-            <span className="font-mono font-semibold">
-              {site.peepsCount}
-            </span>
-            <span className="text-[var(--muted-foreground)]">peeps · Book ↗</span>
-          </a>
-        </div>
-      </div>
+      <WaveWall />
 
       {/* Floating scroll-to-top button */}
       <button
