@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { useTheme } from "@/components/theme-provider";
 import { caseStudies, companies, site } from "@/lib/content";
+import { StickerIcon } from "@/components/sticker-icons";
 
 type CommandItem = {
   id: string;
@@ -164,26 +165,18 @@ function CommandPaletteDialog() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/65 px-4 pt-[14vh] backdrop-blur-[3px]"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#0F1111]/40 px-4 pt-[14vh]"
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
       onClick={() => setCommandOpen(false)}
     >
       <div
-        className="w-full max-w-[460px] overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--popover)] shadow-2xl"
+        className="pn-stack w-full max-w-[460px] overflow-hidden rounded-[10px] border-[1.5px] border-[var(--ink)] bg-[var(--popover)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-2.5 border-b border-[var(--border)] px-4 py-3">
-          <svg
-            viewBox="0 0 20 20"
-            fill="none"
-            className="size-4 shrink-0 text-[var(--muted-foreground)]"
-            aria-hidden
-          >
-            <circle cx="9" cy="9" r="5.75" stroke="currentColor" strokeWidth="1.6" />
-            <path d="m13.5 13.5 3.25 3.25" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-          </svg>
+          <StickerIcon name="search" className="size-[18px]" />
           <input
             ref={inputRef}
             type="text"
@@ -226,10 +219,10 @@ function CommandPaletteDialog() {
                         type="button"
                         onMouseEnter={() => setActiveIndex(globalIdx)}
                         onClick={item.action}
-                        className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-[13px] transition-colors ${
+                        className={`flex w-full items-center justify-between rounded-[8px] px-2.5 py-2 text-left text-[13px] transition-colors ${
                           isActive
                             ? "bg-[var(--accent)] text-[var(--foreground)]"
-                            : "text-[var(--foreground)]/85 hover:bg-[var(--accent)]/60"
+                            : "text-[var(--foreground)]/85 hover:bg-[var(--accent)]"
                         }`}
                       >
                         <span className="truncate font-medium">{item.label}</span>
@@ -246,7 +239,7 @@ function CommandPaletteDialog() {
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-[var(--border)] bg-[var(--card-subtle)] px-3.5 py-2 font-mono text-[10px] text-[var(--muted-foreground)]">
+        <div className="flex items-center justify-between border-t border-[var(--border)] bg-[var(--paper)] px-3.5 py-2 font-mono text-[10px] text-[var(--muted-foreground)]">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1">
               <kbd className="rounded border border-[var(--border)] bg-[var(--muted)] px-1 py-0.5">↑</kbd>

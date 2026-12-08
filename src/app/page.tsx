@@ -21,6 +21,7 @@ import {
   ventureTiles,
   workByYear,
 } from "@/lib/content";
+import { StickerIcon } from "@/components/sticker-icons";
 
 const bookmarkItems: GridItem[] = bookmarks.map((b) => ({
   title: b.title,
@@ -63,7 +64,7 @@ export default function HomePage() {
             href={site.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-[10.5px] text-[var(--muted-foreground)] transition-colors hover:text-[#FE5100]"
+            className="font-mono text-[10.5px] text-[var(--muted-foreground)] transition-colors hover:underline hover:underline-offset-2"
           >
             github.com/thekalamwala ↗
           </a>
@@ -85,7 +86,7 @@ export default function HomePage() {
             <Link
               key={study.slug}
               href={`/work/${study.slug}`}
-              className={`group flex items-start gap-3.5 px-4 py-4 transition-colors hover:bg-[var(--card)]/60 ${
+              className={`group flex items-start gap-3.5 px-4 py-4 transition-colors hover:bg-[var(--accent)] ${
                 idx >= 2 ? "sm:border-t sm:border-[var(--border)]" : ""
               } ${idx % 2 === 1 ? "sm:border-l sm:border-[var(--border)]" : ""}`}
             >
@@ -95,7 +96,7 @@ export default function HomePage() {
 
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-[13.5px] font-semibold text-[var(--foreground)] transition-colors group-hover:text-[#FE5100]">
+                  <h3 className="text-[13.5px] font-semibold text-[var(--foreground)] transition-colors group-hover:underline group-hover:underline-offset-2">
                     {study.client}
                   </h3>
                   {study.badge && (
@@ -120,7 +121,7 @@ export default function HomePage() {
 
         <Link
           href="/work"
-          className="group flex items-center justify-center gap-1.5 border-t border-[var(--border)] py-3 text-[12.5px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--card)]/60 hover:text-[var(--foreground)]"
+          className="group flex items-center justify-center gap-1.5 border-t border-[var(--border)] py-3 text-[12.5px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
         >
           <span>See all {caseStudies.length} case studies</span>
           <span
@@ -156,7 +157,7 @@ export default function HomePage() {
                 const tileEl = (
                   <span
                     style={{ backgroundColor: tile.bg, color: tile.fg }}
-                    className="flex size-12 items-center justify-center rounded-2xl border border-black/10 font-mono text-sm font-bold tracking-tight shadow-sm transition-transform duration-150 hover:-translate-y-0.5"
+                    className="flex size-12 items-center justify-center rounded-[10px] border-[1.5px] border-[var(--ink)] font-mono text-sm font-bold tracking-tight transition-transform duration-[120ms] ease-out hover:-translate-x-px hover:-translate-y-px"
                   >
                     {tile.short}
                   </span>
@@ -191,7 +192,7 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 title="Work with Shubham — Book a call"
                 aria-label="Work with Shubham — Book a call"
-                className="flex size-12 items-center justify-center rounded-2xl border border-[var(--border-strong)] bg-[var(--card)] text-lg text-[var(--muted-foreground)] transition-all hover:-translate-y-0.5 hover:border-[#FE5100] hover:text-[#FE5100]"
+                className="pn-btn-secondary size-12 rounded-[10px] text-lg"
               >
                 +
               </a>
@@ -204,13 +205,10 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 title="Book a coffee chat on Book A Sloth"
                 aria-label="Book a coffee chat on Book A Sloth"
-                className="relative flex size-12 items-center justify-center rounded-2xl border border-black/15 bg-[#FFCC1C] text-[#0F1111] shadow-sm transition-transform hover:-translate-y-0.5"
+                className="pn-btn-secondary relative size-12 rounded-[10px]"
               >
-                <svg viewBox="0 0 24 24" fill="none" className="size-5" aria-hidden>
-                  <path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9Z" stroke="currentColor" strokeWidth="1.8" />
-                  <path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2M8 5.5c0-1 .8-1.5.8-2.5M12 5.5c0-1 .8-1.5.8-2.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                </svg>
-                <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-[#FE5100] text-[10px] font-bold text-white shadow">
+                <StickerIcon name="coffee" className="size-6" />
+                <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-[#FE5100] text-[10px] font-bold text-white">
                   +
                 </span>
               </a>
@@ -221,16 +219,10 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 title="GitHub — github.com/thekalamwala"
                 aria-label="GitHub — github.com/thekalamwala"
-                className="relative flex size-12 items-center justify-center rounded-2xl border border-[var(--border-strong)] bg-[var(--card)] text-[var(--foreground)] shadow-sm transition-transform hover:-translate-y-0.5 hover:border-[#4AB765]"
+                className="pn-btn-secondary relative size-12 rounded-[10px]"
               >
-                <svg viewBox="0 0 20 20" fill="currentColor" className="size-5" aria-hidden>
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M10 2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.48c-2.23.49-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.82 1.23.82.72 1.22 1.88.87 2.34.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 10 2Z"
-                  />
-                </svg>
-                <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-[#4AB765] text-[9px] font-bold text-[#0F1111] shadow">
+                <StickerIcon name="github" className="size-6" />
+                <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-[#4AB765] text-[9px] font-bold text-[#0F1111]">
                   ↗
                 </span>
               </a>

@@ -44,14 +44,14 @@ export function PageHeroBanner({
   tabs,
 }: PageHeroBannerProps) {
   return (
-    <section className="border-b border-[var(--border)] bg-[var(--background)]">
+    <section className="section-band pn-stack mt-3">
       {/* LaunchKudos-style inner page sub-header bar */}
       <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-4 py-2.5 sm:px-5">
         <div className="flex min-w-0 items-center gap-2.5">
           <Link
             href={backHref}
             aria-label={`Back to ${backLabel}`}
-            className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card-subtle)] text-[var(--foreground)] transition-colors hover:border-[#FE5100]/60 hover:bg-[var(--accent)]"
+            className="nav-tile size-8 shrink-0 text-[var(--foreground)]"
           >
             ←
           </Link>
@@ -68,7 +68,7 @@ export function PageHeroBanner({
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
           <div
             style={{ backgroundColor: emblemBg }}
-            className="flex size-16 shrink-0 items-center justify-center rounded-[18px] text-white shadow-sm ring-1 ring-black/10"
+            className="flex size-16 shrink-0 items-center justify-center rounded-[10px] border-[1.5px] border-[var(--ink)] text-white"
             aria-hidden
           >
             {emblemIcon ?? (
@@ -80,7 +80,7 @@ export function PageHeroBanner({
 
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-[22px] font-bold leading-7 tracking-[-0.025em] text-[var(--foreground)]">
+              <h1 className="font-display text-[30px] leading-8 text-[var(--foreground)]">
                 {title}
               </h1>
               <span
@@ -113,7 +113,7 @@ export function PageHeroBanner({
                 href={primaryCta.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--foreground)] px-4 text-[12.5px] font-semibold text-[var(--background)] transition-all hover:bg-[#FE5100] hover:text-white"
+                className="pn-btn-primary h-9 px-4 text-[12.5px]"
               >
                 <span>{primaryCta.label}</span>
                 <span className="font-mono text-[11px]" aria-hidden>
@@ -123,7 +123,7 @@ export function PageHeroBanner({
             ) : (
               <Link
                 href={primaryCta.href}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--foreground)] px-4 text-[12.5px] font-semibold text-[var(--background)] transition-all hover:bg-[#FE5100] hover:text-white"
+                className="pn-btn-primary h-9 px-4 text-[12.5px]"
               >
                 <span>{primaryCta.label}</span>
                 <span className="font-mono text-[11px]" aria-hidden>
@@ -147,10 +147,10 @@ export function PageHeroBanner({
               <a
                 key={tab.label}
                 href={tab.href}
-                className={`inline-flex h-8 shrink-0 items-center rounded-full px-3.5 text-[12px] font-medium transition-colors ${
+                className={`pn-nav-item inline-flex h-8 shrink-0 items-center rounded-full px-3.5 text-[12px] font-medium ${
                   tab.active
-                    ? "border border-[var(--border-strong)] bg-[var(--card)] text-[var(--foreground)]"
-                    : "text-[var(--muted-foreground)] hover:bg-[var(--accent)]/60 hover:text-[var(--foreground)]"
+                    ? "pn-nav-active text-[var(--foreground)]"
+                    : "text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
                 }`}
               >
                 {tab.label}

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Poppins } from "next/font/google";
+import { Geist, Geist_Mono, Gochi_Hand } from "next/font/google";
 
 import { AppShell } from "@/components/app-shell";
 import { CommandPalette } from "@/components/command-palette";
@@ -10,10 +10,16 @@ import { site, socials } from "@/lib/content";
 
 import "./globals.css";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const gochiHand = Gochi_Hand({
+  variable: "--font-gochi",
+  subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
 
@@ -82,7 +88,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: light)", color: "#FAFAF8" },
     { media: "(prefers-color-scheme: dark)", color: "#0F1111" },
   ],
   colorScheme: "light dark",
@@ -143,7 +149,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`light ${poppins.variable} ${geistMono.variable}`}
+      className={`light ${geist.variable} ${geistMono.variable} ${gochiHand.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -164,7 +170,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <AppShell>{children}</AppShell>
           <CommandPalette />
           <TorchOverlay />
-          <div className="bottom-blur" aria-hidden />
         </ThemeProvider>
       </body>
     </html>

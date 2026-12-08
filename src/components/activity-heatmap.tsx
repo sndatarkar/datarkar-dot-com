@@ -155,7 +155,7 @@ export function ActivityHeatmap() {
           href={site.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-mono text-[11px] text-[var(--muted-foreground)] transition-colors hover:text-[#FE5100]"
+          className="font-mono text-[11px] text-[var(--muted-foreground)] transition-colors hover:underline hover:underline-offset-2"
         >
           github.com/thekalamwala ↗
         </a>
@@ -172,7 +172,7 @@ export function ActivityHeatmap() {
         {/* Center Periodic Table Alcove (Rows 1–3, Cols 3–12): Live GitHub Readout */}
         <div
           style={{ gridColumn: "3 / 13", gridRow: "1 / 4" }}
-          className="flex flex-col items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--card-subtle)] px-2 py-1.5 text-center"
+          className="flex flex-col items-center justify-center rounded-[10px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] px-2 py-1.5 text-center"
         >
           <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
             {hovered ? `Element #${hovered.index} · ${hovered.dateLabel}` : "Periodic Commit Table · @thekalamwala"}

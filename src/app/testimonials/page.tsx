@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { PageHeroBanner } from "@/components/page-hero-banner";
 import { site, testimonials } from "@/lib/content";
+import { StickerIcon } from "@/components/sticker-icons";
 
 export const metadata: Metadata = {
   title: "Testimonials",
@@ -22,8 +23,9 @@ export default function TestimonialsPage() {
         description="Unfiltered feedback from the teams I've built SEO engines, paid acquisition funnels, brand campaigns, and internet products alongside."
         statusLabel={`${testimonials.length} notes`}
         statusColor="#FF4D93"
-        emblemBg="#FF4D93"
+        emblemBg="#FFFFFF"
         emblemText="“”"
+        emblemIcon={<StickerIcon name="quote" className="size-10" />}
         metaLine="Founders · Marketing Heads · Agency Partners"
         primaryCta={{ label: "Work together", href: site.bookingUrl, external: true }}
         tabs={[
@@ -37,18 +39,18 @@ export default function TestimonialsPage() {
           {testimonials.map((item, idx) => (
             <article
               key={`${item.name}-${idx}`}
-              className={`flex flex-col justify-between bg-[var(--background)]/92 p-5 ${
+              className={`flex flex-col justify-between bg-[var(--paper)] p-5 ${
                 idx >= 2 ? "sm:border-t sm:border-[var(--border)]" : ""
               } ${idx % 2 === 1 ? "sm:border-l sm:border-[var(--border)]" : ""}`}
             >
-              <p className="text-[13.5px] leading-relaxed text-[var(--foreground)]/90">
+              <p className="pn-bubble p-3.5 text-[13.5px] leading-relaxed text-[var(--foreground)]/90">
                 &ldquo;{item.quote}&rdquo;
               </p>
 
               <div className="mt-5 flex items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <span
-                    className="flex size-8 shrink-0 items-center justify-center rounded-full border border-[var(--border)] font-mono text-[10px] font-bold text-[#0F1111]"
+                    className="flex size-8 shrink-0 items-center justify-center rounded-full border-[1.5px] border-[var(--ink)] font-mono text-[10px] font-bold text-[#0F1111]"
                     style={{ backgroundColor: item.accent }}
                     aria-hidden
                   >
@@ -67,7 +69,7 @@ export default function TestimonialsPage() {
                 {item.caseStudySlug && (
                   <Link
                     href={`/work/${item.caseStudySlug}`}
-                    className="shrink-0 font-mono text-[11px] font-medium text-[#FE5100] hover:underline"
+                    className="pn-chip shrink-0 font-mono text-[11px]"
                   >
                     Case study ↗
                   </Link>
@@ -91,7 +93,7 @@ export default function TestimonialsPage() {
           href={site.bookingUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="nav-pill nav-pill-active shrink-0"
+          className="pn-btn-primary h-9 shrink-0 px-4 text-[12.5px]"
         >
           Book a call ↗
         </a>

@@ -2,6 +2,7 @@
 
 import { DitherEarthFooter } from "@/components/dither-earth-footer";
 import { footerQuote, site } from "@/lib/content";
+import { StickerIcon } from "@/components/sticker-icons";
 
 export function SiteFooter() {
   const words = footerQuote.text.split(" ");
@@ -11,10 +12,10 @@ export function SiteFooter() {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-[var(--border)] bg-[var(--background)] pt-12">
+    <footer className="section-band relative mb-4 pt-12">
       {/* Staggered quote in Poppins */}
       <div className="mx-auto max-w-md px-5 text-center">
-        <p className="text-[20px] font-semibold leading-snug tracking-[-0.02em] text-[var(--foreground)]">
+        <p className="font-display text-[26px] leading-snug text-[var(--foreground)]">
           {words.map((word, idx) => (
             <span
               key={`${word}-${idx}`}
@@ -32,7 +33,7 @@ export function SiteFooter() {
         {/* Live presence strip + GitHub & X */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-left">
           <div className="flex items-center gap-2.5">
-            <div className="relative flex size-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[#FE5100] font-mono text-[10px] font-bold text-white">
+            <div className="relative flex size-8 items-center justify-center rounded-[8px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] font-mono text-[10px] font-bold text-[var(--foreground)]">
               TW
               <span className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full bg-[#4AB765] ring-2 ring-[var(--background)]" />
             </div>
@@ -51,7 +52,7 @@ export function SiteFooter() {
               href={site.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-[#FE5100]"
+              className="inline-flex items-center gap-1.5 transition-colors hover:underline hover:underline-offset-2"
             >
               <span className="inline-block size-1.5 rounded-full bg-[#4AB765]" />
               {site.githubHandle}
@@ -95,18 +96,18 @@ export function SiteFooter() {
             href={site.bookingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0F1111]/80 px-4 py-2 text-xs font-medium text-[#F2F2F2] backdrop-blur-md transition-all hover:scale-[1.02] hover:border-[#FE5100] hover:bg-[#0F1111]"
+            className="pn-btn-secondary px-4 py-2 text-xs font-medium"
           >
-            <span className="text-[#F2F2F2]/75">Say hi</span>
+            <span className="text-[var(--muted-foreground)]">Say hi</span>
             <span className="flex -space-x-1" aria-hidden>
               <span className="inline-flex size-4 items-center justify-center rounded-full bg-[#FF4D93] text-[9px] font-bold text-[#0F1111]">☺</span>
               <span className="inline-flex size-4 items-center justify-center rounded-full bg-[#FFCC1C] text-[9px] font-bold text-[#0F1111]">☺</span>
               <span className="inline-flex size-4 items-center justify-center rounded-full bg-[#4AB765] text-[9px] font-bold text-[#0F1111]">☺</span>
             </span>
-            <span className="font-mono font-semibold text-white">
+            <span className="font-mono font-semibold">
               {site.peepsCount}
             </span>
-            <span className="text-[#F2F2F2]/75">peeps · Book ↗</span>
+            <span className="text-[var(--muted-foreground)]">peeps · Book ↗</span>
           </a>
         </div>
       </div>
@@ -116,11 +117,9 @@ export function SiteFooter() {
         type="button"
         onClick={scrollToTop}
         aria-label="Back to top"
-        className="fixed bottom-5 right-5 z-40 inline-flex size-8 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--card)]/90 text-[var(--muted-foreground)] shadow-md backdrop-blur-sm transition-all hover:border-[#FE5100] hover:text-[var(--foreground)]"
+        className="pn-fab fixed bottom-5 right-5 z-40 size-10"
       >
-        <svg viewBox="0 0 16 16" fill="none" className="size-3.5" aria-hidden>
-          <path d="M8 12.5V3.5M4 7.5 8 3.5l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-[18px]" aria-hidden><path d="M12 19V5M5 12l7-7 7 7" /></svg>
       </button>
     </footer>
   );

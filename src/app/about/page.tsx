@@ -89,7 +89,7 @@ export default function AboutPage() {
                   href={company.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-1 font-mono text-[11px] text-[var(--foreground)]/80 hover:text-[#FE5100]"
+                  className="mt-4 inline-flex items-center gap-1 font-mono text-[11px] text-[var(--foreground)]/80 hover:underline hover:underline-offset-2"
                 >
                   <span>{company.url.replace("https://", "")}</span>
                   <span>↗</span>

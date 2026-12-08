@@ -102,7 +102,7 @@ export function BookshelfSection() {
 
         {/* Sleek 3D shelf ledge */}
         <div
-          className="mx-auto h-2 w-full rounded-full border border-[var(--border)] bg-gradient-to-b from-[var(--muted)] to-[var(--card-subtle)] shadow-inner"
+          className="mx-auto h-2 w-full rounded-full border-[1.5px] border-[var(--ink)] bg-[var(--paper)]"
           aria-hidden
         />
 

@@ -5,6 +5,7 @@ import { PageHeroBanner } from "@/components/page-hero-banner";
 import { CaseStudySticker } from "@/components/stickers";
 import { WorkAccordion } from "@/components/work-accordion";
 import { caseStudies, site, stats, workByYear } from "@/lib/content";
+import { StickerIcon } from "@/components/sticker-icons";
 
 export const metadata: Metadata = {
   title: "Work & Case Studies",
@@ -24,8 +25,9 @@ export default function WorkPage() {
         description="Real client funnels, local SEO engines, ad-copy testing matrices, and internet ventures — every single one backed by measured before-and-after numbers."
         statusLabel={`${caseStudies.length} case studies`}
         statusColor="#4AB765"
-        emblemBg="#FE5100"
+        emblemBg="#FFFFFF"
         emblemText="WK"
+        emblemIcon={<StickerIcon name="folder" className="size-10" />}
         metaLine="20+ websites shipped · 30+ campaigns · 3.1x avg lift"
         primaryCta={{ label: "Book a call", href: site.bookingUrl, external: true }}
         tabs={[
@@ -66,7 +68,7 @@ export default function WorkPage() {
             <Link
               key={study.slug}
               href={`/work/${study.slug}`}
-              className={`group flex items-start gap-3.5 px-4 py-5 transition-colors hover:bg-[var(--card)]/60 ${
+              className={`group flex items-start gap-3.5 px-4 py-5 transition-colors hover:bg-[var(--accent)] ${
                 idx >= 2 ? "sm:border-t sm:border-[var(--border)]" : ""
               } ${idx % 2 === 1 ? "sm:border-l sm:border-[var(--border)]" : ""}`}
             >
@@ -76,7 +78,7 @@ export default function WorkPage() {
 
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-[14px] font-semibold text-[var(--foreground)] transition-colors group-hover:text-[#FE5100]">
+                  <h3 className="text-[14px] font-semibold text-[var(--foreground)] transition-colors group-hover:underline group-hover:underline-offset-2">
                     {study.client}
                   </h3>
                   {study.badge && (

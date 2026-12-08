@@ -17,10 +17,10 @@ export default function NotFound() {
       </p>
 
       <div className="mt-7 flex flex-wrap gap-2.5">
-        <Link href="/" className="nav-pill nav-pill-active">
+        <Link href="/" className="pn-btn-primary h-9 px-4 text-[12.5px]">
           Back home →
         </Link>
-        <Link href="/work" className="nav-pill">
+        <Link href="/work" className="pn-btn-secondary h-9 px-4 text-[12.5px]">
           See case studies
         </Link>
       </div>

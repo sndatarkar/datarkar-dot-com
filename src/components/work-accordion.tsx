@@ -31,7 +31,7 @@ export function WorkAccordion({ groups }: { groups: WorkYearGroup[] }) {
                 <FolderNoteSticker className="size-6 transition-transform duration-150 group-hover:-rotate-6" />
                 <span className="year-badge">{group.year}</span>
               </span>
-              <span className="rounded-md border border-[var(--border)] bg-[var(--card-subtle)] px-2 py-0.5 font-mono text-[10.5px] text-[var(--muted-foreground)] transition-colors group-hover:text-[var(--foreground)]">
+              <span className="pn-chip px-2 py-0.5 font-mono text-[10.5px]">
                 {group.items.length} {isOpen ? "−" : "+"}
               </span>
             </button>
@@ -42,7 +42,7 @@ export function WorkAccordion({ groups }: { groups: WorkYearGroup[] }) {
                   const rowContent = (
                     <>
                       <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-2.5">
-                        <span className="shrink-0 text-[13px] font-semibold text-[var(--foreground)] transition-colors group-hover:text-[#FE5100]">
+                        <span className="shrink-0 text-[13px] font-semibold text-[var(--foreground)] transition-colors group-hover:underline group-hover:underline-offset-2">
                           {item.name}
                         </span>
                         <span className="truncate text-[12.5px] text-[var(--muted-foreground)]">
@@ -77,14 +77,14 @@ export function WorkAccordion({ groups }: { groups: WorkYearGroup[] }) {
                           href={item.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group flex items-center justify-between rounded-xl px-2.5 py-2 transition-colors hover:bg-[var(--card)]"
+                          className="group flex items-center justify-between rounded-xl px-2.5 py-2 transition-colors hover:bg-[var(--accent)]"
                         >
                           {rowContent}
                         </a>
                       ) : (
                         <Link
                           href={item.href}
-                          className="group flex items-center justify-between rounded-xl px-2.5 py-2 transition-colors hover:bg-[var(--card)]"
+                          className="group flex items-center justify-between rounded-xl px-2.5 py-2 transition-colors hover:bg-[var(--accent)]"
                         >
                           {rowContent}
                         </Link>

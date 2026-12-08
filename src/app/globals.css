@@ -15,23 +15,35 @@
   --brand-yellow: #ffcc1c;
   --brand-blue: #269cef;
 
-  /* Light Mode (Crisp White Notion / Linear default) */
-  --background: #ffffff;
+  /* Paper Neubrutalism — ink outlines on white paper over a dotted canvas.
+     --ink drives every outline + active fill. Monochrome; colour comes
+     only from sticker icons and small status accents. */
+  --ink: #0f1111;
+  --ink-contrast: #ffffff; /* glyph/text on ink fills */
+  --paper: #ffffff;
+  --canvas: #fafaf8;
+  --hairline: rgba(15, 17, 17, 0.12);
+  --canvas-dot: rgba(15, 17, 17, 0.09);
+  --outline-w: 1.5px;
+  --radius-card: 10px;
+  --radius-btn: 8px;
+
+  --background: var(--canvas);
   --foreground: #0f1111;
-  --card: #ffffff;
-  --card-subtle: #f7f7f8;
-  --popover: #ffffff;
-  --primary: #fe5100;
-  --primary-foreground: #ffffff;
-  --secondary: #f2f2f2;
+  --card: var(--paper);
+  --card-subtle: var(--paper);
+  --popover: var(--paper);
+  --primary: var(--ink);
+  --primary-foreground: var(--ink-contrast);
+  --secondary: var(--paper);
   --secondary-foreground: #0f1111;
-  --muted: #f2f2f2;
-  --muted-foreground: #5a5f6b;
-  --accent: #f2f2f2;
-  --border: rgba(15, 17, 17, 0.085);
-  --border-strong: rgba(15, 17, 17, 0.15);
-  --input: rgba(15, 17, 17, 0.14);
-  --ring: #fe5100;
+  --muted: rgba(15, 17, 17, 0.04);
+  --muted-foreground: #6b6b6b;
+  --accent: rgba(15, 17, 17, 0.04);
+  --border: var(--hairline);
+  --border-strong: var(--ink);
+  --input: var(--ink);
+  --ring: var(--ink);
   --destructive: #ff4d93;
   --success: #4ab765;
 
@@ -41,7 +53,7 @@
   --heatmap-level-3: #ff6e2b;
   --heatmap-level-4: #fe5100;
 
-  --gutter-dot: rgba(15, 17, 17, 0.12);
+  --gutter-dot: var(--canvas-dot);
   --blueprint-line: rgba(15, 17, 17, 0.045);
 
   --mascot-teal: #269cef;
@@ -57,22 +69,26 @@
 
 .dark,
 .torch {
-  --background: #0f1111;
+  /* Sticker icons: free-standing lines (handles, rings) lighten on dark surfaces */
+  --sticker-line: #a1a1aa;
+  --ink: #f2f2f2;
+  --ink-contrast: #0f1111;
+  --paper: #1a1d24;
+  --canvas: #0f1111;
+  --hairline: rgba(242, 242, 242, 0.12);
+  --canvas-dot: rgba(242, 242, 242, 0.08);
+
+  --background: var(--canvas);
   --foreground: #f2f2f2;
-  --card: #1a1d24;
-  --card-subtle: #14171c;
-  --popover: #1a1d24;
-  --primary: #fe5100;
-  --primary-foreground: #ffffff;
-  --secondary: #1a1d24;
+  --card: var(--paper);
+  --card-subtle: var(--paper);
+  --popover: var(--paper);
+  --secondary: var(--paper);
   --secondary-foreground: #f2f2f2;
-  --muted: #1a1d24;
-  --muted-foreground: #969ba6;
-  --accent: #222630;
-  --border: rgba(242, 242, 242, 0.075);
-  --border-strong: rgba(242, 242, 242, 0.14);
-  --input: rgba(242, 242, 242, 0.14);
-  --ring: #fe5100;
+  --muted: rgba(242, 242, 242, 0.05);
+  --muted-foreground: #9a9a9a;
+  --accent: rgba(242, 242, 242, 0.06);
+  --border: var(--hairline);
   --destructive: #ff4d93;
   --success: #4ab765;
 
@@ -82,7 +98,7 @@
   --heatmap-level-3: #cc4404;
   --heatmap-level-4: #fe5100;
 
-  --gutter-dot: rgba(242, 242, 242, 0.085);
+  --gutter-dot: var(--canvas-dot);
   --blueprint-line: rgba(242, 242, 242, 0.032);
 
   color-scheme: dark;
@@ -93,10 +109,8 @@
 /*  cursor from Shubham Datarkar's reference repo.                    */
 /* ================================================================== */
 .torch {
-  --background: #000000;
-  --card: #090a0d;
-  --card-subtle: #050608;
-  --popover: #090a0d;
+  --canvas: #000000;
+  --paper: #090a0d;
   color-scheme: dark;
 }
 
@@ -252,9 +266,10 @@
   --color-destructive: var(--destructive);
   --color-success: var(--success);
 
-  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--font-gochi), "Comic Sans MS", cursive;
 }
 
 html.theme-switching *,
@@ -273,7 +288,7 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -285,13 +300,19 @@ body {
   color: var(--foreground);
 }
 
+/* Focus: 2px ink outline offset 2px, never a coloured glow */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
 .skip-link {
   position: fixed;
   left: -9999px;
   top: 0.75rem;
   z-index: 100;
-  border-radius: 0.5rem;
-  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-btn);
+  border: var(--outline-w) solid var(--ink);
   background: var(--card);
   padding: 0.45rem 0.85rem;
   font-size: 0.75rem;
@@ -320,7 +341,7 @@ body {
   pointer-events: none;
   z-index: 1;
   background-image: radial-gradient(circle, var(--gutter-dot) 1px, transparent 1px);
-  background-size: 14px 14px;
+  background-size: 16px 16px;
   background-position: center top;
 }
 
@@ -330,7 +351,7 @@ body {
   pointer-events: none;
   z-index: 2;
   background-image: radial-gradient(circle, var(--primary) 1.25px, transparent 1.25px);
-  background-size: 14px 14px;
+  background-size: 16px 16px;
   background-position: center top;
   opacity: 0.72;
   mask-image: radial-gradient(
@@ -364,70 +385,163 @@ body {
     );
 }
 
-/* Notion / Linear clean section band */
-.section-band {
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background-color: var(--background);
+@layer components {
+/* ================================================================== */
+/*  PAPER NEUBRUTALISM primitives                                      */
+/*  1.5px ink outline everywhere, no blur shadows. Depth = an offset   */
+/*  paper card outlined in ink, 3px down-right (hard box-shadows).     */
+/* ================================================================== */
+.pn-stack,
+.pn-btn-primary:hover,
+.pn-btn-secondary:hover {
+  box-shadow:
+    3px 3px 0 0 var(--paper),
+    3px 3px 0 var(--outline-w) var(--ink);
+}
+
+/* Section card: white paper on the dotted canvas */
+.section-band,
+.pn-card {
+  margin-inline: 0.75rem;
+  border: var(--outline-w) solid var(--ink);
+  border-radius: var(--radius-card);
+  background-color: var(--paper);
+  overflow: hidden;
 }
 
 .section-header-bar {
-  border-bottom: 1px solid var(--border);
-  padding: 0.85rem 1.5rem;
+  border-bottom: 1px solid var(--hairline);
+  padding: 0.85rem 1.25rem;
   background-color: transparent;
+}
+
+/* Display face: hero + section titles only */
+.font-display,
+.section-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 .section-heading {
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: 1.35rem;
   color: var(--foreground);
-  line-height: 1.3;
+  line-height: 1.15;
 }
 
-/* Linear / Notion tactile pill controls */
-.nav-pill {
+/* Buttons: 8px radius, lift 1px + reveal offset outline on hover */
+.pn-btn-primary,
+.pn-btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 30px;
-  padding-inline: 0.8rem;
-  border-radius: 9999px;
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--muted-foreground);
-  background-color: transparent;
-  border: 1px solid transparent;
+  gap: 0.375rem;
+  border: var(--outline-w) solid var(--ink);
+  border-radius: var(--radius-btn);
+  font-weight: 600;
   transition:
-    border-color 140ms ease,
-    color 140ms ease,
-    background-color 140ms ease;
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out;
 }
-
-.nav-pill:hover {
+.pn-btn-primary {
+  background-color: var(--ink);
+  color: var(--ink-contrast);
+}
+.pn-btn-secondary {
+  background-color: var(--paper);
   color: var(--foreground);
-  background-color: var(--card);
-  border-color: var(--border);
+}
+.pn-btn-primary:hover,
+.pn-btn-secondary:hover {
+  transform: translate(-1px, -1px);
+}
+.pn-btn-primary:active,
+.pn-btn-secondary:active {
+  transform: none;
+  box-shadow: none;
 }
 
-.nav-pill:active {
-  transform: translateY(0.5px);
-}
-
-.nav-pill-active {
+/* Chips: full pill, white, small icon + label; selected = ink fill */
+.pn-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: var(--outline-w) solid var(--ink);
+  border-radius: 9999px;
+  background-color: var(--paper);
+  padding: 0.2rem 0.65rem;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--foreground);
-  border-color: var(--border-strong);
-  background-color: var(--card);
+}
+.pn-chip-selected {
+  background-color: var(--ink);
+  color: var(--ink-contrast);
 }
 
-.nav-pill-active:hover {
+/* Inputs */
+.pn-input {
+  border: var(--outline-w) solid var(--ink);
+  border-radius: var(--radius-card);
+  background-color: var(--paper);
+  color: var(--foreground);
+}
+
+/* FAB / icon buttons: solid ink circle, white glyph */
+.pn-fab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: var(--outline-w) solid var(--ink);
+  background-color: var(--ink);
+  color: var(--ink-contrast);
+  transition: transform 120ms ease-out;
+}
+.pn-fab:hover {
+  transform: translate(-1px, -1px);
+}
+.pn-fab:active {
+  transform: none;
+}
+
+/* Speech bubble / callout: ink rounded rect with a small tail */
+.pn-bubble {
+  position: relative;
+  border: var(--outline-w) solid var(--ink);
+  border-radius: var(--radius-card);
+  background-color: var(--paper);
+}
+.pn-bubble::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  bottom: -6.5px;
+  width: 11px;
+  height: 11px;
+  background-color: var(--paper);
+  border-right: var(--outline-w) solid var(--ink);
+  border-bottom: var(--outline-w) solid var(--ink);
+  transform: rotate(45deg);
+}
+
+/* Navigation: plain text items; active = white pill with ink border */
+.pn-nav-item {
+  border: var(--outline-w) solid transparent;
+  transition:
+    border-color 120ms ease-out,
+    background-color 120ms ease-out;
+}
+.pn-nav-item:hover {
   background-color: var(--accent);
-  border-color: var(--border-strong);
-  color: var(--foreground);
+}
+.pn-nav-active,
+.pn-nav-active:hover {
+  border-color: var(--ink);
+  background-color: var(--paper);
 }
 
+/* Header icon tiles */
 .nav-tile {
   display: inline-flex;
   align-items: center;
@@ -435,33 +549,30 @@ body {
   width: 30px;
   height: 30px;
   border-radius: 9999px;
-  border: 1px solid var(--border);
-  background-color: transparent;
-  transition:
-    border-color 140ms ease,
-    background-color 140ms ease,
-    color 140ms ease;
+  border: var(--outline-w) solid var(--ink);
+  background-color: var(--paper);
+  transition: transform 120ms ease-out;
 }
 
 .nav-tile:hover {
-  background-color: var(--card);
-  border-color: var(--border-strong);
+  transform: translate(-1px, -1px);
 }
 
-/* Notion / Linear year pill badge */
+/* Year badge: mono label in an outlined pill */
 .year-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0.12rem 0.6rem;
-  border-radius: 0.375rem;
-  border: 1px solid var(--border-strong);
-  background-color: var(--card);
+  border-radius: 9999px;
+  border: var(--outline-w) solid var(--ink);
+  background-color: var(--paper);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--foreground);
+}
 }
 
 /* Hide scrollbars cleanly for snap showcase carousel */
@@ -528,16 +639,6 @@ body {
   animation-delay: var(--word-delay, 0ms);
   opacity: 0.15;
   filter: blur(5px);
-}
-
-.bottom-blur {
-  position: fixed;
-  inset-inline: 0;
-  bottom: 0;
-  height: 2rem;
-  pointer-events: none;
-  z-index: 30;
-  background-image: linear-gradient(to top, var(--background) 15%, transparent 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -265,7 +265,7 @@ export function PeriodicLogosSection() {
                 className={`inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[11.5px] font-medium transition-colors ${
                   active
                     ? "border border-[var(--border-strong)] bg-[var(--card)] text-[var(--foreground)]"
-                    : "text-[var(--muted-foreground)] hover:bg-[var(--accent)]/60 hover:text-[var(--foreground)]"
+                    : "text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
                 }`}
               >
                 {fam.id !== "all" && (

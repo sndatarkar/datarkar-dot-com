@@ -186,7 +186,7 @@ export default async function CaseStudyPage({
             </thead>
             <tbody className="divide-y divide-[var(--border)]">
               {study.results.map((row) => (
-                <tr key={row.kpi} className="hover:bg-[var(--card)]/40">
+                <tr key={row.kpi} className="hover:bg-[var(--accent)]">
                   <td className="px-5 py-3 font-medium text-[var(--foreground)]">
                     {row.kpi}
                   </td>
@@ -208,7 +208,7 @@ export default async function CaseStudyPage({
 
       {/* Lesson & Client Quote */}
       <section id="takeaway" className="section-band blueprint-bg scroll-mt-16 p-5">
-        <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--background)] p-5">
+        <div className="pn-bubble p-5">
           <p className="font-mono text-[10.5px] uppercase tracking-wider text-[#FFCC1C]">
             What actually moved the needle
           </p>
@@ -234,13 +234,13 @@ export default async function CaseStudyPage({
         <div className="grid grid-cols-1 divide-y divide-[var(--border)] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
           <Link
             href={`/work/${next.slug}`}
-            className="group flex items-center justify-between p-5 transition-colors hover:bg-[var(--card)]/60"
+            className="group flex items-center justify-between p-5 transition-colors hover:bg-[var(--accent)]"
           >
             <div>
               <p className="font-mono text-[10.5px] uppercase tracking-wider text-[var(--muted-foreground)]">
                 Next case study
               </p>
-              <p className="mt-1 text-[14px] font-semibold text-[var(--foreground)] group-hover:text-[#FE5100]">
+              <p className="mt-1 text-[14px] font-semibold text-[var(--foreground)] group-hover:underline group-hover:underline-offset-2">
                 {next.client}
               </p>
               <p className="font-mono text-[11px] text-[var(--muted-foreground)]">
@@ -256,7 +256,7 @@ export default async function CaseStudyPage({
             href={site.bookingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center justify-between p-5 transition-colors hover:bg-[var(--card)]/60"
+            className="group flex items-center justify-between p-5 transition-colors hover:bg-[var(--accent)]"
           >
             <div>
               <p className="font-mono text-[10.5px] uppercase tracking-wider text-[#FE5100]">
