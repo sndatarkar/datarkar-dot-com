@@ -5,42 +5,48 @@
 -- (scripts/copy-supabase.mjs) and the app code needs no changes.
 --
 -- Deliberate simplifications vs the old project:
---   * profiles.id has no FK to auth.users, and community_posts.parent_id /
+--   * profiles is extended, not created (shared with KalamAI), and its id has no FK to auth.users, and community_posts.parent_id /
 --     reblog_of have no self-FK, so rows copy in any order.
 --   * submit_result drops the solve timer (started_at / start_puzzle).
 -- =====================================================================
 
 -- ---------- profiles (one per account) ----------
+-- Additive: this project is shared with KalamAI, which already has a minimal
+-- profiles (id, is_founder, created_at). Only missing columns are added, and every
+-- policy / function / trigger here is prefixed portfolio_ so none of KalamAI's
+-- is replaced.
 create table if not exists public.profiles (
-  id           uuid primary key,
-  username     text unique not null,
-  display_name text,
-  avatar_url   text,
-  is_founder   boolean not null default false,
-  created_at   timestamptz not null default now()
+  id         uuid primary key,
+  is_founder boolean not null default false,
+  created_at timestamptz not null default now()
 );
+alter table public.profiles add column if not exists username     text;
+alter table public.profiles add column if not exists display_name text;
+alter table public.profiles add column if not exists avatar_url   text;
+create unique index if not exists profiles_username_key on public.profiles (username);
 alter table public.profiles enable row level security;
-drop policy if exists profiles_read on public.profiles;
-create policy profiles_read on public.profiles for select to anon, authenticated using (true);
-drop policy if exists profiles_self_update on public.profiles;
-create policy profiles_self_update on public.profiles for update to authenticated
-  using ((select auth.uid()) = id) with check ((select auth.uid()) = id);
-grant select on public.profiles to anon, authenticated;
-grant update (username, display_name) on public.profiles to authenticated;
+-- Visitors read only their own row (the site shows "@username"); tweets and
+-- games read profiles with the server's secret key.
+drop policy if exists portfolio_profiles_self_read on public.profiles;
+create policy portfolio_profiles_self_read on public.profiles for select to authenticated
+  using ((select auth.uid()) = id);
+grant select on public.profiles to authenticated;
 grant all on public.profiles to service_role;
 
--- New sign-ups get a provisional handle, same rule as the old site.
-create or replace function public.handle_new_user()
+-- New sign-ups get a provisional handle, same rule as the old site. Merges into a
+-- row another trigger may already have made.
+create or replace function public.portfolio_handle_new_user()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
   insert into public.profiles (id, username)
   values (new.id, lower(split_part(new.email, '@', 1)) || '_' || substr(md5(new.id::text), 1, 4))
-  on conflict (id) do nothing;
+  on conflict (id) do update set username = coalesce(public.profiles.username, excluded.username);
   return new;
 end; $$;
-drop trigger if exists on_auth_user_created on auth.users;
-create trigger on_auth_user_created after insert on auth.users
-  for each row execute function public.handle_new_user();
+revoke execute on function public.portfolio_handle_new_user() from public, anon, authenticated;
+drop trigger if exists portfolio_on_auth_user_created on auth.users;
+create trigger portfolio_on_auth_user_created after insert on auth.users
+  for each row execute function public.portfolio_handle_new_user();
 
 -- ---------- blog posts ----------
 create table if not exists public.posts (
@@ -112,7 +118,7 @@ grant select, insert, update, delete on public.community_votes to authenticated;
 grant all on public.community_votes to service_role;
 
 -- Keep community_posts.up_count in step with likes.
-create or replace function public.community_vote_counts()
+create or replace function public.portfolio_vote_counts()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
   if tg_op in ('DELETE', 'UPDATE') and old.value = 1 then
@@ -125,7 +131,7 @@ begin
 end; $$;
 drop trigger if exists community_votes_count on public.community_votes;
 create trigger community_votes_count after insert or update or delete on public.community_votes
-  for each row execute function public.community_vote_counts();
+  for each row execute function public.portfolio_vote_counts();
 
 -- ---------- games ----------
 do $$ begin
