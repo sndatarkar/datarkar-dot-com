@@ -52,7 +52,8 @@ export type StickerIconName =
   | "moon"
   | "copy"
   | "verified"
-  | "arrow-up";
+  | "arrow-up"
+  | "gamepad";
 
 export function StickerIcon({
   name,
@@ -208,6 +209,14 @@ const GLYPHS: Record<StickerIconName, React.ReactNode> = {
       <path d="m8 13.5-1.5 8 5.5-2.6 5.5 2.6-1.5-8" fill={ORANGE} {...S} />
       <circle cx="12" cy="9" r="6.2" fill={YELLOW} {...S} />
       <path d="m12 6.2.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3.9-1.9Z" fill={ORANGE} />
+    </>
+  ),
+  gamepad: (
+    <>
+      <path d="M6.5 7.5h11a4 4 0 0 1 3.9 4.8l-.9 4.4a2.6 2.6 0 0 1-4.5 1.2L14 15.5h-4l-2 2.4a2.6 2.6 0 0 1-4.5-1.2l-.9-4.4a4 4 0 0 1 3.9-4.8Z" fill={BLUE} {...S} />
+      <path d="M8 10.3v3.4M6.3 12h3.4" stroke={INK} strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="15.3" cy="11" r="1.15" fill={YELLOW} {...S} />
+      <circle cx="17.6" cy="13.2" r="1.15" fill={PINK} {...S} />
     </>
   ),
   target: (

@@ -34,6 +34,7 @@ const LEFT_NAV_ITEMS = [
   { id: "case-studies", label: "Case Studies", href: "/#case-studies", icon: "spark" },
   { id: "github", label: "GitHub", href: site.githubUrl, icon: "github", external: true },
   { id: "testimonials", label: "Testimonials", href: "/testimonials", icon: "quote" },
+  { id: "games", label: "Games", href: "/games", icon: "games" },
   { id: "bookshelf", label: "Bookshelf", href: "/#bookshelf", icon: "book" },
   { id: "logos", label: "My Logos", href: "/logos", icon: "grid" },
   { id: "about", label: "About", href: "/about", icon: "user" },
@@ -45,6 +46,7 @@ const NAV_STICKERS = {
   spark: "layers",
   github: "github",
   quote: "quote",
+  games: "gamepad",
   book: "book",
   grid: "grid",
   user: "heart",
@@ -287,6 +289,7 @@ export function XHomeShell({
     if (id === "home") return pathname === "/";
     if (id === "work") return pathname === "/work" || pathname.startsWith("/work/");
     if (id === "testimonials") return pathname === "/testimonials";
+    if (id === "games") return pathname === "/games" || pathname.startsWith("/games/");
     if (id === "logos") return pathname === "/logos";
     if (id === "about") return pathname === "/about";
     return false;

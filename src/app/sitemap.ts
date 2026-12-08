@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { caseStudies, site } from "@/lib/content";
+import { GAMES } from "@/lib/games/registry";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? site.url;
@@ -46,5 +47,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...pages, ...studies];
+  const games: MetadataRoute.Sitemap = ["/games", ...GAMES.map((g) => `/games/${g.slug}`)].map((path) => ({
+    url: `${baseUrl}${path}`,
+    lastModified,
+    changeFrequency: "daily",
+    priority: 0.6,
+  }));
+
+  return [...pages, ...studies, ...games];
 }

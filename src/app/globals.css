@@ -575,6 +575,95 @@ body {
 }
 }
 
+/* Games: outlined paper tiles; status fills are the only colour */
+@layer components {
+  .game-tile {
+    display: flex;
+    aspect-ratio: 1;
+    align-items: center;
+    justify-content: center;
+    border: var(--outline-w) solid var(--hairline);
+    border-radius: var(--radius-btn);
+    background-color: var(--paper);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--foreground);
+  }
+  .game-tile--filled {
+    border-color: var(--ink);
+  }
+  .game-key {
+    height: 3rem;
+    min-width: 0;
+    border: var(--outline-w) solid var(--ink);
+    border-radius: var(--radius-btn);
+    background-color: var(--paper);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--foreground);
+    transition: transform 120ms ease-out;
+  }
+  .game-key:active {
+    transform: translateY(1px);
+  }
+  .game-tile--correct,
+  .game-tile--present,
+  .game-tile--absent {
+    border-color: var(--ink);
+  }
+  .game-tile--correct {
+    background-color: #4ab765;
+    color: #0f1111;
+  }
+  .game-tile--present {
+    background-color: #ffcc1c;
+    color: #0f1111;
+  }
+  .game-tile--absent {
+    background-color: #6b6b6b;
+    color: #ffffff;
+  }
+  .dark .game-tile--absent,
+  .torch .game-tile--absent {
+    background-color: #3a3d45;
+    color: #f2f2f2;
+  }
+}
+
+@keyframes tile-flip {
+  0% {
+    transform: rotateX(0);
+  }
+  50% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0);
+  }
+}
+.animate-tile-flip {
+  animation: tile-flip 0.45s ease-out both;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+.animate-shake {
+  animation: shake 0.4s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tile-flip,
+  .animate-shake {
+    animation: none;
+  }
+}
+
 /* Hide scrollbars cleanly for snap showcase carousel */
 .no-scrollbar {
   scrollbar-width: none;

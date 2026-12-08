@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTheme } from "@/components/theme-provider";
 import { caseStudies, companies, site } from "@/lib/content";
 import { StickerIcon } from "@/components/sticker-icons";
+import { GAMES } from "@/lib/games/registry";
 
 type CommandItem = {
   id: string;
@@ -38,6 +39,14 @@ function CommandPaletteDialog() {
       { id: "nav-logos", group: "Navigate", label: "My Logos — Element 95", hint: "/logos", action: () => go("/logos") },
       { id: "nav-work", group: "Navigate", label: "All case studies", hint: "/work", action: () => go("/work") },
       { id: "nav-testimonials", group: "Navigate", label: "All testimonials", hint: "/testimonials", action: () => go("/testimonials") },
+      { id: "nav-games", group: "Navigate", label: "Daily games", hint: "/games", action: () => go("/games") },
+      ...GAMES.map((g) => ({
+        id: `game-${g.slug}`,
+        group: "Navigate" as const,
+        label: `Play ${g.name}`,
+        hint: g.tag,
+        action: () => go(`/games/${g.slug}`),
+      })),
       { id: "nav-bookshelf", group: "Navigate", label: "Bookshelf", hint: "/#bookshelf", action: () => go("/#bookshelf") },
       { id: "nav-about", group: "Navigate", label: "About & Experience", hint: "/about", action: () => go("/about") },
       ...caseStudies.map((study) => ({
