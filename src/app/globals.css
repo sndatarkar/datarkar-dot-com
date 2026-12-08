@@ -885,3 +885,10 @@ button,
     transition: none;
   }
 }
+
+/* Theme switch: the new theme grows as a circle from the toggle (theme-provider.tsx animates the clip-path). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

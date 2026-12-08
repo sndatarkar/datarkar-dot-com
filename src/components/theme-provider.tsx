@@ -8,13 +8,16 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { flushSync } from "react-dom";
 
 export type Theme = "light" | "dark" | "torch";
+type RevealOrigin = { clientX: number; clientY: number };
 
 type ThemeContextValue = {
   theme: Theme;
-  toggleTheme: () => void;
-  setTheme: (next: Theme) => void;
+  /** Pass the click event to reveal the new theme in a circle from that point. */
+  toggleTheme: (at?: RevealOrigin) => void;
+  setTheme: (next: Theme, at?: RevealOrigin) => void;
   openCommandPalette: () => void;
   commandOpen: boolean;
   setCommandOpen: (open: boolean) => void;
@@ -106,30 +109,52 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     applyThemeClasses(theme);
   }, [theme]);
 
-  const setTheme = useCallback((next: Theme) => {
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, next);
-    } catch {
-      // ignore storage errors
-    }
-    applyThemeClasses(next);
-    window.dispatchEvent(new Event(THEME_EVENT));
+  const setTheme = useCallback((next: Theme, at?: RevealOrigin) => {
+    const swap = () => {
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch {
+        // ignore storage errors
+      }
+      applyThemeClasses(next);
+      // Render synchronously so the view-transition snapshot already shows the new theme.
+      flushSync(() => window.dispatchEvent(new Event(THEME_EVENT)));
+    };
     playClickSound();
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!at || reduce || !document.startViewTransition) {
+      swap();
+      return;
+    }
+    // Circle reveal growing from the clicked button until it covers the far corner.
+    const { clientX: x, clientY: y } = at;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const vt = document.startViewTransition(swap);
+    // If the page can't paint (throttled/hidden), skip the effect rather than leave the theme stuck.
+    const guard = setTimeout(() => vt.skipTransition(), 300);
+    vt.updateCallbackDone.finally(() => clearTimeout(guard)).catch(() => {});
+    vt.ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 520, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" },
+      );
+    }, () => {});
   }, []);
 
   // Cycle: light -> dark -> torch (Diya Lamp extra-dark) -> light
   // Touch devices skip torch because cursor + hover is required.
-  const toggleTheme = useCallback(() => {
+  const toggleTheme = useCallback((at?: RevealOrigin) => {
     const coarse =
       typeof window !== "undefined" &&
       window.matchMedia("(hover: none)").matches;
     if (coarse) {
-      setTheme(theme === "dark" ? "light" : "dark");
+      setTheme(theme === "dark" ? "light" : "dark", at);
       return;
     }
     const idx = ORDER.indexOf(theme);
     const next = ORDER[(idx + 1) % ORDER.length];
-    setTheme(next);
+    setTheme(next, at);
   }, [theme, setTheme]);
 
   const openCommandPalette = useCallback(() => {
