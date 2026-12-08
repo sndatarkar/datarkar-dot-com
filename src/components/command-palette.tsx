@@ -47,7 +47,8 @@ function CommandPaletteDialog() {
         hint: g.tag,
         action: () => go(`/games/${g.slug}`),
       })),
-      { id: "nav-bookshelf", group: "Navigate", label: "Bookshelf", hint: "/#bookshelf", action: () => go("/#bookshelf") },
+      { id: "nav-blog", group: "Navigate", label: "Blog", hint: "/blog", action: () => go("/blog") },
+      { id: "nav-bookshelf", group: "Navigate", label: "Bookshelf", hint: "/bookshelf", action: () => go("/bookshelf") },
       { id: "nav-about", group: "Navigate", label: "About & Experience", hint: "/about", action: () => go("/about") },
       ...caseStudies.map((study) => ({
         id: `cs-${study.slug}`,

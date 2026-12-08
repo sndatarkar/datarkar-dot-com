@@ -3,7 +3,9 @@ import Link from "next/link";
 
 import { PageHeroBanner } from "@/components/page-hero-banner";
 import { ShubhamSignature } from "@/components/stickers";
+import { StickerIcon } from "@/components/sticker-icons";
 import {
+  aboutIntro,
   capabilities,
   companies,
   experience,
@@ -43,12 +45,54 @@ export default function AboutPage() {
         copyValue={site.email}
         copyLabel="Copy email"
         tabs={[
-          { label: "Ventures", href: "#ventures", active: true },
+          { label: "Intro", href: "#intro", active: true },
+          { label: "Ventures", href: "#ventures" },
           { label: "Principles", href: "#principles" },
           { label: "Experience", href: "#experience" },
           { label: "Capabilities", href: "#capabilities" },
         ]}
       />
+
+      {/* Intro */}
+      <section id="intro" className="section-band scroll-mt-16">
+        <div className="section-header-bar flex items-center justify-between">
+          <h2 className="section-heading">Hi, I&apos;m Shubham</h2>
+          <span className="font-mono text-[11px] text-[var(--muted-foreground)]">
+            {site.location}
+          </span>
+        </div>
+
+        <div className="space-y-3.5 px-5 py-5 text-[13.5px] leading-[1.7] text-[var(--foreground)]/90">
+          {aboutIntro.paragraphs.map((text) => (
+            <p key={text.slice(0, 24)}>{text}</p>
+          ))}
+        </div>
+
+        <dl className="grid grid-cols-1 border-t border-[var(--border)] sm:grid-cols-2">
+          {aboutIntro.facts.map((fact, idx) => (
+            <div
+              key={fact.label}
+              className={`border-b border-[var(--border)] px-5 py-3 ${idx % 2 === 1 ? "sm:border-l" : ""}`}
+            >
+              <dt className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+                {fact.label}
+              </dt>
+              <dd className="mt-0.5 text-[13px] font-semibold text-[var(--foreground)]">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-2 px-5 py-4 text-[13px] text-[var(--muted-foreground)]">
+          <span>{aboutIntro.hangoutsLead}</span>
+          {aboutIntro.hangouts.map((place) => (
+            <span key={place.name} className="pn-chip">
+              <StickerIcon name={place.icon} className="size-4" />
+              {place.name}
+            </span>
+          ))}
+          <span>{aboutIntro.hangoutsTail}</span>
+        </p>
+      </section>
 
       {/* Ventures */}
       <section id="ventures" className="section-band scroll-mt-16">

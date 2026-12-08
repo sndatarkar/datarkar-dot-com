@@ -1,0 +1,78 @@
+import type { StickerIconName } from "@/components/sticker-icons";
+import raw from "./posts.json";
+
+/*
+ * Blog posts, ported from the old Supabase `posts` seed files into static JSON
+ * (src/lib/posts.json). Only the block types those posts actually use are typed.
+ */
+
+export type Inline = string | { t: "a"; text: string; href: string } | { t: string; text?: string };
+export type RichText = string | Inline[];
+export type ListItem = RichText | { text: RichText; items: RichText[] };
+
+export type Block =
+  | { type: "lead" | "p"; text: RichText }
+  | { type: "h2" | "h3"; text: string }
+  | { type: "ul" | "ol"; items: ListItem[] }
+  | { type: "quote"; text: RichText; cite?: string }
+  | { type: "callout"; variant?: string; title?: string; text: RichText };
+
+export type Post = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  tags: string[];
+  words: number;
+  featured: boolean;
+  date: string;
+  body: Block[];
+};
+
+export const BLOG_CATEGORIES = [
+  { slug: "build-in-public", label: "Build in Public", description: "Rebuilding Book A Sloth in real time — field notes from shipping a SaaS." },
+  { slug: "seo", label: "SEO", description: "Audits, architecture, and compounding organic growth." },
+  { slug: "performance", label: "Performance", description: "Paid acquisition, ad copy, ROAS, and creative testing." },
+  { slug: "content", label: "Content", description: "Editorial systems, copywriting, and distribution." },
+  { slug: "ai", label: "AI", description: "Workflows, prompting, and automation that ships." },
+  { slug: "saas", label: "SaaS", description: "Building, pricing, and growing internet products." },
+  { slug: "founder", label: "Founder", description: "Operating ventures, mental models, and lessons from the field." },
+] as const;
+
+/** Newest first. */
+export const posts: Post[] = [...(raw as Post[])].sort((a, b) => b.date.localeCompare(a.date));
+
+export const categoryOf = (slug: string) => BLOG_CATEGORIES.find((c) => c.slug === slug);
+export const postsIn = (category: string) => posts.filter((p) => p.category === category);
+export const getPost = (category: string, slug: string) =>
+  posts.find((p) => p.category === category && p.slug === slug);
+export const postHref = (p: Pick<Post, "category" | "slug">) => `/blog/${p.category}/${p.slug}`;
+
+export const readMins = (words: number) => Math.max(1, Math.round(words / 220));
+export const formatPostDate = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+
+/** Hero tabs shared by /blog and /blog/[category]. */
+export const blogTabs = (active?: string) => [
+  { label: "All", href: "/blog", active: !active },
+  ...BLOG_CATEGORIES.map((c) => ({ label: c.label, href: `/blog/${c.slug}`, active: c.slug === active })),
+];
+
+/** Newsletter the blog publishes as (name/promise/claim carried over from the old site). */
+export const newsletter = {
+  name: "The Builders List",
+  promise: "Clear thinking for people building real things.",
+  claim: "3,000+ builders subscribed",
+  cadence: "One email per fortnight",
+} as const;
+
+/** Cover colour + sticker per category, from the brand palette. */
+export const CATEGORY_STYLE: Record<string, { color: string; icon: StickerIconName }> = {
+  "build-in-public": { color: "#FE5100", icon: "layers" },
+  seo: { color: "#269CEF", icon: "search" },
+  performance: { color: "#4AB765", icon: "chart" },
+  content: { color: "#FFCC1C", icon: "pen" },
+  ai: { color: "#FF4D93", icon: "spark" },
+  saas: { color: "#269CEF", icon: "layers" },
+  founder: { color: "#FE5100", icon: "target" },
+};

@@ -191,66 +191,27 @@ export function InlineEditorialSticker({
   );
 }
 
-/** Swappable corner mascots tuned to brand palette */
+/** Corner mascots: the four Sd characters peeking over the hairline (drawn PNGs in /public/mascots) */
+const MASCOTS = {
+  axolotl: { src: "/mascots/sd-mascot-axolotl.png", alt: "Blue axolotl mascot", w: 219 },
+  panda: { src: "/mascots/sd-mascot-panda.png", alt: "Sleeping red panda mascot", w: 285 },
+  sprout: { src: "/mascots/sd-mascot-sprout.png", alt: "Green sprout mascot", w: 174 },
+  star: { src: "/mascots/sd-mascot-star.png", alt: "Purple star mascot with glasses and a laptop", w: 190 },
+} as const;
+
+export type CornerMascotVariant = keyof typeof MASCOTS;
+
 export function CornerMascot({
   variant,
-  className = "size-11",
+  className = "h-11 w-auto",
 }: {
-  variant: "claude" | "cube" | "cloud" | "star";
+  variant: CornerMascotVariant;
   className?: string;
 }) {
-  if (variant === "claude") {
-    return (
-      <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden>
-        <ellipse cx="24" cy="14" rx="15" ry="3.5" fill="#1A1D24" stroke="#0F1111" strokeWidth="0.73" />
-        <path d="M14 14c0-5 4-8 10-8s10 3 10 8H14Z" fill="#2b303c" stroke="#0F1111" strokeWidth="0.73" />
-        <rect x="11" y="15" width="26" height="22" rx="5" fill="#FE5100" stroke="#0F1111" strokeWidth="0.78" />
-        <rect x="7" y="21" width="4" height="8" rx="1.5" fill="#FE5100" stroke="#0F1111" strokeWidth="0.69" />
-        <rect x="37" y="21" width="4" height="8" rx="1.5" fill="#FE5100" stroke="#0F1111" strokeWidth="0.69" />
-        <rect x="17" y="22" width="3" height="5" rx="1" fill="#0F1111" />
-        <rect x="28" y="22" width="3" height="5" rx="1" fill="#0F1111" />
-        <path d="M21 30c1.5 1.5 4.5 1.5 6 0" stroke="#0F1111" strokeWidth="0.78" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (variant === "cube") {
-    return (
-      <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden>
-        <path d="M24 6 40 15v18L24 42 8 33V15L24 6Z" fill="#269CEF" stroke="#0F1111" strokeWidth="0.78" strokeLinejoin="round" />
-        <path d="M24 6v18l16-9M24 24 8 15" stroke="#0F1111" strokeWidth="0.64" strokeOpacity="0.35" />
-        <circle cx="19" cy="24" r="2.2" fill="#0F1111" />
-        <circle cx="29" cy="24" r="2.2" fill="#0F1111" />
-        <path d="M21 30c1.8 1.3 4.2 1.3 6 0" stroke="#0F1111" strokeWidth="0.78" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (variant === "cloud") {
-    return (
-      <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden>
-        <path
-          d="M14 35h21a8 8 0 0 0 1.2-15.9A10.5 10.5 0 0 0 16.5 16a7.5 7.5 0 0 0-2.5 19Z"
-          fill="#FF4D93"
-          stroke="#0F1111" strokeWidth="0.78"
-          strokeLinejoin="round"
-        />
-        <circle cx="20" cy="25" r="2" fill="#0F1111" />
-        <circle cx="29" cy="25" r="2" fill="#0F1111" />
-        <path d="M22.5 29c1 1.2 3 1.2 4 0" stroke="#0F1111" strokeWidth="0.73" strokeLinecap="round" />
-      </svg>
-    );
-  }
+  const m = MASCOTS[variant];
   return (
-    <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden>
-      <path
-        d="M24 5l5.4 11.4 12.6 1.7-9.2 8.8 2.3 12.5L24 33.4 12.9 39.4l2.3-12.5L6 18.1l12.6-1.7L24 5Z"
-        fill="#FFCC1C"
-        stroke="#0F1111" strokeWidth="0.78"
-        strokeLinejoin="round"
-      />
-      <circle cx="20" cy="23" r="1.8" fill="#0F1111" />
-      <circle cx="28" cy="23" r="1.8" fill="#0F1111" />
-      <path d="M21.5 27.5c1.5 1.4 3.5 1.4 5 0" stroke="#0F1111" strokeWidth="0.73" strokeLinecap="round" />
-    </svg>
+    /* eslint-disable-next-line @next/next/no-img-element */
+    <img src={m.src} alt={m.alt} width={m.w} height={176} draggable={false} className={`select-none ${className}`} />
   );
 }
 

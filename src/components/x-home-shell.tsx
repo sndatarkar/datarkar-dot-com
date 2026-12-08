@@ -10,6 +10,7 @@ import {
   companies,
   profile,
   recentUpdates,
+  socials,
   site,
 } from "@/lib/content";
 import { DiyaSticker, SdMark, StickerIcon } from "@/components/sticker-icons";
@@ -476,6 +477,28 @@ export function XHomeShell({
                 );
               })}
             </ul>
+          </div>
+
+          {/* Socials live here, not in the left nav (left nav = site pages only) */}
+          <div className="pn-card mx-0 p-4">
+            <h2 className="font-display text-[20px] leading-tight text-[var(--foreground)]">
+              Find me
+            </h2>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {socials.map((s) => (
+                <a
+                  key={s.id}
+                  href={s.href}
+                  target={s.href.startsWith("http") ? "_blank" : undefined}
+                  rel="noopener noreferrer"
+                  title={`${s.label} · ${s.handle}`}
+                  aria-label={s.label}
+                  className="nav-tile size-9 rounded-[var(--radius-btn)]"
+                >
+                  <StickerIcon name={s.id === "email" ? "mail" : s.id} className="size-5" />
+                </a>
+              ))}
+            </div>
           </div>
 
           {/* Quiet Signature & Footer Links */}

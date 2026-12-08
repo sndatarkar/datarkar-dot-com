@@ -19,7 +19,7 @@ export const site = {
   email: "hello@shubhamdatarkar.com",
   location: "Nagpur, India",
   url: "https://shubhamdatarkar.com",
-  bookingUrl: "https://bookasloth.com/sndatarkar",
+  bookingUrl: "https://meeticulous.com/sndatarkar",
   githubUrl: "https://github.com/thekalamwala",
   githubHandle: "@thekalamwala",
   availability: "Available for select projects",
@@ -820,6 +820,31 @@ export const principles = [
   },
 ] as const;
 
+/** About page intro. Plain first-person copy; edit freely. */
+export const aboutIntro = {
+  paragraphs: [
+    "I'm Shubham N Datarkar — a founder, marketer and copywriter from Nagpur, India. A lot of people know me as The Kalamwala, the pen name behind the writing brand I started in 2020 and sold in 2025.",
+    "I started out in 2018 as a content marketer at Nexon Mediatech, then spent the next few years writing for brands at 8Spades Advertising, The Fleek Media and Zest Creative — ad copy, launch campaigns, and an IPL TVC for Disney+ Hotstar along the way.",
+    "The founder side came next. I co-founded Grey Hawks Media for performance marketing in 2025, then spent 2026 building Timewheel Internet as Founder & CEO and leading marketing as CMO at Book A Sloth. In December 2026 I moved on from both to start three things of my own: Rajmudra Media, a product studio and agency; Meeticulous, booking software for creators, pros & bros; and Timewheel Studios, a design-and-build studio.",
+    "My work sits where writing, growth and software meet: positioning and copy, SEO that compounds, paid funnels that pay back, and the Next.js products that hold it all together. So far that's 20+ websites, 30+ campaigns and 200+ stories.",
+  ],
+  facts: [
+    { label: "Based in", value: "Nagpur, Maharashtra, India" },
+    { label: "Building", value: "Rajmudra Media · Meeticulous · Timewheel Studios" },
+    { label: "Also running", value: "Grey Hawks Media (co-founder) · The Bogus Company" },
+    { label: "Previously", value: "CMO, Book A Sloth · Founder & CEO, Timewheel Internet" },
+    { label: "Writes as", value: "The Kalamwala" },
+    { label: "Craft", value: "Copywriting · SEO · Performance marketing · Product" },
+  ],
+  hangoutsLead: "You may find me at",
+  hangouts: [
+    { name: "Starbucks", icon: "coffee" },
+    { name: "Burger King", icon: "burger" },
+    { name: "the nearest chai tapri", icon: "coffee" },
+  ],
+  hangoutsTail: "— laptop open, probably rewriting a headline.",
+} as const;
+
 export const experience = [
   {
     period: "Dec 2026 — Present",
@@ -1254,11 +1279,31 @@ export const testimonials: TestimonialItem[] = [
   },
 ];
 
+/** Footer sentence: each list is a tap-to-cycle chip. First item shows first. */
+export const footerIntro = {
+  names: [
+    { label: "Shubham N Datarkar", image: "/profile.jpg" },
+    { label: "The Kalamwala", icon: "pen" },
+  ],
+  professions: [
+    { label: "marketer", icon: "chart" },
+    { label: "copywriter", icon: "pen" },
+    { label: "product builder", icon: "layers" },
+  ],
+  cities: ["Nagpur", "Pune", "Mumbai", "Chennai"],
+  // photo: shown on hover of "like this". Placeholder until real shots land in /public.
+  places: [
+    { label: "Starbucks", icon: "coffee", photo: "/profile.jpg" },
+    { label: "Burger King", icon: "burger", photo: "/profile.jpg" },
+    { label: "a chai tapri", icon: "coffee", photo: "/profile.jpg" },
+    { label: "Eureka Coworking", icon: "bulb", photo: "/profile.jpg" },
+    { label: "my desk at home", icon: "home", photo: "/profile.jpg" },
+  ],
+} as const;
+
 export const footerQuote = {
   text: "The soul becomes dyed with the color of its thoughts.",
   author: "Marcus Aurelius",
-  activityTitle: "Rajmudra Media",
-  activitySub: "Building Meeticulous · Writing sharp copy...",
 } as const;
 
 export const portfolioCounts = [

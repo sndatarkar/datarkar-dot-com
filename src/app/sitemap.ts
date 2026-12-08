@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { caseStudies, site } from "@/lib/content";
+import { BLOG_CATEGORIES, postHref, posts } from "@/lib/blog";
 import { GAMES } from "@/lib/games/registry";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -19,6 +20,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly",
       priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/bookshelf`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.6,
     },
     {
       url: `${baseUrl}/testimonials`,
@@ -54,5 +61,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...pages, ...studies, ...games];
+  const blog: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/blog`, lastModified, changeFrequency: "weekly", priority: 0.8 },
+    ...BLOG_CATEGORIES.map((c) => ({ url: `${baseUrl}/blog/${c.slug}`, lastModified, changeFrequency: "weekly" as const, priority: 0.5 })),
+    ...posts.map((p) => ({ url: `${baseUrl}${postHref(p)}`, lastModified: new Date(p.date), changeFrequency: "yearly" as const, priority: 0.6 })),
+  ];
+
+  return [...pages, ...studies, ...blog, ...games];
 }

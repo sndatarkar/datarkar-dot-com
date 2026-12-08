@@ -266,7 +266,7 @@ export default async function CaseStudyPage({
                 Book a 20-minute strategy call
               </p>
               <p className="font-mono text-[11px] text-[var(--muted-foreground)]">
-                bookasloth.com/sndatarkar
+                meeticulous.com/sndatarkar
               </p>
             </div>
             <span className="font-mono text-sm text-[var(--muted-foreground)] transition-transform inline-block group-hover:scale-[1.075] group-hover:text-[var(--foreground)]">

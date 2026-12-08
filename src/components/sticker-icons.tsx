@@ -60,7 +60,9 @@ export type StickerIconName =
   | "hawk"
   | "meeticulous"
   | "rajmudra"
-  | "wheel";
+  | "wheel"
+  | "burger"
+  | "bulb";
 
 export function StickerIcon({
   name,
@@ -241,10 +243,10 @@ const GLYPHS: Record<StickerIconName, React.ReactNode> = {
   rajmudra: (
     <>
       <path d="M8.6 18.5 7 22.5l2.4-.9 1.2 2 .9-4.4M15.4 18.5l1.6 4-2.4-.9-1.2 2-.9-4.4" fill={PINK} {...S} />
-      <path d="M12.00 2.40L13.31 3.70L14.97 2.87L15.81 4.52L17.64 4.23L17.94 6.06L19.77 6.36L19.48 8.19L21.13 9.03L20.30 10.69L21.60 12.00L20.30 13.31L21.13 14.97L19.48 15.81L19.77 17.64L17.94 17.94L17.64 19.77L15.81 19.48L14.97 21.13L13.31 20.30L12.00 21.60L10.69 20.30L9.03 21.13L8.19 19.48L6.36 19.77L6.06 17.94L4.23 17.64L4.52 15.81L2.87 14.97L3.70 13.31L2.40 12.00L3.70 10.69L2.87 9.03L4.52 8.19L4.23 6.36L6.06 6.06L6.36 4.23L8.19 4.52L9.03 2.87L10.69 3.70Z" fill={ORANGE} {...S} />
-      <circle cx="12" cy="12" r="5.9" fill={YELLOW} {...S} />
-      <path d="M8.9 14.4 8.5 10l2 1.6L12 9l1.5 2.6 2-1.6-.4 4.4Z" fill={PAPER} {...S} />
-      <circle cx="12" cy="8.4" r=".55" fill={INK} />
+      <path d="M20.87 15.27L15.67 20.47L8.33 20.47L3.13 15.27L3.13 7.93L8.33 2.73L15.67 2.73L20.87 7.93Z" fill={ORANGE} {...S} />
+      <path d="M17.73 13.97L14.37 17.33L9.63 17.33L6.27 13.97L6.27 9.23L9.63 5.87L14.37 5.87L17.73 9.23Z" fill={YELLOW} {...S} />
+      <path d="M8.9 14 8.5 9.6l2 1.6L12 8.6l1.5 2.6 2-1.6-.4 4.4Z" fill={PAPER} {...S} />
+      <circle cx="12" cy="8" r=".55" fill={INK} />
     </>
   ),
   wheel: (
@@ -254,6 +256,26 @@ const GLYPHS: Record<StickerIconName, React.ReactNode> = {
       <path d="M14.10 12.00L18.10 12.00M13.48 13.48L16.31 16.31M12.00 14.10L12.00 18.10M10.52 13.48L7.69 16.31M9.90 12.00L5.90 12.00M10.52 10.52L7.69 7.69M12.00 9.90L12.00 5.90M13.48 10.52L16.31 7.69" stroke={INK} strokeWidth="0.8" strokeLinecap="round" />
       <circle cx="12" cy="12" r="2.1" fill={YELLOW} {...S} />
       <circle cx="12" cy="12" r=".6" fill={INK} />
+    </>
+  ),
+  burger: (
+    <>
+      <path d="M4 10.5C4 6.9 7.6 4.5 12 4.5s8 2.4 8 6H4Z" fill={YELLOW} {...S} />
+      <path d="M8.5 7.4h.01M12 6.6h.01M15.5 7.4h.01" stroke={INK} strokeWidth="1.1" strokeLinecap="round" />
+      <path d="M3.6 12.4c1.1-.9 2.2.9 3.3 0s2.2.9 3.3 0 2.2.9 3.3 0 2.2.9 3.3 0 2.2.9 3.6 0" stroke={GREEN} strokeWidth="1.8" strokeLinecap="round" />
+      <rect x="4" y="13.6" width="16" height="2.8" rx="1.4" fill={ORANGE} {...S} />
+      <path d="M4 17.6h16c0 1.6-1.3 2.4-3 2.4H7c-1.7 0-3-.8-3-2.4Z" fill={YELLOW} {...S} />
+    </>
+  ),
+  bulb: (
+    <>
+      <path d="M12 1.8v1.7M4.9 4.7l1.2 1.2M19.1 4.7l-1.2 1.2M2.9 10.6h1.7M19.4 10.6h1.7" stroke={ORANGE} strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M12 4.6a5.8 5.8 0 0 0-3.5 10.4c.6.5.9 1.2.9 1.9v.5h5.2v-.5c0-.7.3-1.4.9-1.9A5.8 5.8 0 0 0 12 4.6Z" fill={YELLOW} {...S} />
+      <path d="M9.2 9.1a3.1 3.1 0 0 1 2-1.8" stroke={PAPER} strokeWidth="1.1" strokeLinecap="round" />
+      <path d="M10.7 17.4v-2.7l1.3-1.6 1.3 1.6v2.7" stroke={ORANGE} strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="9.2" y="17.4" width="5.6" height="3" rx="1" fill={PAPER} {...S} />
+      <path d="M9.4 18.9h5.2" stroke={INK} strokeWidth="0.6" />
+      <path d="M10.9 20.4h2.2a1.1 1.1 0 0 1-2.2 0Z" fill={INK} />
     </>
   ),
   sloth: (
@@ -271,13 +293,15 @@ const GLYPHS: Record<StickerIconName, React.ReactNode> = {
   ),
   bogus: (
     <>
-      <path d="M12 10.5c-2 0-3 3-2.7 5 .2 1.4 1.3 2.1 2.7 2.1s2.5-.7 2.7-2.1c.3-2-.7-5-2.7-5Z" fill={PINK} {...S} />
-      <path d="M5.5 18c2 .2 3.8-1.5 6.5-1.5s4.5 1.7 6.5 1.5c-1 2.2-3.6 3-6.5 2-2.9 1-5.5.2-6.5-2Z" fill={LINE} {...S} />
-      <circle cx="8" cy="9.6" r="3.3" fill={BLUE} {...S} />
-      <circle cx="16" cy="9.6" r="3.3" fill={BLUE} {...S} />
-      <path d="M11.3 9.4c.5-.4 1-.4 1.4 0" stroke={INK} strokeWidth="0.69" strokeLinecap="round" />
-      <path d="M4.8 4.6c1.6-1 3.6-1 5 .2M19.2 4.6c-1.6-1-3.6-1-5 .2" stroke={LINE} strokeWidth="0.78" strokeLinecap="round" />
-      <path d="M6.6 8.4c.4-.6 1-.9 1.6-.9" stroke={PAPER} strokeWidth="1" strokeLinecap="round" />
+      {[30, 90, 150, 210, 270, 330, 0, 60, 120, 180, 240, 300].map((deg) => (
+        <path key={deg} d="M12 12C9.4 10.3 8.9 6 9.9 3.6C10.5 2.6 11.5 2.8 12 4C12.5 2.8 13.5 2.6 14.1 3.6C15.1 6 14.6 10.3 12 12Z" transform={`rotate(${deg} 12 12)`} fill={GREEN} {...S} />
+      ))}
+      <circle cx="12" cy="12" r="2.6" fill={YELLOW} {...S} />
+      <circle cx="12.00" cy="10.70" r=".38" fill={ORANGE} />
+      <circle cx="13.24" cy="11.60" r=".38" fill={ORANGE} />
+      <circle cx="12.76" cy="13.05" r=".38" fill={ORANGE} />
+      <circle cx="11.24" cy="13.05" r=".38" fill={ORANGE} />
+      <circle cx="10.76" cy="11.60" r=".38" fill={ORANGE} />
     </>
   ),
   hawk: (

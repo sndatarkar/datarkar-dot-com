@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+
+import { PageHeroBanner } from "@/components/page-hero-banner";
+import { PostList } from "@/components/post-list";
+import { StickerIcon } from "@/components/sticker-icons";
+import { blogTabs, posts } from "@/lib/blog";
+import { site } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: "Blog — Essays & Build in Public",
+  description:
+    "Essays on SEO, performance marketing, content, AI and SaaS — plus the Build in Public series on rebuilding Book A Sloth.",
+  alternates: { canonical: "/blog" },
+};
+
+export default function BlogPage() {
+  return (
+    <>
+      <PageHeroBanner
+        backHref="/"
+        backLabel="Blog"
+        title="Thinking, in public."
+        subtitle="Essays, playbooks and field notes"
+        description="Systems, receipts and the occasional contrarian take on SEO, ads, content, AI and building software."
+        statusLabel={`${posts.length} posts`}
+        statusColor="#FE5100"
+        emblemBg="#FFFFFF"
+        emblemText="Bl"
+        emblemIcon={<StickerIcon name="essay" className="size-10" />}
+        metaLine="SEO · Performance · Content · AI · SaaS"
+        primaryCta={{ label: "Book a call", href: site.bookingUrl, external: true }}
+        tabs={blogTabs()}
+      />
+      <PostList posts={posts} title="All posts" />
+    </>
+  );
+}

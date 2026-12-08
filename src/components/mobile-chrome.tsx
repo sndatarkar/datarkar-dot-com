@@ -13,16 +13,16 @@ import { COOL_TINT, WARM_TINT, warmNow } from "@/lib/torch/warm-now";
 /*
  * Phone-only app chrome (< md), modelled on the X mobile app layout:
  * top bar (avatar → drawer, logo, theme), slide-in drawer with every menu
- * item, bottom tab bar, and a floating primary action above it.
+ * item (Search included), and a bottom tab bar with Book a call in the middle.
  * The desktop rails take over from md up.
  */
 
 const emptySubscribe = () => () => {};
 
-const TABS: { id: string; label: string; href?: string; icon: StickerIconName }[] = [
+const TABS: { id: string; label: string; href: string; external?: boolean; icon: StickerIconName }[] = [
   { id: "home", label: "Home", href: "/", icon: "home" },
   { id: "work", label: "Work", href: "/work", icon: "folder" },
-  { id: "search", label: "Search", icon: "search" },
+  { id: "book", label: "Book a call", href: site.bookingUrl, external: true, icon: "calendar" },
   { id: "games", label: "Games", href: "/games", icon: "gamepad" },
   { id: "about", label: "About", href: "/about", icon: "heart" },
 ];
@@ -168,6 +168,17 @@ export function MobileChrome() {
                 </Link>
               );
             })}
+            <button
+              type="button"
+              onClick={() => {
+                closeDrawer();
+                openCommandPalette();
+              }}
+              className="pn-nav-item flex h-12 items-center gap-4 rounded-full px-3 text-left text-[18px] font-medium"
+            >
+              <StickerIcon name="search" className="size-[22px]" />
+              Search
+            </button>
           </nav>
 
           <div className="mt-auto flex flex-col gap-3 border-t border-[var(--border)] pt-4">
@@ -182,20 +193,6 @@ export function MobileChrome() {
         </div>
       </dialog>
 
-      {/* Floating primary action, above the tab bar */}
-      <a
-        href={site.bookingUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Book a call"
-        className="pn-fab pn-stack fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] right-4 z-40 size-14 md:hidden"
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-6" aria-hidden>
-          <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
-          <path d="M3.5 9.5h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5" />
-        </svg>
-      </a>
-
       {/* Bottom tab bar */}
       <nav
         aria-label="Tabs"
@@ -203,7 +200,7 @@ export function MobileChrome() {
       >
         <ul className="grid h-14 grid-cols-5">
           {TABS.map((tab) => {
-            const active = tab.href ? isNavActiveFor(pathname, tab.id) : false;
+            const active = !tab.external && isNavActiveFor(pathname, tab.id);
             const icon = (
               <span className={`pn-nav-item inline-flex h-9 w-14 items-center justify-center rounded-full ${active ? "pn-nav-active" : ""}`}>
                 <StickerIcon name={tab.icon} className="size-6" />
@@ -211,7 +208,17 @@ export function MobileChrome() {
             );
             return (
               <li key={tab.id} className="flex">
-                {tab.href ? (
+                {tab.external ? (
+                  <a
+                    href={tab.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={tab.label}
+                    className="tab-target flex flex-1 items-center justify-center"
+                  >
+                    {icon}
+                  </a>
+                ) : (
                   <Link
                     href={tab.href}
                     aria-label={tab.label}
@@ -224,15 +231,6 @@ export function MobileChrome() {
                   >
                     {icon}
                   </Link>
-                ) : (
-                  <button
-                    type="button"
-                    aria-label={tab.label}
-                    onClick={openCommandPalette}
-                    className="tab-target flex flex-1 items-center justify-center"
-                  >
-                    {icon}
-                  </button>
                 )}
               </li>
             );

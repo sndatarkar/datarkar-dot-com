@@ -5,8 +5,8 @@ import { useState, useSyncExternalStore } from "react";
 import { CornerMascot, InlineEditorialSticker } from "@/components/stickers";
 import { editorialBullets } from "@/lib/content";
 
-const LEFT_VARIANTS = ["claude", "cube", "cloud"] as const;
-const RIGHT_VARIANTS = ["star", "cloud", "cube"] as const;
+const LEFT_VARIANTS = ["axolotl", "sprout"] as const;
+const RIGHT_VARIANTS = ["star", "panda"] as const;
 
 const emptySubscribe = () => () => {};
 
@@ -37,7 +37,7 @@ export function GoodMorningSection() {
           aria-label="Swap left mascot"
           className="group -mb-1 inline-flex transition-transform duration-150 hover:scale-[1.03] active:scale-95"
         >
-          <CornerMascot variant={LEFT_VARIANTS[leftIdx]} className="size-11" />
+          <CornerMascot variant={LEFT_VARIANTS[leftIdx]} className="h-11 w-auto" />
         </button>
 
         <button
@@ -47,7 +47,7 @@ export function GoodMorningSection() {
           aria-label="Swap right mascot"
           className="group -mb-1 inline-flex transition-transform duration-150 hover:scale-[1.03] active:scale-95"
         >
-          <CornerMascot variant={RIGHT_VARIANTS[rightIdx]} className="size-11" />
+          <CornerMascot variant={RIGHT_VARIANTS[rightIdx]} className="h-11 w-auto" />
         </button>
       </div>
 
