@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { PageHeroBanner } from "@/components/page-hero-banner";
 import { PostList } from "@/components/post-list";
 import { StickerIcon } from "@/components/sticker-icons";
-import { blogTabs, posts } from "@/lib/blog";
+import { blogTabs, getPosts } from "@/lib/blog";
 import { site } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -13,7 +13,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
 };
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const posts = await getPosts();
   return (
     <>
       <PageHeroBanner

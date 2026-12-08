@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 
 import { caseStudies, site } from "@/lib/content";
-import { BLOG_CATEGORIES, postHref, posts } from "@/lib/blog";
+import { BLOG_CATEGORIES, getPosts, postHref } from "@/lib/blog";
 import { GAMES } from "@/lib/games/registry";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getPosts();
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? site.url;
   const lastModified = new Date("2026-12-08");
 

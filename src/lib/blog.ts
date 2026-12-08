@@ -1,9 +1,13 @@
+import { cacheLife } from "next/cache";
+
 import type { StickerIconName } from "@/components/sticker-icons";
+import { rest } from "./counter";
 import raw from "./posts.json";
 
 /*
- * Blog posts, ported from the old Supabase `posts` seed files into static JSON
- * (src/lib/posts.json). Only the block types those posts actually use are typed.
+ * Blog posts, read live from the old site's Supabase `posts` table. src/lib/posts.json
+ * (the old seed files) is the fallback when Supabase isn't configured or is down.
+ * Only the block types those posts actually use are typed.
  */
 
 export type Inline = string | { t: "a"; text: string; href: string } | { t: string; text?: string };
@@ -39,13 +43,30 @@ export const BLOG_CATEGORIES = [
   { slug: "founder", label: "Founder", description: "Operating ventures, mental models, and lessons from the field." },
 ] as const;
 
-/** Newest first. */
-export const posts: Post[] = [...(raw as Post[])].sort((a, b) => b.date.localeCompare(a.date));
+type Row = Omit<Post, "date"> & { published_at: string };
+const COLS = "slug,title,excerpt,category,tags,words,featured,body,published_at";
+
+/** Visible posts, newest first. Cached for an hour, so scheduled posts appear within the hour. */
+export async function getPosts(): Promise<Post[]> {
+  "use cache";
+  cacheLife("hours");
+  try {
+    // The secret key bypasses RLS, so filter to published posts here (drafts have no published_at).
+    const now = new Date().toISOString();
+    const rows = (await rest(
+      `posts?select=${COLS}&published_at=lte.${encodeURIComponent(now)}&order=published_at.desc`,
+    )) as Row[] | null;
+    if (rows?.length) return rows.map(({ published_at, ...p }) => ({ ...p, date: published_at }));
+  } catch (e) {
+    console.warn("[blog] Supabase read failed, using posts.json:", (e as Error).message);
+  }
+  return [...(raw as Post[])].sort((a, b) => b.date.localeCompare(a.date));
+}
 
 export const categoryOf = (slug: string) => BLOG_CATEGORIES.find((c) => c.slug === slug);
-export const postsIn = (category: string) => posts.filter((p) => p.category === category);
-export const getPost = (category: string, slug: string) =>
-  posts.find((p) => p.category === category && p.slug === slug);
+export const postsIn = async (category: string) => (await getPosts()).filter((p) => p.category === category);
+export const getPost = async (category: string, slug: string) =>
+  (await getPosts()).find((p) => p.category === category && p.slug === slug);
 export const postHref = (p: Pick<Post, "category" | "slug">) => `/blog/${p.category}/${p.slug}`;
 
 export const readMins = (words: number) => Math.max(1, Math.round(words / 220));

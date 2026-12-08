@@ -1,7 +1,7 @@
 import "server-only";
 
 /*
- * Tiny Supabase REST client for site counters (see supabase/site_counters.sql).
+ * Tiny Supabase REST client (site counters, blog posts). See supabase/site_counters.sql.
  * Server-only: uses the secret key, sent on the `apikey` header as Supabase requires
  * for sb_secret_ keys. Returns null when env isn't set, so the UI can hide the count.
  */
@@ -9,7 +9,7 @@ import "server-only";
 const URL_ = process.env.SUPABASE_URL;
 const KEY = process.env.SUPABASE_SECRET_KEY;
 
-async function rest(path: string, init?: RequestInit) {
+export async function rest(path: string, init?: RequestInit) {
   if (!URL_ || !KEY) return null;
   const res = await fetch(`${URL_}/rest/v1/${path}`, {
     ...init,

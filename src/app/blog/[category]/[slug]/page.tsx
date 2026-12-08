@@ -5,17 +5,17 @@ import { Suspense, type ReactNode } from "react";
 
 import { PostBody } from "@/components/post-body";
 import { PostHeader, PostSubscribeCard } from "@/components/post-chrome";
-import { categoryOf, getPost, postHref, posts, postsIn } from "@/lib/blog";
+import { categoryOf, getPost, getPosts, postHref, postsIn } from "@/lib/blog";
 
 type PageParams = { category: string; slug: string };
 
-export function generateStaticParams() {
-  return posts.map((p) => ({ category: p.category, slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getPosts()).map((p) => ({ category: p.category, slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<PageParams> }): Promise<Metadata> {
   const { category, slug } = await params;
-  const post = getPost(category, slug);
+  const post = await getPost(category, slug);
   if (!post) return { title: "Post not found" };
   return {
     title: post.title,
@@ -36,12 +36,12 @@ export default function PostPage({ params }: { params: Promise<PageParams> }) {
 
 async function PostView({ params }: { params: Promise<PageParams> }) {
   const { category, slug } = await params;
-  const post = getPost(category, slug);
+  const post = await getPost(category, slug);
   if (!post) notFound();
   const cat = categoryOf(post.category);
 
   // Older/newer within the same category, for the footer.
-  const siblings = postsIn(post.category);
+  const siblings = await postsIn(post.category);
   const i = siblings.findIndex((p) => p.slug === post.slug);
   const newer = siblings[i - 1];
   const older = siblings[i + 1];

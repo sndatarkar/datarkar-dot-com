@@ -32,7 +32,7 @@ export default function CategoryPage({ params }: { params: Promise<PageParams> }
 async function Category({ params }: { params: Promise<PageParams> }) {
   const cat = categoryOf((await params).category);
   if (!cat) notFound();
-  const list = postsIn(cat.slug);
+  const list = await postsIn(cat.slug);
   return (
     <>
       <PageHeroBanner
