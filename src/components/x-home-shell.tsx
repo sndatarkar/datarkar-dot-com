@@ -210,66 +210,53 @@ export function XHomeShell({
                 labelClassName="hidden xl:inline"
               />
             </nav>
-
-            {/* Bottom Primary Pill CTA */}
-            <div className="mt-4 flex justify-center xl:block">
-              <a
-                href={site.bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Book a call"
-                className="pn-btn-primary size-11 text-[14px] xl:h-11 xl:w-full"
-              >
-                <span className="xl:hidden">↗</span>
-                <span className="hidden xl:inline">Book a call</span>
-              </a>
-            </div>
           </div>
 
-          {/* Left rail bottom: Diya Lamp Theme toggle */}
-          <div className="flex flex-col items-center gap-2 xl:items-start xl:px-2">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              data-torch-relight
-              aria-label={mounted ? nextLabel : "Toggle theme"}
-              title={mounted ? `${nextLabel} (Light · Dark · Diya Lamp)` : "Toggle theme"}
-              style={
-                isTorch
-                  ? {
-                      borderColor: flameTint,
-                      boxShadow: `0 0 14px -1px ${flameTint}`,
-                    }
-                  : undefined
-              }
-              className={`inline-flex h-9 items-center gap-2 rounded-full border-[1.5px] border-[var(--ink)] px-2.5 text-xs font-medium transition-transform duration-[120ms] ease-out xl:w-full ${
-                isTorch
-                  ? "relative z-[10000] bg-black text-white"
-                  : "bg-[var(--paper)] text-[var(--muted-foreground)] hover:scale-[1.009] hover:text-[var(--foreground)]"
-              }`}
+          {/* Left rail bottom: Book a call */}
+          <div className="flex justify-center xl:block">
+            <a
+              href={site.bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Book a call"
+              className="pn-btn-primary size-11 text-[14px] xl:h-11 xl:w-full"
             >
-              {!mounted ? (
-                <span className="size-4 opacity-0" />
-              ) : theme === "torch" ? (
-                <DiyaIcon tint={flameTint} active />
-              ) : theme === "dark" ? (
-                <DiyaIcon tint={flameTint} active={false} />
-              ) : (
-                <StickerIcon name="moon" className="size-[18px]" />
-              )}
-              <span className="hidden truncate xl:inline">
-                {!mounted
-                  ? "Theme"
-                  : theme === "torch"
-                    ? "Diya Lamp"
-                    : theme === "dark"
-                      ? "Dark mode"
-                      : "Light mode"}
-              </span>
-            </button>
+              <span className="xl:hidden">↗</span>
+              <span className="hidden xl:inline">Book a call</span>
+            </a>
           </div>
         </div>
       </aside>
+
+      {/* Floating Diya Lamp theme toggle (Light · Dark · Diya Lamp); mobile keeps its top-bar toggle */}
+      <button
+        type="button"
+        onClick={toggleTheme}
+        data-torch-relight
+        aria-label={mounted ? nextLabel : "Toggle theme"}
+        title={mounted ? `${nextLabel} (Light · Dark · Diya Lamp)` : "Toggle theme"}
+        style={
+          isTorch
+            ? {
+                borderColor: flameTint,
+                boxShadow: `0 0 14px -1px ${flameTint}`,
+              }
+            : undefined
+        }
+        className={`pn-fab fixed bottom-5 right-5 hidden size-10 md:inline-flex ${
+          isTorch ? "z-[10000] bg-black text-white" : "z-40"
+        }`}
+      >
+        {!mounted ? (
+          <span className="size-4 opacity-0" />
+        ) : theme === "torch" ? (
+          <DiyaIcon tint={flameTint} active />
+        ) : theme === "dark" ? (
+          <DiyaIcon tint={flameTint} active={false} />
+        ) : (
+          <StickerIcon name="moon" className="size-[18px]" />
+        )}
+      </button>
 
       {/* CENTER COLUMN (Unified across all pages) */}
       <div className="min-w-0 flex-1 pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:pb-0 lg:max-w-[680px]">
