@@ -20,15 +20,9 @@ import { MobileChrome } from "@/components/mobile-chrome";
 import { CoverSlider } from "@/components/cover-slider";
 
 const emptySubscribe = () => () => {};
-const MEETICULOUS_URL = "https://meeticulous.com/welcome";
 
 function DiyaIcon({ tint, active }: { tint: string; active: boolean }) {
   return <DiyaSticker tint={tint} active={active} className="size-[18px]" />;
-}
-
-/** Meeticulous icon badge linking to meeticulous.com/welcome */
-function MeeticulousIcon({ className = "size-4" }: { className?: string }) {
-  return <StickerIcon name="meeticulous" className={className} />;
 }
 
 export function XHomeProfileHero() {
@@ -148,13 +142,16 @@ export function XHomeShell({
       <aside className="hidden shrink-0 md:flex md:w-[72px] xl:w-[235px]">
         <div className="sticky top-0 flex h-dvh w-full flex-col justify-between px-2 py-4 xl:px-3">
           <div>
-            {/* Brand mark */}
+            {/* Brand: Sd mark, plus the name when the rail is wide. Search + theme live below. */}
             <Link
               href="/"
               aria-label={`${site.name} — Home`}
-              className="mb-3 inline-flex size-11 items-center justify-center rounded-full transition-colors hover:bg-[var(--accent)] xl:ml-1"
+              className="mb-3 flex h-11 items-center justify-center gap-2.5 rounded-full xl:justify-start xl:px-1.5"
             >
-              <SdMark className="size-8" />
+              <SdMark className="size-8 shrink-0" />
+              <span className="font-display hidden truncate text-[17px] leading-none text-[var(--foreground)] xl:inline">
+                {site.name}
+              </span>
             </Link>
 
             {/* Vertical Menu */}
@@ -272,80 +269,6 @@ export function XHomeShell({
       {/* CENTER COLUMN (Unified across all pages) */}
       <div className="min-w-0 flex-1 pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:pb-0 lg:max-w-[680px]">
         <MobileChrome />
-        {/* Sticky Center Top Bar: My Logo + My Name + Meeticulous Icon -> meeticulous.com/welcome */}
-        <header
-          className={`sticky top-0 hidden h-[54px] items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--background)] px-4 sm:px-5 md:flex ${
-            isTorch ? "z-[10000]" : "z-40"
-          }`}
-        >
-          <div className="flex min-w-0 items-center gap-2.5">
-            <Link
-              href="/"
-              aria-label={`${site.name} — Home`}
-              className="inline-flex shrink-0 items-center transition-opacity hover:opacity-85"
-            >
-              {/* Logo lives in the left rail only (X-style); header shows the name */}
-              <span className="text-[16px] font-bold tracking-[-0.02em] text-[var(--foreground)]">
-                {site.name}
-              </span>
-            </Link>
-
-            {/* Icon next to Logo & Name -> meeticulous.com/welcome */}
-            <a
-              href={MEETICULOUS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Meeticulous — meeticulous.com/welcome"
-              aria-label="Open Meeticulous (meeticulous.com/welcome)"
-              className="nav-tile size-7 shrink-0 rounded-[var(--radius-btn)] text-[var(--foreground)]"
-            >
-              <MeeticulousIcon className="size-4" />
-            </a>
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={openCommandPalette}
-              aria-label="Search (Ctrl+K)"
-              title="Search (⌘K)"
-              className="nav-tile text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-            >
-              <StickerIcon name="search" className="size-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleTheme}
-              data-torch-relight
-              aria-label={mounted ? nextLabel : "Toggle theme"}
-              title={mounted ? nextLabel : "Toggle theme"}
-              style={
-                isTorch
-                  ? {
-                      borderColor: flameTint,
-                      boxShadow: `0 0 14px -1px ${flameTint}`,
-                    }
-                  : undefined
-              }
-              className={`nav-tile transition-all ${
-                isTorch
-                  ? "relative z-[10000] bg-black text-white"
-                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-              }`}
-            >
-              {!mounted ? (
-                <span className="size-3.5 opacity-0" />
-              ) : theme === "torch" ? (
-                <DiyaIcon tint={flameTint} active />
-              ) : theme === "dark" ? (
-                <DiyaIcon tint={flameTint} active={false} />
-              ) : (
-                <StickerIcon name="moon" className="size-[18px]" />
-              )}
-            </button>
-          </div>
-        </header>
 
         <main id="main" className="flex flex-col gap-y-4 pb-4">
           {children}
