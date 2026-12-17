@@ -1,10 +1,12 @@
 import { cacheLife } from "next/cache";
 
 import { rest } from "./counter";
+import snapshot from "./tweets.json";
 
 /*
  * Tweets: Shubham's own top-level posts from the old site's Supabase `community_posts`
- * (the /community feed). Visitors can like (src/lib/tweet-likes.ts); no replies, reblogs or poll votes.
+ * (the /community feed). src/lib/tweets.json (raw rows saved from the same query on 2026-12-17) is the
+ * fallback when Supabase is down, like posts.json for the blog. Visitors can like (src/lib/tweet-likes.ts); no replies, reblogs or poll votes.
  */
 
 export type Tweet = {
@@ -56,31 +58,33 @@ const QUERY = [
   "limit=30",
 ].join("&");
 
-/** Newest first; [] when Supabase isn't configured or the read fails. */
+/** Newest first. Serves the saved snapshot when Supabase isn't configured or the read fails. */
 export async function getTweets(): Promise<Tweet[]> {
   "use cache";
-  cacheLife("hours"); // egress: one Supabase read per hour; likes adjust client-side
+  let rows = snapshot as Row[];
   try {
     const now = encodeURIComponent(new Date().toISOString());
-    const rows = (await rest(`community_posts?${QUERY}&publish_at=lte.${now}`)) as Row[] | null;
-    return (rows ?? []).map((r) => ({
-      id: String(r.public_id),
-      uuid: r.id,
-      type: r.type,
-      body: r.body,
-      images: r.images,
-      youtubeId: r.youtube_id,
-      poll: r.poll,
-      meta: r.meta,
-      tags: r.tags,
-      likes: r.up_count,
-      replies: r.reply_count,
-      date: r.publish_at,
-      name: r.profiles.display_name || r.profiles.username,
-      username: r.profiles.username,
-    }));
+    const live = (await rest(`community_posts?${QUERY}&publish_at=lte.${now}`)) as Row[] | null;
+    if (live) rows = live;
+    cacheLife("hours"); // egress: one Supabase read per hour; likes adjust client-side
   } catch (e) {
-    console.warn("[tweets] Supabase read failed:", (e as Error).message);
-    return [];
+    console.warn("[tweets] Supabase read failed, using tweets.json:", (e as Error).message);
+    cacheLife("minutes"); // retry soon instead of keeping the fallback for an hour
   }
+  return rows.map((r) => ({
+    id: String(r.public_id),
+    uuid: r.id,
+    type: r.type,
+    body: r.body,
+    images: r.images,
+    youtubeId: r.youtube_id,
+    poll: r.poll,
+    meta: r.meta,
+    tags: r.tags,
+    likes: r.up_count,
+    replies: r.reply_count,
+    date: r.publish_at,
+    name: r.profiles.display_name || r.profiles.username,
+    username: r.profiles.username,
+  }));
 }

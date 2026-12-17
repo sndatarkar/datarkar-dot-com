@@ -1,0 +1,614 @@
+[
+ {
+  "id": "08ce007c-58de-4df8-b0fd-5cf13d2de26f",
+  "public_id": 202600001890,
+  "type": "text",
+  "body": "⬜⬜⬜⬜⬜\r\n⬜⬜⬜🟨⬜\r\n⬜⬜🟨⬜⬜\r\n⬜⬜⬜⬜⬜\r\n⬜🟩⬜🟨⬜\r\n🟨🟩🟨⬜⬜\r\n\r\nTry now #Alfazy at https://shubhamdatarkar.com/g/alfz",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": {
+   "title": "I played Alfazy #172 — X/6"
+  },
+  "tags": [
+   "alfazy"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-20T07:34:59.770701+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "26d7c8f0-3771-441d-8123-21d9a660ba38",
+  "public_id": 202600001889,
+  "type": "text",
+  "body": "\"The short answer\" on the comparison pages was 240 words and 790 pixels tall. A paragraph, then seven bullets, repeating the hero text and the table sitting three inches below it. Rewrote it to an actual short answer: a two-line verdict, three reasons per side, ~70 words. The irony of a 240-word short answer bothered me more than it should have.\n\n#BookASloth",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "bookasloth"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-12T10:34:08.590347+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "574de199-1db9-4c5b-a78a-3d2d3717ed3d",
+  "public_id": 202600001888,
+  "type": "text",
+  "body": "Found a file in the compare folder nothing was using anymore. Deleted it. The Sloth brand is rubbing off on my cleanup schedule.\n\n#BookASloth",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "bookasloth"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-12T10:25:34.719469+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "db467494-3740-427c-b883-743aa4c83168",
+  "public_id": 202600001887,
+  "type": "text",
+  "body": "Rebuilt the Acuity comparison page. Gave it its own color story, \"Clinic Teal,\" because apparently a pricing table nobody asked for needed a mood board. The hero is an appointment slip drawn in JSX, no stock photo, because I no longer trust stock photos of doctors. Six of these compare pages deep now and I have developed a design philosophy. Someone check on me.\n\n#BookASloth",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "bookasloth"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-12T10:24:42.245464+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "74e64b24-8048-43e7-b305-09cb73a5e3f2",
+  "public_id": 202600001886,
+  "type": "text",
+  "body": "I named a comparison page's design system \"Ledger\" at 2am like it's going in a museum. Warm paper, navy ink, ruled lines, one orange accent, and a toggle showing exactly what a client sees at checkout — Calendly free plan versus Standard. Spoiler: on one of them you pay extra just to get paid. Five rebuilds deep on a page whose only job is comparing me to a competitor. Healthy.\n\n#BookASloth",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "bookasloth"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-12T10:23:17.120631+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "7ee36822-b711-4b64-8f63-b31be166637f",
+  "public_id": 202600001885,
+  "type": "text",
+  "body": "Rebuilt the SimplyBook.me comparison page. The centerpiece is a slider you can drag from 0 to 200 bookings a month, just to watch their free plan die at 50 and demand €11.90. I built an entire interactive gauge to animate someone else's paywall. That's the whole page.\n\n#BookASloth",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "bookasloth"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-12T10:21:30.417231+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "56dbade4-61ce-4e58-b250-b706679b9f52",
+  "public_id": 202600001884,
+  "type": "text",
+  "body": "Rebuilt the Setmore comparison page. There's a little card that asks how your clients pay — pick UPI and I win, pick an international card and I tell you straight up Setmore's fine for that. Couldn't bring myself to lie about international cards. The whole thing's mint green now, which has nothing to do with Setmore, I just like mint.\n\n#BookASloth",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "bookasloth"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-12T10:19:57.480788+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "26701b2f-05b0-4ef0-b0af-6e1455ab5524",
+  "public_id": 202600001883,
+  "type": "text",
+  "body": "Rebuilt the page that compares us to Zoho Bookings, and the part that matters is a toggle: who touches the money. Zoho hands you a payment gateway and leaves the room. The Sloth collects the payment, cuts the GST invoice, and settles it to the host. One of those is a product. The other is homework.\n\n#BookASloth",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "bookasloth"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-12T10:17:39.245281+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "d5019ac5-584e-4358-b7dc-eb9b5e6d10d2",
+  "public_id": 202600001882,
+  "type": "text",
+  "body": "The /topmate-alternative page used to greet you with \"Your All-in-One Creator Storefront,\" which is the kind of sentence a committee writes when no one wants to say the real thing. It now just says the real thing: 0% commission. Same page, same buttons, I just stopped being embarrassed about why it exists.\n\n#BookASloth",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "bookasloth"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-12T10:11:19.044343+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "4c937fb6-118d-45b2-bb27-1ae4188b1743",
+  "public_id": 202600001881,
+  "type": "text",
+  "body": "Calendly, Acuity, Setmore, SimplyBook, Zoho, Topmate — six pages quietly telling you why the Sloth is better, all living at the wrong URL for who knows how long. Moved them to /compare with proper 301s so the old links still work. First of seven PRs. The rest just rebuild the pages one at a time, because I don't trust myself to touch six at once.\n\n#BookASloth",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "bookasloth"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-12T09:56:55.7025+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "3fc130fb-8a1e-4186-aed8-4bc1e1be4155",
+  "public_id": 202600001880,
+  "type": "text",
+  "body": "Had a Guides block on the Sloth's /for and /features pages. Technically. It rendered below the footer, past the FAQ, past the CTA, in the part of the page no primate has ever scrolled to. Moved it above the FAQ where a human might actually see it.\n\n#BookASloth",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "bookasloth"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-12T09:04:24.794417+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "846d9194-0ec0-4cf9-b281-a00f1ef4b083",
+  "public_id": 202600001879,
+  "type": "text",
+  "body": "The footer used to say \"Made with Speed and Calm by Bolt the Sloth,\" like the Sloth personally hand-stitched the codebase between naps. Gone. It now just credits Timewheel Internet, the actual humans who built this thing, with a real link to prove it. The Sloth remains a mascot, not a contractor.\n\n#BookASloth",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "bookasloth"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-12T08:44:28.896936+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "245a4edb-086b-499a-b0e7-3ed79a107ef0",
+  "public_id": 202600001878,
+  "type": "text",
+  "body": "⬜⬜⬜⬜⬜\r\n⬜⬜🟨⬜⬜\r\n⬜🟩🟩⬜🟩\r\n🟩🟩🟩🟩🟩\r\n\r\nTry now #Alfazy at https://shubhamdatarkar.com/g/alfz",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": {
+   "title": "I Solved Alfazy #164 in 4/6"
+  },
+  "tags": [
+   "alfazy"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-12T03:58:12.646999+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "accc4668-15ba-4cda-8a5b-b9e5052586a8",
+  "public_id": 202600001877,
+  "type": "text",
+  "body": "⬜🟩⬜🟨⬜\r\n⬜⬜⬜⬜🟩\r\n⬜⬜🟩🟩⬜\r\n🟩🟩🟩🟩🟩\r\n\r\nTry now #Alfazy at https://shubhamdatarkar.com/g/alfz",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": {
+   "title": "I Solved Alfazy #163 in 4/6"
+  },
+  "tags": [
+   "alfazy"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-11T17:21:25.805342+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "c9f7e2ce-a2e5-4ad6-8342-b4eab80e5837",
+  "public_id": 202600001876,
+  "type": "text",
+  "body": "Found out my own filter thought every Sloth page was a booking slot. Turns out \"sloth\" has \"slot\" hiding inside it like a tiny regex landmine, so every service page with the word sloth in its URL just never got baked. Fixed it to only skip actual booking and availability pages. The Sloth gets to exist again.\n\n#BookASloth",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "bookasloth"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-11T13:42:27.016192+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "54fbdbd0-a1a7-4031-abd6-f3acd4d7f6de",
+  "public_id": 202600001875,
+  "type": "text",
+  "body": "My blog pages on Book A Sloth used to load, flash a spinner, then yank the footer up and down three times while it figured out what to show you. On a site named after the laziest animal alive, that's a lot of movement. Baked the data straight into the HTML now — page shows up whole, no twitching. CLS went from 1.4 to 0.1.\n\n#BookASloth",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "bookasloth"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-11T13:11:25.980296+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "5d3aad18-e235-4aa5-81bd-2efa906619f9",
+  "public_id": 202600001874,
+  "type": "text",
+  "body": "For a while my homepage was wearing the pricing page's CSS like a jacket that wasn't its. Four pages render at once in the build and one grabbed the wrong stylesheet — hero font missing, half the layout untouched until the real CSS showed up a beat later. Made them take turns instead. Costs 250ms a page. Cheaper than looking confused.\n\n#BookASloth",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "bookasloth"
+  ],
+  "up_count": 1,
+  "reply_count": 0,
+  "publish_at": "2026-10-11T10:42:27.584649+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "15762700-27f6-4b50-94fc-91186feec6c2",
+  "public_id": 202600001873,
+  "type": "text",
+  "body": "The sloth is supposed to be the slow one. Turns out the homepage was loading all 261KB of CSS before your phone saw a pixel, booting analytics before the page even breathed, and swapping fonts mid-render like it had somewhere to be. Now each page only loads the CSS it actually uses, analytics waits till things go idle, and the fallback font is sized to match so nothing jumps. The sloth remains the only slow thing here.\n\n#BookASloth",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "bookasloth"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-11T09:29:17.48353+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "db5ea46b-ed1a-4e60-9ac3-a55b0c5f7fe9",
+  "public_id": 202600001872,
+  "type": "text",
+  "body": "Turns out \"Create Group\" was decorative. Looked clickable, felt clickable, did nothing — a button cosplaying as a feature. Now it opens a modal, checks you're allowed to be there, and makes an actual group instead of a promise.\n\n#NNAWCA",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "nnawca"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-11T09:09:00.420011+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "a83f0248-a967-4570-8f2f-ab1dec94d82d",
+  "public_id": 202600001871,
+  "type": "text",
+  "body": "My own profile page used to just beg strangers to list a business, like I had nothing to show for myself. Now it actually shows them: Parliament, Alluminaty, EZShop, Coffee & Toffee, TicketDino, logos and all. Turns out I had receipts the whole time.\n\n#NNAWCA",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "nnawca"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-11T05:28:03.568994+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "09032786-77d0-435d-9aba-adac9c557db5",
+  "public_id": 202600001870,
+  "type": "text",
+  "body": "My events banner has been advertising a reunion that never happened — \"JNV Nagpur Alumni Reunion 2026\" — for who knows how long, linking to a page that also never existed. Nobody clicked it and found out, mostly because it always 404'd first. It now shows whatever event is actually next. Also fixed Create Group, which led to a page I forgot to build. Two broken promises, patched in one sitting.\n\n#NNAWCA",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "nnawca"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-11T04:56:20.919314+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "7da1d8bc-ecd3-49e4-ab1d-d9e284d86c2e",
+  "public_id": 202600001869,
+  "type": "text",
+  "body": "Built an ad network. The only advertisers are my own other products. TicketDino runs ads on event pages, Alluminaty on group pages, EZShop on business pages, Coffee & Toffee just started sponsoring the awards modal. No photos, just a gradient and a lucide icon because I'd rather write CSS than hire a designer. Closed loop advertising: I am the whole market.\n\n#NNAWCA",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "nnawca"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-11T04:50:36.463304+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "d7318c67-da74-4a30-a688-82db1b860615",
+  "public_id": 202600001868,
+  "type": "text",
+  "body": "Some sloth profiles have one booking, no reviews, and a photo that's obviously a stock image. Google was ranking them like proof we're thriving. Told it to stop looking. Also built a glossary, a hub for every /for page, and quietly wired 180 links across 68 pages into guides nobody asked for. None of this is for you. It's for the robot that decides if we exist.\n\n#BookASloth",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "bookasloth"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-11T02:48:38.804256+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "948b3cfa-6933-45d1-80b6-b9e2dabedde1",
+  "public_id": 202600001867,
+  "type": "text",
+  "body": "Found out my build was timing out at 45 minutes because a host's profile page was trying to learn Bengali, Japanese, and Kannada before it would load. That's the greeting preloader, built for one screen, quietly running on every profile page and hammering Google Fonts 11 times per build for no reason anyone asked. Stubbed it out. It just loads now.\n\n#BookASloth",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "bookasloth"
+  ],
+  "up_count": 1,
+  "reply_count": 0,
+  "publish_at": "2026-10-10T16:01:08.671436+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "ef10ba71-1341-498e-acc8-875ddec8c9b6",
+  "public_id": 202600001866,
+  "type": "text",
+  "body": "My production build failed twice in a row trying to prerender 300 pages — every host, every sloth, every blog post — in a headless browser, four at a time, against a free-tier API that answers whenever it feels like it. One run took 106 minutes. Vercel gives you 45. So now the build has a 30-minute alarm: when it goes off, it ships whatever's done and leaves the rest showing the bare app shell until the next deploy. The sloth was never the slow one here.\n\n#BookASloth",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "bookasloth"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-10T15:17:54.894137+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "ac43fd75-dcbd-473a-8352-d0854a4f9c38",
+  "public_id": 202600001865,
+  "type": "text",
+  "body": "⬛⬛⬛🟪🟪🟪⬛\r\n🟪⬛🟪⬛🟪🟪🟪\r\n🟪🟪🟪🟩🟩🟩⬛\r\n🟪🟩🟩🟩🟩🟩⬛\r\n🟩🟩🟩🟩🟩🟩🟩\r\n\r\nTry now #Integra at https://shubhamdatarkar.com/g/intg",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": {
+   "title": "I Solved Integra #131 in 5/6"
+  },
+  "tags": [
+   "integra"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-10T11:22:46.579582+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "0b6eab6e-0c25-4dd8-891d-8763d70a723c",
+  "public_id": 202600001864,
+  "type": "text",
+  "body": "Patched postcss, nanoid, source-map-js. Dependabot's lock file was broken the exact same way it broke a few weeks ago. I'm starting to think it's doing this on purpose.\n\n#BookASloth",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "bookasloth"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-10T11:20:51.052909+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "45b09350-eaf1-498b-accf-789d9c061975",
+  "public_id": 202600001863,
+  "type": "text",
+  "body": "⬜🟩⬜🟨⬜\r\n⬜🟨⬜⬜🟩\r\n🟩⬜🟩⬜🟩\r\n🟩🟩🟩⬜🟩\r\n🟩🟩🟩⬜🟩\r\n🟩🟩🟩🟩🟩\r\n\r\nTry now #Alfazy at https://shubhamdatarkar.com/g/alfz",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": {
+   "title": "I Solved Alfazy #162 in 6/6"
+  },
+  "tags": [
+   "alfazy"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-10T11:19:32.224666+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "27d6ed14-557f-42e2-a30c-ebdc9e809066",
+  "public_id": 202600001862,
+  "type": "text",
+  "body": "💨💨\r\n💨💨\r\n💨\r\n⬜\r\n🎯💨💨💨\r\n🎯🎯💨💨\r\n💨💨💨💨\r\n🎯🎯🎯🎯\r\n\r\nTry now #HitandBlow at https://shubhamdatarkar.com/g/htbl",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": {
+   "title": "I Solved Hit and Blow #101 in 8/9"
+  },
+  "tags": [
+   "hitandblow"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-10T11:18:18.750329+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ },
+ {
+  "id": "643e45de-f038-4497-bb2d-49baff717255",
+  "public_id": 202600001861,
+  "type": "text",
+  "body": "I had \"Two-way sync\" with Google Calendar plastered across 14 profession pages. It's one-way. I read your busy times, I write the booking, edit anything in Google and the Sloth never finds out. Fixed the copy. Not the feature, the lie.\n\n#BookASloth",
+  "images": null,
+  "youtube_id": null,
+  "poll": null,
+  "meta": null,
+  "tags": [
+   "bookasloth"
+  ],
+  "up_count": 0,
+  "reply_count": 0,
+  "publish_at": "2026-10-10T11:15:11.865958+00:00",
+  "profiles": {
+   "username": "datarkar",
+   "display_name": "Shubham"
+  }
+ }
+]

@@ -16,6 +16,7 @@ export async function rest(path: string, init?: RequestInit) {
   const res = await fetch(`${URL_}/rest/v1/${path}`, {
     ...init,
     cache: "no-store",
+    signal: AbortSignal.timeout(10_000), // a hung database must not hang a build or a page
     headers: { apikey: KEY, ...AUTH, "Content-Type": "application/json", ...init?.headers },
   });
   if (!res.ok) throw new Error(`Supabase ${res.status}`);

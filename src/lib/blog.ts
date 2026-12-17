@@ -50,17 +50,23 @@ const COLS = "slug,title,excerpt,category,tags,words,featured,body,published_at"
 /** Visible posts, newest first. Cached for an hour, so scheduled posts appear within the hour. */
 export async function getPosts(): Promise<Post[]> {
   "use cache";
-  cacheLife("hours");
+  let failed = false;
   try {
     // The secret key bypasses RLS, so filter to published posts here (drafts have no published_at).
     const now = new Date().toISOString();
     const rows = (await rest(
       `posts?select=${COLS}&published_at=lte.${encodeURIComponent(now)}&order=published_at.desc`,
     )) as Row[] | null;
-    if (rows?.length) return rows.map(({ published_at, ...p }) => ({ ...p, date: published_at }));
+    if (rows?.length) {
+      cacheLife("hours");
+      return rows.map(({ published_at, ...p }) => ({ ...p, date: published_at }));
+    }
   } catch (e) {
+    failed = true;
     console.warn("[blog] Supabase read failed, using posts.json:", (e as Error).message);
   }
+  if (failed) cacheLife("minutes"); // retry soon instead of keeping the fallback for an hour
+  else cacheLife("hours");
   return [...(raw as Post[])].sort((a, b) => b.date.localeCompare(a.date));
 }
 
