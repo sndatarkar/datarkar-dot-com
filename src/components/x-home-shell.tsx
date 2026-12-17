@@ -205,25 +205,24 @@ export function XHomeShell({
                 <StickerIcon name="search" className="size-[22px]" />
                 <span className="hidden xl:inline">Search</span>
               </button>
-              <AccountNav
-                className="pn-nav-item inline-flex h-11 items-center gap-3.5 rounded-full px-3 text-[15px] font-medium text-[var(--foreground)]/75 hover:text-[var(--foreground)]"
-                labelClassName="hidden xl:inline"
-              />
+              {/* Log in + Book a call share a row; a long @username wraps the button below, the narrow rail stacks them */}
+              <div className="flex flex-col items-center gap-1 xl:flex-row xl:flex-wrap xl:gap-x-2">
+                <AccountNav
+                  className="pn-nav-item inline-flex h-11 items-center gap-3.5 rounded-full px-3 text-[15px] font-medium text-[var(--foreground)]/75 hover:text-[var(--foreground)]"
+                  labelClassName="hidden xl:inline"
+                />
+                <a
+                  href={site.bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Book a call"
+                  className="pn-btn-primary size-11 text-[13px] xl:h-9 xl:w-auto xl:flex-1 xl:px-3"
+                >
+                  <span className="xl:hidden">↗</span>
+                  <span className="hidden whitespace-nowrap xl:inline">Book a call</span>
+                </a>
+              </div>
             </nav>
-          </div>
-
-          {/* Left rail bottom: Book a call */}
-          <div className="flex justify-center xl:block">
-            <a
-              href={site.bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Book a call"
-              className="pn-btn-primary size-11 text-[14px] xl:h-11 xl:w-full"
-            >
-              <span className="xl:hidden">↗</span>
-              <span className="hidden xl:inline">Book a call</span>
-            </a>
           </div>
         </div>
       </aside>
