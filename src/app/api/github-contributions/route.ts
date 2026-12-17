@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-const GITHUB_USER = "thekalamwala";
+const GITHUB_USER = "sndatarkar";
 
 export type ContributionDay = {
   date: string;

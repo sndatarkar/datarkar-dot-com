@@ -76,7 +76,7 @@ export function CommandPaletteDialog() {
       {
         id: "act-github",
         group: "Actions",
-        label: "Open GitHub (@thekalamwala)",
+        label: "Open GitHub (@sndatarkar)",
         hint: "↗",
         action: () => go(site.githubUrl, true),
       },

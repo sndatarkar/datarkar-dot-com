@@ -87,7 +87,7 @@ export default function OpengraphImage() {
           }}
         >
           <span>{site.role}</span>
-          <span style={{ color: "#FE5100" }}>github.com/thekalamwala</span>
+          <span style={{ color: "#FE5100" }}>github.com/sndatarkar</span>
         </div>
       </div>
     ),

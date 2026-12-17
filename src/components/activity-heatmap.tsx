@@ -170,7 +170,7 @@ export function ActivityHeatmap() {
           rel="noopener noreferrer"
           className="font-mono text-[11px] text-[var(--muted-foreground)] transition-colors hover:underline hover:underline-offset-2"
         >
-          github.com/thekalamwala ↗
+          github.com/sndatarkar ↗
         </a>
       </div>
 
@@ -188,7 +188,7 @@ export function ActivityHeatmap() {
           className="flex flex-col items-center justify-center rounded-[10px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] px-2 py-1.5 text-center"
         >
           <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
-            {hovered ? `Element #${hovered.index} · ${hovered.dateLabel}` : "Periodic Commit Table · @thekalamwala"}
+            {hovered ? `Element #${hovered.index} · ${hovered.dateLabel}` : "Periodic Commit Table · @sndatarkar"}
           </p>
           <p className="mt-0.5 text-[15px] font-bold leading-tight tracking-tight text-[var(--foreground)] sm:text-[18px]">
             {hovered

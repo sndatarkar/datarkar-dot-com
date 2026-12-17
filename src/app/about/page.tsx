@@ -42,7 +42,7 @@ export default function AboutPage() {
             className="size-14 object-contain"
           />
         }
-        metaLine={`${site.location} · github.com/thekalamwala · ${site.email}`}
+        metaLine={`${site.location} · github.com/sndatarkar · ${site.email}`}
         primaryCta={{ label: "Book a call", href: site.bookingUrl, external: true }}
         copyValue={site.email}
         copyLabel="Copy email"
@@ -263,7 +263,7 @@ export default function AboutPage() {
               rel="noopener noreferrer"
               className="font-medium text-[#269CEF] hover:underline"
             >
-              github.com/thekalamwala
+              github.com/sndatarkar
             </a>
             , or{" "}
             <a

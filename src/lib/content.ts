@@ -20,8 +20,8 @@ export const site = {
   location: "Nagpur, India",
   url: "https://shubhamdatarkar.com",
   bookingUrl: "https://meeticulous.com/sndatarkar",
-  githubUrl: "https://github.com/thekalamwala",
-  githubHandle: "@thekalamwala",
+  githubUrl: "https://github.com/sndatarkar",
+  githubHandle: "@sndatarkar",
   availability: "Available for select projects",
   handle: "@sndatarkar",
   yearsBadge: "9+ yrs",
@@ -37,7 +37,7 @@ export const heroTopics = [
   { label: "Growth & SEO", href: "/#stack", color: "#FE5100" },
   { label: "Copywriting", href: "/#case-studies", color: "#FF4D93" },
   { label: "SaaS & AI", href: "/#work", color: "#269CEF" },
-  { label: "GitHub", href: "https://github.com/thekalamwala", color: "#4AB765", external: true },
+  { label: "GitHub", href: "https://github.com/sndatarkar", color: "#4AB765", external: true },
 ] as const;
 
 export type ShowcaseSlide = {
@@ -117,8 +117,8 @@ export const socials = [
   {
     id: "github",
     label: "GitHub",
-    href: "https://github.com/thekalamwala",
-    handle: "github.com/thekalamwala",
+    href: "https://github.com/sndatarkar",
+    handle: "github.com/sndatarkar",
     copyable: false,
   },
   {
@@ -653,9 +653,9 @@ export const bookmarks = [
   },
   {
     title: "Building Distribution Before Building Features",
-    source: "github.com/thekalamwala",
+    source: "github.com/sndatarkar",
     kind: "x" as const,
-    href: "https://github.com/thekalamwala",
+    href: "https://github.com/sndatarkar",
   },
 ];
 
@@ -1335,8 +1335,8 @@ export const profile = {
   role: "Founder & Copywriter",
   location: "Nagpur, Maharashtra",
   link: {
-    label: "github.com/thekalamwala",
-    href: "https://github.com/thekalamwala",
+    label: "github.com/sndatarkar",
+    href: "https://github.com/sndatarkar",
   },
   since: "Building since 2017",
   /**
@@ -1391,8 +1391,8 @@ export const recentUpdates: RecentUpdate[] = [
   },
   {
     category: "Open source · GitHub",
-    title: "Experiments & tools on @thekalamwala",
-    href: "https://github.com/thekalamwala",
+    title: "Experiments & tools on @sndatarkar",
+    href: "https://github.com/sndatarkar",
     external: true,
   },
 ];

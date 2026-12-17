@@ -56,7 +56,7 @@ export default function HomePage() {
         <WorkAccordion groups={workByYear} />
       </section>
 
-      {/* 3. Socials (2-Column Hairline Grid with GitHub @thekalamwala) */}
+      {/* 3. Socials (2-Column Hairline Grid with GitHub @sndatarkar) */}
       <section id="socials" className="section-band scroll-mt-16">
         <div className="section-header-bar flex items-center justify-between">
           <h2 className="section-heading">Socials</h2>
@@ -66,7 +66,7 @@ export default function HomePage() {
             rel="noopener noreferrer"
             className="font-mono text-[10.5px] text-[var(--muted-foreground)] transition-colors hover:underline hover:underline-offset-2"
           >
-            github.com/thekalamwala ↗
+            github.com/sndatarkar ↗
           </a>
         </div>
         <SocialsGrid items={socials} />
@@ -214,8 +214,8 @@ export default function HomePage() {
                 href={site.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="GitHub — github.com/thekalamwala"
-                aria-label="GitHub — github.com/thekalamwala"
+                title="GitHub — github.com/sndatarkar"
+                aria-label="GitHub — github.com/sndatarkar"
                 className="pn-btn-secondary relative size-12 rounded-[10px]"
               >
                 <StickerIcon name="github" className="size-6" />
