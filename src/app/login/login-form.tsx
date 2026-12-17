@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 import { safeNext } from "@/lib/safe-next";
-import { supabaseBrowser } from "@/lib/supabase/browser";
+import { announceSignIn, supabaseBrowser } from "@/lib/supabase/browser";
 
 type Mode = "login" | "signup";
 
@@ -25,11 +25,17 @@ export function LoginForm() {
   }
   const callback = () => `${location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
 
+  const offline = () => {
+    setBusy(false);
+    setMsg({ ok: false, text: "Couldn't connect. Check your internet and try again." });
+  };
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
     setMsg(null);
-    const sb = supabaseBrowser()!;
+    const sb = await supabaseBrowser().catch(() => null);
+    if (!sb) return offline();
     const { data, error } =
       mode === "login"
         ? await sb.auth.signInWithPassword({ email, password })
@@ -38,6 +44,7 @@ export function LoginForm() {
     if (error) return setMsg({ ok: false, text: error.message });
     // Sign-up with email confirmation on returns no session yet.
     if (!data.session) return setMsg({ ok: true, text: "Check your inbox to confirm your email." });
+    announceSignIn();
     router.replace(next);
     router.refresh();
   }
@@ -45,7 +52,9 @@ export function LoginForm() {
   async function sendLink() {
     if (!email) return setMsg({ ok: false, text: "Type your email first." });
     setBusy(true);
-    const { error } = await supabaseBrowser()!.auth.signInWithOtp({
+    const sb = await supabaseBrowser().catch(() => null);
+    if (!sb) return offline();
+    const { error } = await sb.auth.signInWithOtp({
       email,
       options: { emailRedirectTo: callback(), shouldCreateUser: false },
     });
@@ -54,7 +63,7 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={submit} className="mt-6 space-y-3">
+    <form onSubmit={submit} onFocus={() => void supabaseBrowser().catch(() => {})} className="mt-6 space-y-3">
       <div className="flex gap-2" role="tablist">
         {(["login", "signup"] as const).map((m) => (
           <button

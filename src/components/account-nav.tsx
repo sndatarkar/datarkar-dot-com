@@ -28,7 +28,7 @@ export function AccountNav({ className, labelClassName = "", onNavigate }: { cla
       title={`Log out ${name}`}
       onClick={() => {
         onNavigate?.();
-        void supabaseBrowser()?.auth.signOut();
+        void supabaseBrowser().then((sb) => sb?.auth.signOut());
       }}
       className={`${className} text-left`}
     >

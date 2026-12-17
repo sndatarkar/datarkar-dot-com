@@ -193,10 +193,10 @@ export function InlineEditorialSticker({
 
 /** Corner mascots: the four Sd characters peeking over the hairline (drawn PNGs in /public/mascots) */
 const MASCOTS = {
-  axolotl: { src: "/mascots/sd-mascot-axolotl.png", alt: "Blue axolotl mascot", w: 219 },
-  panda: { src: "/mascots/sd-mascot-panda.png", alt: "Sleeping red panda mascot", w: 285 },
-  sprout: { src: "/mascots/sd-mascot-sprout.png", alt: "Green sprout mascot", w: 174 },
-  star: { src: "/mascots/sd-mascot-star.png", alt: "Purple star mascot with glasses and a laptop", w: 190 },
+  axolotl: { src: "/mascots/sd-mascot-axolotl.webp", alt: "Blue axolotl mascot", w: 219 },
+  panda: { src: "/mascots/sd-mascot-panda.webp", alt: "Sleeping red panda mascot", w: 285 },
+  sprout: { src: "/mascots/sd-mascot-sprout.webp", alt: "Green sprout mascot", w: 174 },
+  star: { src: "/mascots/sd-mascot-star.webp", alt: "Purple star mascot with glasses and a laptop", w: 190 },
 } as const;
 
 export type CornerMascotVariant = keyof typeof MASCOTS;
@@ -211,7 +211,7 @@ export function CornerMascot({
   const m = MASCOTS[variant];
   return (
     /* eslint-disable-next-line @next/next/no-img-element */
-    <img src={m.src} alt={m.alt} width={m.w} height={176} draggable={false} className={`select-none ${className}`} />
+    <img src={m.src} alt={m.alt} width={m.w} height={176} loading="lazy" draggable={false} className={`select-none ${className}`} />
   );
 }
 
@@ -223,8 +223,8 @@ export function ShubhamSignature({ className = "w-32 h-11" }: { className?: stri
       aria-label="Shubham Datarkar signature"
       className={`inline-block shrink-0 bg-current ${className}`}
       style={{
-        WebkitMaskImage: "url('/signature.png')",
-        maskImage: "url('/signature.png')",
+        WebkitMaskImage: "url('/signature.webp')",
+        maskImage: "url('/signature.webp')",
         WebkitMaskRepeat: "no-repeat",
         maskRepeat: "no-repeat",
         WebkitMaskPosition: "center",

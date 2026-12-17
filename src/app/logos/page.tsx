@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 
 import { PageHeroBanner } from "@/components/page-hero-banner";
@@ -24,10 +25,11 @@ export default function LogosPage() {
         statusColor="#FE5100"
         emblemBg="#FFFFFF"
         emblemIcon={
-          /* eslint-disable-next-line @next/next/no-img-element */
-          <img
+          <Image
             src="/logos/sd-primary-light.png"
             alt="Shubham Datarkar '95 Sd mark"
+            width={56}
+            height={56}
             className="size-14 object-contain"
           />
         }

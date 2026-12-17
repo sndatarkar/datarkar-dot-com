@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { StickerIcon } from "@/components/sticker-icons";
 import { CornerMascot } from "@/components/stickers";
@@ -54,14 +54,26 @@ export function WaveWall() {
   const [waved, setWaved] = useState(false);
   const [bob, setBob] = useState(false);
 
+  const ref = useRef<HTMLDivElement>(null);
+
+  // The counter sits in the footer, so only ask for it once the visitor gets close.
   useEffect(() => {
-    fetch("/api/waves")
-      .then((r) => r.json())
-      .then((d: { count: number | null; waved: boolean }) => {
-        setCount(d.count);
-        setWaved(d.waved);
-      })
-      .catch(() => setCount(null));
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        fetch("/api/waves")
+          .then((r) => r.json())
+          .then((d: { count: number | null; waved: boolean }) => {
+            setCount(d.count);
+            setWaved(d.waved);
+          })
+          .catch(() => setCount(null));
+      },
+      { rootMargin: "800px" },
+    );
+    io.observe(ref.current!);
+    return () => io.disconnect();
   }, []);
 
   const wave = async () => {
@@ -86,7 +98,7 @@ export function WaveWall() {
   const bubble = waved ? "Hey! Thanks for waving." : live ? "Psst — say hi?" : "Say hi, I reply to everyone.";
 
   return (
-    <div className="flex flex-col items-center px-5 pb-12 pt-10 text-center">
+    <div ref={ref} className="flex flex-col items-center px-5 pb-12 pt-10 text-center">
       {/* Mascot + speech bubble */}
       <div className="flex items-end gap-2">
         <span

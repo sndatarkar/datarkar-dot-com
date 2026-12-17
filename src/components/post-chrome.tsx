@@ -66,7 +66,7 @@ export function PostHeader({ post, categoryLabel }: { post: Post; categoryLabel:
         <h1 className="text-[30px] leading-[1.1] sm:text-[38px]">{post.title}</h1>
         <div className="mt-4 flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/profile.jpg" alt="" className="size-11 shrink-0 rounded-full border-[1.5px] border-[var(--ink)] bg-[#0F1111] object-cover object-top" />
+          <img src="/profile.webp" alt="" className="size-11 shrink-0 rounded-full border-[1.5px] border-[var(--ink)] bg-[#0F1111] object-cover object-top" />
           <div className="min-w-0 flex-1">
             <p className="flex items-center gap-1 text-[14px] font-semibold">
               {profile.displayName}

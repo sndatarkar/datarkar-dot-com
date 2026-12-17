@@ -54,7 +54,7 @@ export function XHomeProfileHero() {
           className="relative z-10 -mt-12 block size-24 overflow-hidden rounded-full border-4 border-[var(--paper)] bg-[#0F1111] outline outline-[1.5px] outline-[var(--ink)] transition-transform hover:scale-[1.009] sm:size-28"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/profile.jpg" alt="Shubham Datarkar" className="size-full object-cover object-top" />
+          <img src="/profile.webp" alt="Shubham Datarkar" fetchPriority="high" className="size-full object-cover object-top" />
         </Link>
 
         <div className="mt-3 flex items-center gap-1.5">

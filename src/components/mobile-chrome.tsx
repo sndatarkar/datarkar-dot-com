@@ -99,7 +99,7 @@ export function MobileChrome() {
             className="size-8 justify-self-start overflow-hidden rounded-full border-[1.5px] border-[var(--ink)] bg-[#0F1111]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/profile.jpg" alt="" className="size-full object-cover object-top" />
+            <img src="/profile.webp" alt="" className="size-full object-cover object-top" />
           </button>
 
           <Link href="/" aria-label={`${site.name} — Home`} className="inline-flex">
@@ -127,7 +127,7 @@ export function MobileChrome() {
               className="block size-11 overflow-hidden rounded-full border-[1.5px] border-[var(--ink)] bg-[#0F1111]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/profile.jpg" alt="About Shubham Datarkar" className="size-full object-cover object-top" />
+              <img src="/profile.webp" alt="About Shubham Datarkar" className="size-full object-cover object-top" />
             </Link>
             <button type="button" onClick={closeDrawer} aria-label="Close menu" className="nav-tile size-9">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="size-4" aria-hidden>

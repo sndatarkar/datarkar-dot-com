@@ -1281,7 +1281,7 @@ export const testimonials: TestimonialItem[] = [
 /** Footer sentence: each list is a tap-to-cycle chip. First item shows first. */
 export const footerIntro = {
   names: [
-    { label: "Shubham N Datarkar", image: "/profile.jpg" },
+    { label: "Shubham N Datarkar", image: "/profile.webp" },
     { label: "The Kalamwala", icon: "pen" },
   ],
   professions: [
@@ -1292,11 +1292,11 @@ export const footerIntro = {
   cities: ["Nagpur", "Pune", "Mumbai", "Chennai"],
   // photo: shown on hover of "like this". Placeholder until real shots land in /public.
   places: [
-    { label: "Starbucks", icon: "coffee", photo: "/profile.jpg" },
-    { label: "Burger King", icon: "burger", photo: "/profile.jpg" },
-    { label: "a chai tapri", icon: "coffee", photo: "/profile.jpg" },
-    { label: "Eureka Coworking", icon: "bulb", photo: "/profile.jpg" },
-    { label: "my desk at home", icon: "home", photo: "/profile.jpg" },
+    { label: "Starbucks", icon: "coffee", photo: "/profile.webp" },
+    { label: "Burger King", icon: "burger", photo: "/profile.webp" },
+    { label: "a chai tapri", icon: "coffee", photo: "/profile.webp" },
+    { label: "Eureka Coworking", icon: "bulb", photo: "/profile.webp" },
+    { label: "my desk at home", icon: "home", photo: "/profile.webp" },
   ],
 } as const;
 

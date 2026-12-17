@@ -21,7 +21,7 @@ const names: CycleItem[] = footerIntro.names.map((n) => ({
     "image" in n ? (
       <span className={`${circle} bg-[#0F1111]`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={n.image} alt="" className="size-full object-cover object-top" />
+        <img src={n.image} alt="" loading="lazy" className="size-full object-cover object-top" />
       </span>
     ) : (
       sticker(n.icon)
@@ -107,7 +107,7 @@ export function SiteFooter() {
                     >
                       <span className={circle}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={footerIntro.places[place].photo} alt="" className="size-full object-cover object-top" />
+                        <img src={footerIntro.places[place].photo} alt="" loading="lazy" className="size-full object-cover object-top" />
                       </span>
                       <span className="font-display text-[16px] leading-5">this</span>
                     </button>
@@ -126,6 +126,7 @@ export function SiteFooter() {
                     <img
                       src={footerIntro.places[place].photo}
                       alt=""
+                      loading="lazy"
                       className="aspect-square w-full rounded-[3px] object-cover object-top"
                     />
                     <span className="mt-1.5 block text-center text-[13px] text-[var(--foreground)]">

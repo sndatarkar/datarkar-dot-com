@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -33,10 +34,11 @@ export default function AboutPage() {
         statusColor="#4AB765"
         emblemBg="#FFFFFF"
         emblemIcon={
-          /* eslint-disable-next-line @next/next/no-img-element */
-          <img
+          <Image
             src="/logos/sd-heritage-bolt.png"
             alt="Shubham Datarkar EST 1995 Heritage Crest"
+            width={56}
+            height={56}
             className="size-14 object-contain"
           />
         }

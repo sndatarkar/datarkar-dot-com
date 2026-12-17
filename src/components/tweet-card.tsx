@@ -42,7 +42,7 @@ export function TweetCard({ tweet }: { tweet: Tweet }) {
     <article className="flex gap-3 px-4 py-4 sm:px-5">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/profile.jpg" // founder-only feed; the local photo saves a storage fetch per card
+        src="/profile.webp" // founder-only feed; the local photo saves a storage fetch per card
         alt=""
         className="size-10 shrink-0 rounded-full border-[1.5px] border-[var(--ink)] bg-[#0F1111] object-cover object-top"
       />
