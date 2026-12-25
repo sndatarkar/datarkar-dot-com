@@ -1,26 +1,16 @@
-import dynamic from "next/dynamic";
 import Link from "next/link";
 
+import { ActivityHeatmap } from "@/components/activity-heatmap";
+import { BookshelfSection } from "@/components/bookshelf";
 import { ExpandableGrid, type GridItem } from "@/components/expandable-grid";
 import { GoodMorningSection } from "@/components/good-morning-section";
+import { InsightsChart } from "@/components/insights-chart";
 import { SocialsGrid } from "@/components/socials-grid";
 import { StackRows } from "@/components/stack-rows";
 import { CaseStudySticker, ShubhamSignature } from "@/components/stickers";
 import { TestimonialsMarquee } from "@/components/testimonials-marquee";
 import { WorkAccordion } from "@/components/work-accordion";
 import { XHomeProfileHero } from "@/components/x-home-shell";
-
-// Below-the-fold interactive widgets: still SSR'd for zero CLS/SEO, but their
-// hydration JS is split out of the critical above-the-fold homepage bundle.
-const InsightsChart = dynamic(() =>
-  import("@/components/insights-chart").then((m) => m.InsightsChart),
-);
-const ActivityHeatmap = dynamic(() =>
-  import("@/components/activity-heatmap").then((m) => m.ActivityHeatmap),
-);
-const BookshelfSection = dynamic(() =>
-  import("@/components/bookshelf").then((m) => m.BookshelfSection),
-);
 import { allBooks } from "@/lib/library";
 import {
   bookmarks,
