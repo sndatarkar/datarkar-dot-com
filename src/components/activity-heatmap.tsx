@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { site } from "@/lib/content";
 
@@ -89,21 +89,39 @@ function fallbackDays(): ContributionDay[] {
 export function ActivityHeatmap() {
   const [data, setData] = useState<ApiResponse | null>(null);
   const [hovered, setHovered] = useState<PeriodicCell | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
 
+  // Sits well below the fold: wait until the visitor scrolls near before fetching.
   useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
     let active = true;
-    fetch("/api/github-contributions")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((json: ApiResponse | null) => {
-        if (active && json && json.days.length > 0) {
-          setData(json);
-        }
-      })
-      .catch(() => {
-        // Keep graceful fallback
-      });
+
+    const load = () => {
+      fetch("/api/github-contributions")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((json: ApiResponse | null) => {
+          if (active && json && json.days.length > 0) {
+            setData(json);
+          }
+        })
+        .catch(() => {
+          // Keep graceful fallback
+        });
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        load();
+      },
+      { rootMargin: "600px" },
+    );
+    io.observe(el);
     return () => {
       active = false;
+      io.disconnect();
     };
   }, []);
 
@@ -153,7 +171,7 @@ export function ActivityHeatmap() {
   }, [data]);
 
   return (
-    <section id="github-activity" className="section-band scroll-mt-16 px-4 py-5 sm:px-6">
+    <section ref={sectionRef} id="github-activity" className="section-band defer-render scroll-mt-16 px-4 py-5 sm:px-6">
       {/* Header row */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -226,15 +244,9 @@ export function ActivityHeatmap() {
               }}
               title={`Element #${cell.index} · ${cell.dateLabel}: ${cell.count} commits`}
               aria-label={`${cell.dateLabel}: ${cell.count} commits`}
-              className={`aspect-square w-full rounded-[4px] border font-mono text-[8px] font-semibold leading-none transition-transform duration-150 focus:outline-none sm:rounded-[5px] sm:text-[9px] ${textTone} ${
-                isActive
-                  ? "z-10 scale-[1.03] border-[#FFCC1C] ring-1 ring-[#FFCC1C]"
-                  : "border-[var(--border)]/60 hover:z-10 hover:scale-[1.03]"
-              }`}
+              className={`hm-cell ${textTone}${isActive ? " hm-cell-active" : ""}`}
             >
-              <span className="flex size-full items-center justify-center">
-                {cell.count > 0 ? cell.count : ""}
-              </span>
+              {cell.count > 0 ? cell.count : ""}
             </button>
           );
         })}

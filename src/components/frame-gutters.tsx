@@ -7,16 +7,28 @@ export function FrameGutters() {
 
   useEffect(() => {
     const el = litRef.current;
-    if (!el) return;
+    if (!el || window.matchMedia("(hover: none)").matches) return;
+
+    let rafId = 0;
+    let x = -999;
+    let y = -999;
+
+    const flush = () => {
+      rafId = 0;
+      el.style.setProperty("--mx", `${x}px`);
+      el.style.setProperty("--my", `${y}px`);
+    };
 
     const handleMove = (event: PointerEvent) => {
-      el.style.setProperty("--mx", `${event.clientX}px`);
-      el.style.setProperty("--my", `${event.clientY}px`);
+      x = event.clientX;
+      y = event.clientY;
+      if (!rafId) rafId = requestAnimationFrame(flush);
     };
 
     const handleLeave = () => {
-      el.style.setProperty("--mx", "-999px");
-      el.style.setProperty("--my", "-999px");
+      x = -999;
+      y = -999;
+      if (!rafId) rafId = requestAnimationFrame(flush);
     };
 
     window.addEventListener("pointermove", handleMove, { passive: true });
@@ -24,6 +36,7 @@ export function FrameGutters() {
     return () => {
       window.removeEventListener("pointermove", handleMove);
       window.removeEventListener("pointerleave", handleLeave);
+      if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);
 

@@ -16,7 +16,7 @@ export function BookshelfSection() {
   };
 
   return (
-    <section id="bookshelf" className="section-band scroll-mt-16 px-5 py-9 sm:px-6">
+    <section id="bookshelf" className="section-band defer-render scroll-mt-16 px-5 py-9 sm:px-6">
       <div className="mx-auto max-w-[740px]">
         {/* Shelf row: scrolls sideways on narrow screens, never shows a scrollbar.
             w-max + mx-auto centres when it fits and scrolls from the start when it doesn't. */}

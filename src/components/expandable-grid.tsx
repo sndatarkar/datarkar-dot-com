@@ -33,7 +33,7 @@ export function ExpandableGrid({
   const visible = expanded ? items : items.slice(0, initialCount);
 
   return (
-    <section id={id} className="section-band scroll-mt-16">
+    <section id={id} className="section-band defer-render scroll-mt-16">
       <div className="section-header-bar">
         <h2 className="section-heading">{heading}</h2>
       </div>

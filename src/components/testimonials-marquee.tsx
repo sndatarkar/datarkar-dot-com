@@ -37,7 +37,7 @@ export function TestimonialsMarquee() {
   const rowB = testimonials.slice(mid);
 
   return (
-    <section id="community" className="section-band scroll-mt-16 overflow-hidden">
+    <section id="community" className="section-band defer-render scroll-mt-16 overflow-hidden">
       <div className="section-header-bar">
         <h2 className="section-heading">Community</h2>
       </div>

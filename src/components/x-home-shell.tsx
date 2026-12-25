@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 
-import { ShubhamSignature } from "@/components/stickers";
 import { useTheme } from "@/components/theme-provider";
 import {
   companies,
@@ -54,7 +53,15 @@ export function XHomeProfileHero() {
           className="relative z-10 -mt-12 block size-24 overflow-hidden rounded-full border-4 border-[var(--paper)] bg-[#0F1111] outline outline-[1.5px] outline-[var(--ink)] transition-transform hover:scale-[1.009] sm:size-28"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/profile.webp" alt="Shubham Datarkar" fetchPriority="high" className="size-full object-cover object-top" />
+          <img
+            src="/profile.webp"
+            alt="Shubham Datarkar"
+            width={112}
+            height={112}
+            fetchPriority="high"
+            decoding="async"
+            className="size-full object-cover object-top"
+          />
         </Link>
 
         <div className="mt-3 flex items-center gap-1.5">
@@ -409,20 +416,6 @@ export function XHomeShell({
                   <StickerIcon name={s.id === "email" ? "mail" : s.id} className="size-5" />
                 </a>
               ))}
-            </div>
-          </div>
-
-          {/* Quiet Signature & Footer Links */}
-          <div className="flex items-center justify-between px-2 pt-1 text-[var(--muted-foreground)]">
-            <ShubhamSignature className="h-8 w-24 text-[var(--foreground)]/70" />
-            <div className="flex items-center gap-2.5 font-mono text-[10px]">
-              <Link href="/logos" className="hover:text-[var(--foreground)]">
-                Logos
-              </Link>
-              <span>·</span>
-              <Link href="/about" className="hover:text-[var(--foreground)]">
-                About
-              </Link>
             </div>
           </div>
         </div>

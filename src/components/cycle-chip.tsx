@@ -23,6 +23,7 @@ export function CycleChip({
 }) {
   const [index, setIndex] = useState(0);
   const indexRef = useRef(0);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const advance = useCallback(() => {
     const i = (indexRef.current + 1) % items.length;
     indexRef.current = i;
@@ -32,8 +33,36 @@ export function CycleChip({
 
   useEffect(() => {
     if (!every || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(advance, every);
-    return () => clearInterval(id);
+    const el = buttonRef.current;
+    if (!el) return;
+
+    let id: ReturnType<typeof setInterval> | null = null;
+    let inView = false;
+
+    const sync = () => {
+      const shouldRun = inView && !document.hidden;
+      if (shouldRun && !id) {
+        id = setInterval(advance, every);
+      } else if (!shouldRun && id) {
+        clearInterval(id);
+        id = null;
+      }
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        sync();
+      },
+      { rootMargin: "100px" },
+    );
+    io.observe(el);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      if (id) clearInterval(id);
+    };
   }, [every, advance]);
   const refs = useRef<(HTMLSpanElement | null)[]>([]);
   const [widths, setWidths] = useState<number[] | null>(null);
@@ -50,6 +79,7 @@ export function CycleChip({
 
   return (
     <button
+      ref={buttonRef}
       type="button"
       onClick={advance}
       aria-label={`${current.label}. ${hint}: ${next.label}`}

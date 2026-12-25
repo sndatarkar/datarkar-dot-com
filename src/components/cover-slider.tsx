@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { StickerIcon, type StickerIconName } from "@/components/sticker-icons";
 import { companies, site } from "@/lib/content";
@@ -35,11 +35,39 @@ const INTERVAL = 5000;
 export function CoverSlider() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setActive((i) => (i + 1) % SLIDES.length), INTERVAL);
-    return () => clearInterval(id);
+    const el = rootRef.current;
+    if (!el) return;
+
+    let id: ReturnType<typeof setInterval> | null = null;
+    let inView = true;
+
+    const sync = () => {
+      const shouldRun = inView && !document.hidden;
+      if (shouldRun && !id) {
+        id = setInterval(() => setActive((i) => (i + 1) % SLIDES.length), INTERVAL);
+      } else if (!shouldRun && id) {
+        clearInterval(id);
+        id = null;
+      }
+    };
+
+    const io = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    });
+    io.observe(el);
+    document.addEventListener("visibilitychange", sync);
+    sync();
+
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      if (id) clearInterval(id);
+    };
   }, [paused]);
 
   const slide = SLIDES[active];
@@ -47,6 +75,7 @@ export function CoverSlider() {
 
   return (
     <div
+      ref={rootRef}
       role="region"
       aria-roledescription="carousel"
       aria-label="Highlights"

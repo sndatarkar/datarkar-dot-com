@@ -40,7 +40,7 @@ export function InsightsChart() {
   const activeX = toX(activeIdx);
 
   return (
-    <section id="insights" className="section-band scroll-mt-16">
+    <section id="insights" className="section-band defer-render scroll-mt-16">
       <div className="section-header-bar flex items-center justify-between">
         <h2 className="section-heading">Insights</h2>
         <span className="font-mono text-[10.5px] text-[var(--muted-foreground)]">

@@ -211,7 +211,7 @@ export function CornerMascot({
   const m = MASCOTS[variant];
   return (
     /* eslint-disable-next-line @next/next/no-img-element */
-    <img src={m.src} alt={m.alt} width={m.w} height={176} loading="lazy" draggable={false} className={`select-none ${className}`} />
+    <img src={m.src} alt={m.alt} width={m.w} height={176} loading="lazy" decoding="async" draggable={false} className={`select-none ${className}`} />
   );
 }
 
@@ -223,8 +223,8 @@ export function ShubhamSignature({ className = "w-32 h-11" }: { className?: stri
       aria-label="Shubham Datarkar signature"
       className={`inline-block shrink-0 bg-current ${className}`}
       style={{
-        WebkitMaskImage: "url('/signature.webp')",
-        maskImage: "url('/signature.webp')",
+        WebkitMaskImage: "url('/signature.webp?v=2')",
+        maskImage: "url('/signature.webp?v=2')",
         WebkitMaskRepeat: "no-repeat",
         maskRepeat: "no-repeat",
         WebkitMaskPosition: "center",
