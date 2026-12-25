@@ -7,6 +7,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { useTheme } from "next-themes";
 import {
   ArrowRight,
+  BookOpen,
   CalendarCheck,
   Copy,
   FileText,
@@ -54,6 +55,7 @@ const NAV: { group: string; items: Cmd[] }[] = [
     items: [
       { label: "Now", href: "/now", icon: <FileText /> },
       { label: "Uses", href: "/uses", icon: <Wrench /> },
+      { label: "Bookshelf", href: "/bookshelf", icon: <BookOpen />, keywords: "books reading library" },
       { label: "Roadmap", href: "/roadmap", icon: <FileText /> },
       { label: "Changelog", href: "/changelog", icon: <FileText /> },
       { label: "FAQ", href: "/faq", icon: <FileText /> },

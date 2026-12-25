@@ -1,0 +1,134 @@
+/**
+ * The bookshelf. Shelves are split by language first, then genre — add a book by
+ * dropping a line into the right shelf, or add a shelf; /bookshelf renders
+ * whatever is here, in this order.
+ *
+ * Titles are written the way the spine reads, so Hindi and Marathi books stay in
+ * Devanagari with a `roman` transliteration alongside. `isbn` only drives the
+ * cover image — leave it out when unsure and the book gets a plain cover.
+ */
+
+type Accent = "brand" | "plum" | "green";
+
+export type Book = {
+  id: string;
+  title: string;
+  /** Latin-script title, for books whose spine is in Devanagari. */
+  roman?: string;
+  author?: string;
+  accent: Accent;
+  isbn?: string;
+  /** BCP 47 tag of the title's script/language. Omitted for English. */
+  lang?: "hi" | "mr";
+};
+
+export type Shelf = { id: string; genre: string; books: Book[] };
+export type BookLanguage = { code: "en" | "hi" | "mr"; name: string; shelves: Shelf[] };
+
+const ACCENTS: Accent[] = ["brand", "plum", "green"];
+
+const shelf = (id: string, genre: string, books: Omit<Book, "accent">[]): Shelf => ({
+  id,
+  genre,
+  books: books.map((b, i) => ({ ...b, accent: ACCENTS[i % ACCENTS.length] })),
+});
+
+export const library: BookLanguage[] = [
+  {
+    code: "en",
+    name: "English",
+    shelves: [
+      shelf("en-startups", "Startups & Building", [
+        { id: "zero-to-one", title: "Zero to One", author: "Peter Thiel", isbn: "9780753555200" },
+        { id: "mom-test", title: "The Mom Test", author: "Rob Fitzpatrick", isbn: "9781492180746" },
+        { id: "zero-to-sold", title: "Zero to Sold", author: "Arvid Kahl", isbn: "9783982195728" },
+        { id: "make", title: "Make", author: "Pieter Levels" },
+        { id: "hooked", title: "Hooked", author: "Nir Eyal", isbn: "9780241184837" },
+      ]),
+      shelf("en-marketing", "Marketing & Sales", [
+        { id: "obviously-awesome", title: "Obviously Awesome", author: "April Dunford", isbn: "9781999023003" },
+        { id: "this-is-marketing", title: "This Is Marketing", author: "Seth Godin", isbn: "9780241370148" },
+        { id: "super-sales-person", title: "Be a Super Sales Person", author: "Cyrus M Gonda & Dr. Kalim Khan", isbn: "9789380227634" },
+      ]),
+      shelf("en-leadership", "Leadership & Career", [
+        { id: "a2z-of-leadership", title: "A 2 Z of Leadership", author: "Hemant Lodha & Sweta Mor Gupta" },
+        { id: "fuel-your-dreams", title: "Fuel Your Dreams", author: "Ketan Deshpande & Santosh Huralikoppi" },
+      ]),
+      shelf("en-self-help", "Self-Help & Habits", [
+        { id: "atomic-habits", title: "Atomic Habits", author: "James Clear", isbn: "9781847941831" },
+        { id: "deep-work", title: "Deep Work", author: "Cal Newport", isbn: "9780349411903" },
+        { id: "win-friends", title: "How to Win Friends and Influence People", author: "Dale Carnegie", isbn: "9780091906818" },
+        { id: "only-takes-a-minute", title: "It Only Takes a Minute to Change Your Life!", author: "Willie Jolley", isbn: "9788183221436" },
+        { id: "change-your-life", title: "Change Your Life", author: "Sneh Desai" },
+      ]),
+      shelf("en-money", "Money & Mindset", [
+        { id: "almanack-naval", title: "The Almanack of Naval Ravikant", author: "Eric Jorgenson", isbn: "9781544514215" },
+        { id: "magic-of-thinking-rich", title: "The Magic of Thinking Rich", author: "Bhupenddra Singh Raathore" },
+      ]),
+      shelf("en-spirituality", "Spirituality", [
+        { id: "power-of-now", title: "The Power of Now", author: "Eckhart Tolle", isbn: "9788190105910" },
+        { id: "inner-engineering", title: "Inner Engineering", author: "Sadhguru", isbn: "9780143428848" },
+      ]),
+      shelf("en-fiction", "Fiction", [
+        { id: "silent-patient", title: "The Silent Patient", author: "Alex Michaelides", isbn: "9781409181637" },
+        { id: "reason-is-you", title: "The Reason Is You", author: "Nikita Singh", isbn: "9789353026691" },
+      ]),
+      shelf("en-essays", "Essays & Politics", [
+        { id: "azadi", title: "Azadi: Freedom. Fascism. Fiction.", author: "Arundhati Roy", isbn: "9780241470022" },
+      ]),
+      shelf("en-reference", "Language & Reference", [
+        { id: "prasad-english", title: "Prasad Superhit English Speaking" },
+      ]),
+    ],
+  },
+  {
+    code: "hi",
+    name: "Hindi",
+    shelves: [
+      shelf("hi-fiction", "Fiction", [
+        { id: "october-junction", title: "अक्टूबर जंक्शन", roman: "October Junction", author: "Divya Prakash Dubey", isbn: "9789387464407", lang: "hi" },
+        { id: "musafir-cafe", title: "मुसाफ़िर Cafe", roman: "Musafir Cafe", author: "Divya Prakash Dubey", isbn: "9789392820403", lang: "hi" },
+        { id: "deewar-mein-ek-khidki", title: "दीवार में एक खिड़की रहती थी", roman: "Deewar Mein Ek Khidki Rehti Thi", author: "Vinod Kumar Shukla", isbn: "9789392820786", lang: "hi" },
+        { id: "gunda", title: "गुण्डा एवं अन्य कहानियाँ", roman: "Gunda Evam Anya Kahaniyan", author: "Jaishankar Prasad", lang: "hi" },
+      ]),
+      shelf("hi-poetry", "Poetry", [
+        { id: "deedar", title: "Deedar: Ek Nazar. Ek Nazariya.", author: "Aditya Mahajan" },
+      ]),
+      shelf("hi-self-help", "Self-Help", [
+        { id: "nirnay", title: "निर्णय लेने का आसान तरीका", roman: "Nirnay Lene Ka Aasan Tarika", author: "Sirshree", lang: "hi" },
+      ]),
+      shelf("hi-spirituality", "Spirituality", [
+        { id: "kuch-shabdavali", title: "कुछ शब्दावली", roman: "Kuch Shabdavali", author: "Swami Gitamritananda", lang: "hi" },
+        { id: "he-lived-among-us", title: "He Lived Among Us" },
+      ]),
+    ],
+  },
+  {
+    code: "mr",
+    name: "Marathi",
+    shelves: [
+      shelf("mr-fiction", "Fiction", [
+        { id: "don-dhruv", title: "दोन ध्रुव", roman: "Don Dhruv", author: "V. S. Khandekar", isbn: "9788177666410", lang: "mr" },
+      ]),
+    ],
+  },
+];
+
+export const allBooks: Book[] = library.flatMap((l) => l.shelves.flatMap((s) => s.books));
+
+/** The short shelf on the homepage: the books behind how I build and market. */
+const HOME_IDS = [
+  "mom-test",
+  "zero-to-sold",
+  "make",
+  "hooked",
+  "obviously-awesome",
+  "this-is-marketing",
+  "almanack-naval",
+  "deep-work",
+];
+
+export const homeBooks: Book[] = HOME_IDS.flatMap((id, i) => {
+  const book = allBooks.find((b) => b.id === id);
+  return book ? [{ ...book, accent: ACCENTS[i % ACCENTS.length] }] : [];
+});

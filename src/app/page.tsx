@@ -3,6 +3,7 @@ import { ArrowUpRight, ArrowRight, Play } from "lucide-react";
 
 import { buildMetadata } from "@/lib/seo";
 import { site, companies, socials, statusTone } from "@/lib/site";
+import { allBooks, homeBooks } from "@/lib/data/books";
 import { getPublishedPosts } from "@/lib/blog/queries";
 
 import { Container, Section } from "@/components/layout/container";
@@ -68,13 +69,16 @@ export default async function HomePage() {
       {/* ───────────── Bookshelf ───────────── */}
       <Section bleed className="border-b border-border">
         <div className="border-b border-border bg-muted/30">
-          <Container className="py-4">
+          <Container className="flex items-center justify-between gap-4 py-4">
             <h2 className="font-display text-lg font-semibold tracking-tight">On the shelf</h2>
+            <Link href="/bookshelf" className="inline-flex items-center gap-1 text-sm font-medium transition-ui hover:text-brand">
+              All {allBooks.length} books <ArrowUpRight className="size-4" />
+            </Link>
           </Container>
         </div>
         <Container className="py-10 md:py-14">
           <p className="mb-6 max-w-md text-sm text-muted-foreground">Books that shaped how I build and market. Tap a spine.</p>
-          <Bookshelf />
+          <Bookshelf books={homeBooks} />
         </Container>
       </Section>
 
