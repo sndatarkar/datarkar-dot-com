@@ -40,6 +40,7 @@ export const library: BookLanguage[] = [
     shelves: [
       shelf("en-startups", "Startups & Building", [
         { id: "zero-to-one", title: "Zero to One", author: "Peter Thiel", isbn: "9780753555200" },
+        { id: "doglapan", title: "Doglapan", author: "Ashneer Grover", isbn: "9780670097111" },
         { id: "mom-test", title: "The Mom Test", author: "Rob Fitzpatrick", isbn: "9781492180746" },
         { id: "zero-to-sold", title: "Zero to Sold", author: "Arvid Kahl", isbn: "9783982195728" },
         { id: "make", title: "Make", author: "Pieter Levels" },
@@ -86,6 +87,7 @@ export const library: BookLanguage[] = [
     name: "Hindi",
     shelves: [
       shelf("hi-fiction", "Fiction", [
+        { id: "gunahon-ka-devta", title: "गुनाहों का देवता", roman: "Gunahon Ka Devta", author: "Dharamvir Bharati", lang: "hi" },
         { id: "october-junction", title: "अक्टूबर जंक्शन", roman: "October Junction", author: "Divya Prakash Dubey", isbn: "9789387464407", lang: "hi" },
         { id: "musafir-cafe", title: "मुसाफ़िर Cafe", roman: "Musafir Cafe", author: "Divya Prakash Dubey", isbn: "9789392820403", lang: "hi" },
         { id: "deewar-mein-ek-khidki", title: "दीवार में एक खिड़की रहती थी", roman: "Deewar Mein Ek Khidki Rehti Thi", author: "Vinod Kumar Shukla", isbn: "9789392820786", lang: "hi" },
@@ -109,6 +111,13 @@ export const library: BookLanguage[] = [
     shelves: [
       shelf("mr-fiction", "Fiction", [
         { id: "don-dhruv", title: "दोन ध्रुव", roman: "Don Dhruv", author: "V. S. Khandekar", isbn: "9788177666410", lang: "mr" },
+      ]),
+      shelf("mr-historical-fiction", "Historical Fiction", [
+        { id: "pavankhind", title: "पावनखिंड", roman: "Pavankhind", author: "Ranjit Desai", isbn: "9788177661835", lang: "mr" },
+        { id: "muqaddar", title: "मुकद्दर", roman: "Muqaddar", author: "Swapnil Ramdas Kolte", lang: "mr" },
+      ]),
+      shelf("mr-memoir", "Memoir", [
+        { id: "mazi-janmathep", title: "माझी जन्मठेप", roman: "Mazi Janmathep", author: "V. D. Savarkar", lang: "mr" },
       ]),
     ],
   },
