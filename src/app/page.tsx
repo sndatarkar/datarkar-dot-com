@@ -21,7 +21,7 @@ const ActivityHeatmap = dynamic(() =>
 const BookshelfSection = dynamic(() =>
   import("@/components/bookshelf").then((m) => m.BookshelfSection),
 );
-import { allBooks } from "@/lib/books";
+import { allBooks } from "@/lib/library";
 import {
   bookmarks,
   caseStudies,

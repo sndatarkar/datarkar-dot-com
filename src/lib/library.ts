@@ -271,3 +271,30 @@ export const allBooks: LibraryBook[] = library.flatMap((l) => l.shelves.flatMap(
 
 export const countBooks = (section: LibrarySection) =>
   section.shelves.reduce((n, shelf) => n + shelf.books.length, 0);
+
+/** ISBN-13s for the page's structured data. Leave a book out when unsure. */
+export const ISBNS: Record<string, string> = {
+  "zero-to-one": "9780753555200",
+  doglapan: "9780670097111",
+  "mom-test": "9781492180746",
+  "zero-to-sold": "9783982195728",
+  hooked: "9780241184837",
+  "obviously-awesome": "9781999023003",
+  "this-is-marketing": "9780241370148",
+  "super-sales-person": "9789380227634",
+  "atomic-habits": "9781847941831",
+  "deep-work": "9780349411903",
+  "win-friends": "9780091906818",
+  "only-takes-a-minute": "9788183221436",
+  naval: "9781544514215",
+  "power-of-now": "9788190105910",
+  "inner-engineering": "9780143428848",
+  "silent-patient": "9781409181637",
+  "reason-is-you": "9789353026691",
+  azadi: "9780241470022",
+  "october-junction": "9789387464407",
+  "musafir-cafe": "9789392820403",
+  "deewar-mein-ek-khidki": "9789392820786",
+  "don-dhruv": "9788177666410",
+  pavankhind: "9788177661835",
+};

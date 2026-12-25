@@ -462,9 +462,7 @@ export type BookItem = {
   coverText: string;
   heightClass: string;
   spineFont?: "serif" | "sans" | "mono";
-  note?: string;
-  /** Set when the title is in Devanagari. */
-  lang?: "hi" | "mr";
+  note: string;
 };
 
 export const bookshelf: BookItem[] = [

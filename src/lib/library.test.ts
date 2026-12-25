@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { booksWithArt } from "../components/book-cover-art";
 import { bookshelf } from "./content";
-import { allBooks, library } from "./library";
+import { allBooks, ISBNS, library } from "./library";
 
 describe("library", () => {
   it("has unique book ids and no empty shelves", () => {
@@ -24,6 +24,15 @@ describe("library", () => {
     for (const b of allBooks.filter((x) => /[\u0900-\u097F]/.test(x.title))) {
       expect(b.lang, b.id).toBeTruthy();
       expect(b.roman, b.id).toBeTruthy();
+    }
+  });
+
+  it("only lists valid ISBN-13s, for books on the shelf", () => {
+    const ids = allBooks.map((b) => b.id);
+    for (const [id, isbn] of Object.entries(ISBNS)) {
+      expect(ids).toContain(id);
+      expect(isbn).toMatch(/^\d{13}$/);
+      expect([...isbn].reduce((sum, d, i) => sum + Number(d) * (i % 2 ? 3 : 1), 0) % 10, id).toBe(0);
     }
   });
 });
