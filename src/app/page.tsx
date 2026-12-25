@@ -21,6 +21,7 @@ const ActivityHeatmap = dynamic(() =>
 const BookshelfSection = dynamic(() =>
   import("@/components/bookshelf").then((m) => m.BookshelfSection),
 );
+import { allBooks } from "@/lib/books";
 import {
   bookmarks,
   caseStudies,
@@ -252,7 +253,7 @@ export default function HomePage() {
       <TestimonialsMarquee />
 
       {/* 11. Interactive Bookshelf */}
-      <BookshelfSection />
+      <BookshelfSection allBooksCount={allBooks.length} />
 
       {/* 12. Bookmarks */}
       <ExpandableGrid
