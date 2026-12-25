@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { personRef, PERSON_ID } from "./seo/entities";
 import type { Service, Product } from "@/lib/data/types";
+import type { BookLanguage } from "@/lib/data/books";
 
 type SeoInput = {
   /**
@@ -190,6 +191,40 @@ export function itemListPageSchema(input: {
         name: it.name,
         ...(it.description ? { description: it.description } : {}),
       })),
+    },
+  };
+}
+
+/** /bookshelf as a `CollectionPage` of `Book` nodes. Books have no page of their own, so no item URLs. */
+export function bookListSchema(input: {
+  name: string;
+  description: string;
+  path: string;
+  library: BookLanguage[];
+}) {
+  const books = input.library.flatMap((l) =>
+    l.shelves.flatMap((s) =>
+      s.books.map((b) => ({
+        "@type": "Book",
+        name: b.title,
+        ...(b.roman ? { alternateName: b.roman } : {}),
+        ...(b.author ? { author: b.author.split(" & ").map((name) => ({ "@type": "Person", name })) } : {}),
+        ...(b.isbn ? { isbn: b.isbn } : {}),
+        genre: s.genre,
+        inLanguage: l.code,
+      })),
+    ),
+  );
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: input.name,
+    description: input.description,
+    url: `${site.url}${input.path}`,
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: books.length,
+      itemListElement: books.map((item, i) => ({ "@type": "ListItem", position: i + 1, item })),
     },
   };
 }

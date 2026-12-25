@@ -158,6 +158,7 @@ export const rightBrain: NavGroup[] = [
     items: [
       { label: "About", href: "/about", description: "Who I am, how I work" },
       { label: "My Story", href: "/my-story", description: "How I got here" },
+      { label: "Bookshelf", href: "/bookshelf", description: "Books, by genre and language" },
     ],
   },
   {
@@ -178,6 +179,7 @@ export const footerNav: NavGroup[] = [
       { label: "My Story", href: "/my-story" },
       { label: "Now", href: "/now" },
       { label: "Uses", href: "/uses" },
+      { label: "Bookshelf", href: "/bookshelf" },
       { label: "Roadmap", href: "/roadmap" },
     ],
   },
