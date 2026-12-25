@@ -42,7 +42,8 @@ export function Book({
         book.heightClass
       } ${isOpen ? "w-[152px] sm:w-[168px]" : "w-[30px] sm:w-[36px]"}`}
     >
-      {/* Both faces stay mounted at their final widths; the button's
+      {/* Both faces stay mounted at their final widths (the cover a hair wider, so
+          its art always reaches the edge); the button's
           width animates and simply clips them, so nothing reflows. */}
       <div
         aria-hidden
@@ -62,7 +63,7 @@ export function Book({
       <div
         aria-hidden
         data-show={isOpen}
-        className="book-face absolute inset-y-0 left-0 flex w-[149px] flex-col justify-between text-left sm:w-[165px]"
+        className="book-face absolute inset-y-0 left-0 flex w-[151px] flex-col justify-between text-left sm:w-[167px]"
       >
         <div className="px-3 pt-2.5">
           <p lang={book.lang} className={coverType}>
