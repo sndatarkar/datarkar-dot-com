@@ -1,0 +1,29 @@
+1:"$Sreact.fragment"
+3:"/datarkar-dot-com/_next/static/chunks/2b01v8kko71ev.js"
+4:"/datarkar-dot-com/_next/static/chunks/1gd4d-hw-453t.js"
+5:"/datarkar-dot-com/_next/static/chunks/2arm9oxn60p1y.js"
+6:I[38983,["$3","$4","$5"],"ThemeProvider"]
+7:I[77011,["$3","$4","$5"],"FrameGutters"]
+8:I[97158,["$3","$4","$5"],"XHomeShell"]
+9:I[52157,["$3","$4","$5"],"PreloadChunks"]
+a:I[59611,["$3","$4","$5"],"SiteFooter"]
+b:"/datarkar-dot-com/_next/static/chunks/12zzghlqdi8c5.js"
+c:I[39756,["$b"],"default"]
+d:I[37457,["$b"],"default"]
+:HL["/datarkar-dot-com/_next/static/chunks/1q13va18wfe82.css","style"]
+2:T61d,[{"@context":"https://schema.org","@type":"Person","name":"Shubham Datarkar","alternateName":"The Kalamwala","url":"https://sndatarkar.github.io/datarkar-dot-com","email":"hello@shubhamdatarkar.com","jobTitle":"Founder, Marketer & Copywriter","description":"Shubham Datarkar is a founder, marketer and copywriter from Nagpur, India. Founder of Rajmudra Media, Meeticulous and Timewheel Studios, and the pen behind The Kalamwala.","address":{"@type":"PostalAddress","addressLocality":"Nagpur","addressRegion":"Maharashtra","addressCountry":"IN"},"sameAs":["https://github.com/sndatarkar","https://x.com/sndatarkar","https://www.linkedin.com/in/sndatarkar","https://www.instagram.com/sndatarkar","https://www.youtube.com/@sndatarkar"],"knowsAbout":["Search Engine Optimization","Content Marketing","Performance Marketing","Copywriting","SaaS Product Development","Brand Strategy"],"worksFor":[{"@type":"Organization","name":"Rajmudra Media","url":"https://rajmudramedia.com"},{"@type":"Organization","name":"Meeticulous","url":"https://meeticulous.com"},{"@type":"Organization","name":"Timewheel Studios","url":"https://timewheel.co.in"}]},{"@context":"https://schema.org","@type":"WebSite","name":"Shubham Datarkar","url":"https://sndatarkar.github.io/datarkar-dot-com","description":"Shubham Datarkar is a founder, marketer and copywriter from Nagpur, India. Founder of Rajmudra Media, Meeticulous and Timewheel Studios, and the pen behind The Kalamwala.","author":{"@type":"Person","name":"Shubham Datarkar","url":"https://sndatarkar.github.io/datarkar-dot-com"}}]14:X
+0:{"t":{"t":{"s":"","h":16,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/datarkar-dot-com/_next/static/chunks/1q13va18wfe82.css","precedence":"next"}],["$","script","script-0",{"src":"/datarkar-dot-com/_next/static/chunks/2b01v8kko71ev.js","async":true}],["$","script","script-1",{"src":"/datarkar-dot-com/_next/static/chunks/1gd4d-hw-453t.js","async":true}],["$","script","script-2",{"src":"/datarkar-dot-com/_next/static/chunks/2arm9oxn60p1y.js","async":true}]],["$","html",null,{"lang":"en","className":"light j3Zrza_variable VJ118a_variable","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n(function(){\n  try {\n    var t = localStorage.getItem('sd-theme-v2');\n    var next = (t === 'light' || t === 'dark' || t === 'torch') ? t : 'light';\n    var root = document.documentElement;\n    root.classList.remove('light', 'dark', 'torch');\n    root.classList.add(next);\n  } catch (e) {}\n})();\n"}}]}],["$","body",null,{"children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","$L6",null,{"children":[["$","a",null,{"href":"#main","className":"skip-link","children":"Skip to content"}],["$","$L7",null,{}],["$","$L8",null,{"footer":[["$","$L9",null,{"moduleIds":["6514599602841661046"]}],["$","$La",null,{}]],"children":["$","$Lc",null,{"parallelRouterKey":"children","template":["$","$Ld",null,{}],"notFound":[["$","section",null,{"className":"flex min-h-[68vh] flex-col justify-center px-5 py-20","children":[["$","p",null,{"className":"font-mono text-[11px] uppercase tracking-[0.16em] text-[#FE5100]","children":"Error // 404"}],["$","h1",null,{"className":"mt-3 text-[34px] font-bold leading-[1.08] tracking-tight text-[var(--foreground)] sm:text-[46px]","children":"This page went off-brief."}],["$","p",null,{"className":"mt-4 max-w-md text-[13.5px] leading-relaxed text-[var(--muted-foreground)]","children":"The link is broken, the page moved, or someone shipped without telling me. Either way, the good stuff is still one click away."}],["$","div",null,{"className":"mt-7 flex flex-wrap gap-2.5","children":["$Le","$Lf"]}],"$L10"]}],[]]}]}],"$L11","$L12"]}]]}]]}]]}],"p":"$@13","v":null,"s":"$14"}}},"u":"$@15","b":"oFHm60oXjelvm-sTptVyA"}
+16:"/datarkar-dot-com/_next/static/chunks/1w5ll8nhpvq3g.js"
+17:"/datarkar-dot-com/_next/static/chunks/2ulc3yxsawbqi.js"
+18:I[22016,["$3","$4","$5","$16","$17"],""]
+19:I[79642,["$3","$4","$5"],"CommandPalette"]
+1a:I[6659,["$3","$4","$5"],"TorchOverlay"]
+e:["$","$L18",null,{"href":"/","className":"pn-btn-primary h-9 px-4 text-[12.5px]","children":"Back home →"}]
+f:["$","$L18",null,{"href":"/work","className":"pn-btn-secondary h-9 px-4 text-[12.5px]","children":"See case studies"}]
+10:["$","div",null,{"className":"mt-14 flex items-center gap-4 border-t border-[var(--border)] pt-5","children":[["$","span",null,{"className":"font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--muted-foreground)]","children":"Shubham Datarkar"}],["$","span",null,{"className":"h-px flex-1 bg-[var(--border)]","aria-hidden":true}],["$","span",null,{"className":"font-mono text-[12px] font-medium text-[var(--muted-foreground)]","children":"The Kalamwala"}]]}]
+11:["$","$L19",null,{}]
+12:["$","$L1a",null,{}]
+14:300
+15:true
+14:C
+13:"$undefined"
