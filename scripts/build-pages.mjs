@@ -6,7 +6,7 @@
  * Login, likes, synced game stats and the wave counter are left out. Output: .pages-build/out
  */
 import { execSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const BASE = "/datarkar-dot-com";
@@ -96,7 +96,18 @@ for (const f of walk(at("src")).filter((f) => /\.tsx?$/.test(f))) {
   const next = s.replace(/(["'`])\/(profile\.webp|signature\.webp|mascots\/|logos\/[\w-]+\.png)/g, `$1${BASE}/$2`);
   if (next !== s) writeFileSync(f, next);
 }
-patch("src/app/opengraph-image.tsx", [["export const size =", 'export const dynamic = "force-static";\nexport const size =']]);
+// Pages serves files by extension, so the share image becomes a .png route that the pages name themselves.
+mkdirSync(at("src/app/opengraph-image.png"));
+renameSync(at("src/app/opengraph-image.tsx"), at("src/app/opengraph-image.png/route.tsx"));
+patch("src/app/opengraph-image.png/route.tsx", [
+  [/export const (alt|size|contentType) =/g, "const $1 ="],
+  ["export default function OpengraphImage()", 'export const dynamic = "force-static";\nexport function GET()'],
+]);
+patch("src/app/blog/[category]/[slug]/page.tsx", [['"/opengraph-image"', '"/opengraph-image.png"']]);
+patch("src/app/layout.tsx", [
+  ["openGraph: {", 'openGraph: {\n    images: ["/opengraph-image.png"],'],
+  ["twitter: {", 'twitter: {\n    images: ["/opengraph-image.png"],'],
+]);
 // The hero tabs are plain links, which Next.js does not prefix.
 patch("src/components/page-hero-banner.tsx", [["href={tab.href}", `href={tab.href.startsWith("/") ? "${BASE}" + tab.href : tab.href}`]]);
 // A copy of the real site: keep it out of search results.
@@ -121,10 +132,9 @@ const env = { ...process.env, NEXT_PUBLIC_SITE_URL: SITE, NEXT_TELEMETRY_DISABLE
 for (const k of ["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY"]) delete env[k];
 execSync("npx next build", { cwd: COPY, env, stdio: "inherit" });
 
-// 6. Pages serves files by extension, so the share image needs one. .nojekyll keeps the _next folder.
+// 6. Tidy up. Never edit the text of a built page: its data blocks carry their own length, and a longer one crashes the page.
 const out = at("out");
-if (existsSync(path.join(out, "opengraph-image"))) cpSync(path.join(out, "opengraph-image"), path.join(out, "opengraph-image.png"));
-writeFileSync(path.join(out, ".nojekyll"), "");
+writeFileSync(path.join(out, ".nojekyll"), ""); // keeps the _next folder
 // Built on Windows, link prefetch data lands in folders (__next.blog/__PAGE__.txt); the browser asks for __next.blog.__PAGE__.txt.
 for (const f of walk(out)) {
   const m = f.match(/^(.*[\\/])(__next\.[^\\/]+[\\/].+)$/);
@@ -132,11 +142,9 @@ for (const f of walk(out)) {
 }
 const bad = [];
 for (const f of walk(out).filter((f) => /\.(html|txt|js|json|css|xml)$/.test(f))) {
-  let s = readFileSync(f, "utf8");
+  const s = readFileSync(f, "utf8");
   if (s.includes(key) || /sb_secret_\w{8}/.test(s)) throw new Error(`Secret key found in ${f}`);
   if (f.endsWith(".html")) {
-    const fixed = s.replace(/\/opengraph-image(?!\.png)(\?[\w-]+)?/g, "/opengraph-image.png");
-    if (fixed !== s) writeFileSync(f, (s = fixed));
     for (const m of s.matchAll(/(?:href|src)="(\/[^"]*)"/g)) if (!m[1].startsWith(`${BASE}/`)) bad.push(`${path.relative(out, f)}: ${m[1]}`);
   }
 }
