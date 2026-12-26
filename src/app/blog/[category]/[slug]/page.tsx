@@ -5,9 +5,49 @@ import { Suspense, type ReactNode } from "react";
 
 import { PostBody } from "@/components/post-body";
 import { PostHeader, PostSubscribeCard } from "@/components/post-chrome";
-import { categoryOf, getPost, getPosts, postHref, postsIn } from "@/lib/blog";
+import { categoryOf, getPost, getPosts, postHref, postsIn, type Post } from "@/lib/blog";
+import { site } from "@/lib/content";
 
 type PageParams = { category: string; slug: string };
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? site.url;
+// Setting openGraph/twitter here replaces the layout's, so the share image has to be named again.
+const SHARE_IMAGE = "/opengraph-image";
+
+function postJsonLd(post: Post, categoryLabel: string) {
+  const url = `${siteUrl}${postHref(post)}`;
+  const author = { "@type": "Person", name: site.name, url: siteUrl };
+  const crumbs = [
+    { name: "Home", item: siteUrl },
+    { name: "Blog", item: `${siteUrl}/blog` },
+    { name: categoryLabel, item: `${siteUrl}/blog/${post.category}` },
+    { name: post.title, item: url },
+  ];
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.excerpt,
+      url,
+      mainEntityOfPage: url,
+      image: `${siteUrl}${SHARE_IMAGE}`,
+      datePublished: post.date,
+      dateModified: post.date,
+      wordCount: post.words,
+      articleSection: categoryLabel,
+      keywords: post.tags,
+      inLanguage: "en-IN",
+      author,
+      publisher: author,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, ...c })),
+    },
+  ];
+}
 
 export async function generateStaticParams() {
   return (await getPosts()).map((p) => ({ category: p.category, slug: p.slug }));
@@ -18,10 +58,21 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
   const post = await getPost(category, slug);
   if (!post) return { title: "Post not found" };
   return {
-    title: post.title,
+    title: { absolute: post.title }, // the " — Shubham Datarkar" suffix pushes post titles past what search shows
     description: post.excerpt,
     alternates: { canonical: postHref(post) },
-    openGraph: { type: "article", title: post.title, description: post.excerpt, publishedTime: post.date },
+    openGraph: {
+      type: "article",
+      url: postHref(post),
+      siteName: site.name,
+      locale: "en_IN",
+      title: post.title,
+      description: post.excerpt,
+      publishedTime: post.date,
+      authors: [siteUrl],
+      images: [SHARE_IMAGE],
+    },
+    twitter: { card: "summary_large_image", title: post.title, description: post.excerpt, creator: site.handle, images: [SHARE_IMAGE] },
   };
 }
 
@@ -39,6 +90,7 @@ async function PostView({ params }: { params: Promise<PageParams> }) {
   const post = await getPost(category, slug);
   if (!post) notFound();
   const cat = categoryOf(post.category);
+  const jsonLd = postJsonLd(post, cat?.label ?? post.category);
 
   // Older/newer within the same category, for the footer.
   const siblings = await postsIn(post.category);
@@ -48,6 +100,7 @@ async function PostView({ params }: { params: Promise<PageParams> }) {
 
   return (
     <PostFrame crumb={`Blog / ${cat?.label ?? post.category}`} backHref={`/blog/${post.category}`}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PostHeader post={post} categoryLabel={cat?.label ?? post.category} />
       <article className="px-4 pb-10 pt-6 sm:px-8">
         <PostBody blocks={post.body} />

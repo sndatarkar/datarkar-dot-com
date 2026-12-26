@@ -10,6 +10,7 @@ import raw from "./posts.json";
  * Only the block types those posts actually use are typed.
  */
 
+/** Marks: "a" link, "b" bold, "i" italic. Anything else renders as plain text. */
 export type Inline = string | { t: "a"; text: string; href: string } | { t: string; text?: string };
 export type RichText = string | Inline[];
 export type ListItem = RichText | { text: RichText; items: RichText[] };
@@ -19,7 +20,8 @@ export type Block =
   | { type: "h2" | "h3"; text: string }
   | { type: "ul" | "ol"; items: ListItem[] }
   | { type: "quote"; text: RichText; cite?: string }
-  | { type: "callout"; variant?: string; title?: string; text: RichText };
+  | { type: "callout"; variant?: string; title?: string; text: RichText }
+  | { type: "table"; caption: string; head: string[]; rows: RichText[][] };
 
 export type Post = {
   slug: string;

@@ -10,7 +10,8 @@ function Rich({ text }: { text: RichText }) {
           {node.text}
         </a>
       );
-    // ponytail: only links appear in the ported posts; other marks fall back to plain text.
+    if (node.t === "b") return <strong key={i} className="font-semibold">{node.text}</strong>;
+    if (node.t === "i") return <em key={i}>{node.text}</em>;
     return node.text ?? null;
   });
 }
@@ -90,6 +91,38 @@ export function PostBody({ blocks }: { blocks: Block[] }) {
                   <Rich text={b.text} />
                 </p>
               </aside>
+            );
+          case "table":
+            // Cells wrap so 2–3 columns fit a phone; the box scrolls only on very narrow screens.
+            return (
+              <div key={i} className="mb-5 overflow-x-auto rounded-xl border-[1.5px] border-[var(--ink)] bg-[var(--card)]">
+                <table className="w-full border-collapse text-left text-[13.5px] leading-[1.5] sm:text-[15px]">
+                  <caption className="sr-only">{b.caption}</caption>
+                  <thead>
+                    <tr className="border-b-[1.5px] border-[var(--ink)]">
+                      {b.head.map((cell, j) => (
+                        <th key={j} scope="col" className="px-2.5 py-2.5 align-bottom font-semibold sm:px-4">
+                          {cell}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border)]">
+                    {b.rows.map((row, j) => (
+                      <tr key={j}>
+                        {row.map((cell, k) => {
+                          const Cell = k === 0 ? "th" : "td";
+                          return (
+                            <Cell key={k} scope={k === 0 ? "row" : undefined} className="px-2.5 py-2.5 align-top font-normal sm:px-4">
+                              <Rich text={cell} />
+                            </Cell>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             );
           default:
             return null;
