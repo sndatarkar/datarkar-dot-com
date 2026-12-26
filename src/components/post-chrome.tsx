@@ -13,7 +13,7 @@ const subscribeHref = `mailto:${site.email}?subject=${encodeURIComponent(`Subscr
 
 function Emblem({ className = "size-10" }: { className?: string }) {
   return (
-    <span className={`flex shrink-0 items-center justify-center rounded-xl border-[1.5px] border-[var(--ink)] bg-[#FFCC1C] ${className}`}>
+    <span className={`flex shrink-0 items-center justify-center rounded-[var(--radius-card)] border-[1.5px] border-[var(--ink)] bg-[#FFCC1C] ${className}`}>
       <StickerIcon name="essay" className="size-[60%]" />
     </span>
   );
@@ -44,7 +44,7 @@ export function PostHeader({ post, categoryLabel }: { post: Post; categoryLabel:
       {/* Cover: category colour, dotted paper texture, sticker + series name */}
       <div className="px-4 pt-5 sm:px-8">
         <div
-          className="relative mx-auto flex aspect-[2.4/1] max-w-[68ch] items-center gap-4 overflow-hidden rounded-xl border-[1.5px] border-[var(--ink)] px-6 sm:gap-6 sm:px-10"
+          className="relative mx-auto flex aspect-[2.4/1] max-w-[68ch] items-center gap-4 overflow-hidden rounded-[var(--radius-card)] border-[1.5px] border-[var(--ink)] px-6 sm:gap-6 sm:px-10"
           style={{
             backgroundColor: style.color,
             backgroundImage: "radial-gradient(rgb(0 0 0 / 0.14) 1px, transparent 1px)",

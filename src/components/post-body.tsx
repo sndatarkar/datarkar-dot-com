@@ -83,7 +83,7 @@ export function PostBody({ blocks }: { blocks: Block[] }) {
             return (
               <aside
                 key={i}
-                className="my-6 rounded-xl border-[1.5px] border-[var(--ink)] bg-[var(--card)] px-4 py-3.5"
+                className="my-6 rounded-[var(--radius-card)] border-[1.5px] border-[var(--ink)] bg-[var(--card)] px-4 py-3.5"
                 style={{ borderLeftWidth: 6, borderLeftColor: CALLOUT_COLORS[b.variant ?? ""] ?? "var(--ink)" }}
               >
                 {b.title && <p className="font-display mb-1 text-[16px]">{b.title}</p>}
@@ -95,7 +95,7 @@ export function PostBody({ blocks }: { blocks: Block[] }) {
           case "table":
             // Cells wrap so 2–3 columns fit a phone; the box scrolls only on very narrow screens.
             return (
-              <div key={i} className="mb-5 overflow-x-auto rounded-xl border-[1.5px] border-[var(--ink)] bg-[var(--card)]">
+              <div key={i} className="mb-5 overflow-x-auto rounded-[var(--radius-card)] border-[1.5px] border-[var(--ink)] bg-[var(--card)]">
                 <table className="w-full border-collapse text-left text-[13.5px] leading-[1.5] sm:text-[15px]">
                   <caption className="sr-only">{b.caption}</caption>
                   <thead>
