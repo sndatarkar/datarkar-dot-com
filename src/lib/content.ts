@@ -803,14 +803,14 @@ export const aboutIntro = {
   paragraphs: [
     "I'm Shubham N Datarkar — a founder, marketer and copywriter from Nagpur, India. A lot of people know me as The Kalamwala, the pen name behind the writing brand I started in 2020 and sold in 2025.",
     "I started out in 2018 as a content marketer at Nexon Mediatech, then spent the next few years writing for brands at 8Spades Advertising, The Fleek Media and Zest Creative — ad copy, launch campaigns, and an IPL TVC for Disney+ Hotstar along the way.",
-    "The founder side came next. I co-founded Grey Hawks Media for performance marketing in 2025, then spent 2026 building Timewheel Internet as Founder & CEO. In December 2026 I moved on to start three things of my own: Rajmudra Media, a product studio and agency; Meeticulous, booking software for creators, pros & bros; and Timewheel Studios, a design-and-build studio.",
+    "The founder side came next. I co-founded Grey Hawks Media for performance marketing in 2025, then spent 2026 building Timewheel Internet as Founder & CEO and creating Book A Sloth, a booking platform whose marketing I also led. In December 2026 I moved on from both to start three things of my own: Rajmudra Media, a product studio and agency; Meeticulous, booking software for creators, pros & bros; and Timewheel Studios, a design-and-build studio.",
     "My work sits where writing, growth and software meet: positioning and copy, SEO that compounds, paid funnels that pay back, and the Next.js products that hold it all together. So far that's 20+ websites, 30+ campaigns and 200+ stories.",
   ],
   facts: [
     { label: "Based in", value: "Nagpur, Maharashtra, India" },
     { label: "Building", value: "Rajmudra Media · Meeticulous · Timewheel Studios" },
     { label: "Also running", value: "Grey Hawks Media (co-founder) · The Bogus Company" },
-    { label: "Previously", value: "Founder & CEO, Timewheel Internet" },
+    { label: "Previously", value: "Creator & CMO, Book A Sloth · Founder & CEO, Timewheel Internet" },
     { label: "Writes as", value: "The Kalamwala" },
     { label: "Craft", value: "Copywriting · SEO · Performance marketing · Product" },
   ],
@@ -850,6 +850,13 @@ export const experience = [
     company: "Timewheel Internet Pvt. Ltd.",
     role: "Founder & CEO",
     detail: "Built internet products that helped small businesses make the most of their time.",
+    current: false,
+  },
+  {
+    period: "2026 — Dec 2026",
+    company: "Book A Sloth",
+    role: "Creator & Chief Marketing Officer",
+    detail: "Created India's calmest booking platform and led its marketing and positioning.",
     current: false,
   },
   {
