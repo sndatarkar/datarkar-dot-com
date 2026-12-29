@@ -187,6 +187,14 @@ export const workByYear: WorkYearGroup[] = [
         external: true,
       },
       {
+        name: "Book A Sloth",
+        description: "Created the booking platform & led its marketing (2026)",
+        tag: "SaaS",
+        tagColor: "#269CEF",
+        href: "https://bookasloth.com",
+        external: true,
+      },
+      {
         name: "Timewheel Internet",
         description: "Founded & ran the Pvt. Ltd. studio (Feb – Dec 2026)",
         tag: "Studio",
