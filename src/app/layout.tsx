@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Poppins } from "next/font/google";
 
+import { Analytics } from "@/components/analytics";
 import { AppShell } from "@/components/app-shell";
 import { CommandPalette } from "@/components/command-palette";
 import { FrameGutters } from "@/components/frame-gutters";
@@ -171,6 +172,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <CommandPalette />
           <TorchOverlay />
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
