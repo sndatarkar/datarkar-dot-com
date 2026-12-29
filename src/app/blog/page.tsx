@@ -9,7 +9,7 @@ import { site } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Blog — Essays & Build in Public",
   description:
-    "Essays on SEO, performance marketing, content, AI and SaaS — plus the Build in Public series on rebuilding Book A Sloth.",
+    "Essays on SEO, performance marketing, content, AI and SaaS — plus the Build in Public series on shipping a SaaS.",
   alternates: { canonical: "/blog" },
 };
 

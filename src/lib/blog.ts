@@ -36,7 +36,7 @@ export type Post = {
 };
 
 export const BLOG_CATEGORIES = [
-  { slug: "build-in-public", label: "Build in Public", description: "Rebuilding Book A Sloth in real time — field notes from shipping a SaaS." },
+  { slug: "build-in-public", label: "Build in Public", description: "Field notes from shipping a SaaS." },
   { slug: "seo", label: "SEO", description: "Audits, architecture, and compounding organic growth." },
   { slug: "performance", label: "Performance", description: "Paid acquisition, ad copy, ROAS, and creative testing." },
   { slug: "content", label: "Content", description: "Editorial systems, copywriting, and distribution." },

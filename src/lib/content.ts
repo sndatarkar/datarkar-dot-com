@@ -78,18 +78,6 @@ export const showcaseSlides: ShowcaseSlide[] = [
     bullets: ["30 intent pages", "+180% GBP calls", "-45% aggregators"],
   },
   {
-    id: "book-a-sloth",
-    tag: "SaaS · CMO",
-    title: "Book A Sloth",
-    metric: "Booking SaaS",
-    metricSub: "India's calmest scheduler",
-    description: "Leading positioning, narrative, and organic distribution for effortless appointments.",
-    accent: "#269CEF",
-    href: "https://bookasloth.com",
-    external: true,
-    bullets: ["Product positioning", "Organic loops", "Creator funnels"],
-  },
-  {
     id: "corart",
     tag: "Case Study · Paid Funnel",
     title: "Corart",
@@ -196,14 +184,6 @@ export const workByYear: WorkYearGroup[] = [
         tag: "Studio",
         tagColor: "#269CEF",
         href: "https://timewheel.co.in",
-        external: true,
-      },
-      {
-        name: "Book A Sloth",
-        description: "Led marketing & positioning as CMO (2026)",
-        tag: "SaaS",
-        tagColor: "#269CEF",
-        href: "https://bookasloth.com",
         external: true,
       },
       {
@@ -446,7 +426,6 @@ export const heatmapMilestones: HeatmapMilestone[] = [
   { week: 18, day: 0, label: "Co-founded Grey Hawks Media", kind: "bolt", color: "#269CEF" },
   { week: 25, day: 3, label: "Corart Meta funnel crossed 4.4x ROAS", kind: "flame", color: "#FF4D93" },
   { week: 32, day: 1, label: "Founded Timewheel Internet", kind: "rocket", color: "#FE5100" },
-  { week: 39, day: 4, label: "Joined Book A Sloth as CMO", kind: "gem", color: "#4AB765" },
   { week: 46, day: 2, label: "Everything Powerlifting hit 3x organic", kind: "star", color: "#FFCC1C" },
 ];
 
@@ -824,14 +803,14 @@ export const aboutIntro = {
   paragraphs: [
     "I'm Shubham N Datarkar — a founder, marketer and copywriter from Nagpur, India. A lot of people know me as The Kalamwala, the pen name behind the writing brand I started in 2020 and sold in 2025.",
     "I started out in 2018 as a content marketer at Nexon Mediatech, then spent the next few years writing for brands at 8Spades Advertising, The Fleek Media and Zest Creative — ad copy, launch campaigns, and an IPL TVC for Disney+ Hotstar along the way.",
-    "The founder side came next. I co-founded Grey Hawks Media for performance marketing in 2025, then spent 2026 building Timewheel Internet as Founder & CEO and leading marketing as CMO at Book A Sloth. In December 2026 I moved on from both to start three things of my own: Rajmudra Media, a product studio and agency; Meeticulous, booking software for creators, pros & bros; and Timewheel Studios, a design-and-build studio.",
+    "The founder side came next. I co-founded Grey Hawks Media for performance marketing in 2025, then spent 2026 building Timewheel Internet as Founder & CEO. In December 2026 I moved on to start three things of my own: Rajmudra Media, a product studio and agency; Meeticulous, booking software for creators, pros & bros; and Timewheel Studios, a design-and-build studio.",
     "My work sits where writing, growth and software meet: positioning and copy, SEO that compounds, paid funnels that pay back, and the Next.js products that hold it all together. So far that's 20+ websites, 30+ campaigns and 200+ stories.",
   ],
   facts: [
     { label: "Based in", value: "Nagpur, Maharashtra, India" },
     { label: "Building", value: "Rajmudra Media · Meeticulous · Timewheel Studios" },
     { label: "Also running", value: "Grey Hawks Media (co-founder) · The Bogus Company" },
-    { label: "Previously", value: "CMO, Book A Sloth · Founder & CEO, Timewheel Internet" },
+    { label: "Previously", value: "Founder & CEO, Timewheel Internet" },
     { label: "Writes as", value: "The Kalamwala" },
     { label: "Craft", value: "Copywriting · SEO · Performance marketing · Product" },
   ],
@@ -871,13 +850,6 @@ export const experience = [
     company: "Timewheel Internet Pvt. Ltd.",
     role: "Founder & CEO",
     detail: "Built internet products that helped small businesses make the most of their time.",
-    current: false,
-  },
-  {
-    period: "2026 — Dec 2026",
-    company: "Book A Sloth",
-    role: "Chief Marketing Officer",
-    detail: "Led marketing and positioning for India's calmest booking platform.",
     current: false,
   },
   {
